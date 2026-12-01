@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Báo cáo Giao nhận Container · SmartGate</title>
+  <title>Báo cáo xếp dỡ · SmartGate</title>
   <style>
     @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/font-4.woff2") format('woff2'); }
     @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/font-6.woff2") format('woff2'); }
@@ -94,6 +94,7 @@
           <a href="04-giam-sat-cong.html" class="sg-dd-link">Giám sát Cổng</a>
           <a href="05-giam-sat-cau-tau-sts.html" class="sg-dd-link">Giám sát Cẩu bờ STS</a>
           <a href="06-giam-sat-container-dieu-do.html" class="sg-dd-link">Giám sát OCR</a>
+          <a href="07-ti-le-doi-chieu-ocr.html" class="sg-dd-link">Tỉ lệ đối chiếu OCR</a>
           <a href="08-kiosk-cong-tai-xe.html" class="sg-dd-link">Giám sát Kiosk</a>
         </div>
       </div>
@@ -122,9 +123,8 @@
         <button type="button" class="sg-nav-btn active">Thống kê báo cáo <span class="sg-badge-red">23</span> <span style="font-size:10px;opacity:.85">&#9662;</span></button>
         <div class="sg-dd-menu">
           <a href="03-trung-tam-canh-bao-sai-khac.html" class="sg-dd-link">Cảnh báo <span class="sg-badge-red">23</span></a>
-          <a href="07-ti-le-doi-chieu-ocr.html" class="sg-dd-link">Tỉ lệ đối chiếu OCR</a>
           <a href="21-thong-ke-tac-nghiep.html" class="sg-dd-link">Thống kê theo tác nghiệp</a>
-          <a href="22-bao-cao-giao-nhan.html" class="sg-dd-link active">Báo cáo giao nhận</a>
+          <a href="22-bao-cao-giao-nhan.html" class="sg-dd-link active">Báo cáo xếp dỡ</a>
           <a href="23-bao-cao-ra-vao-cong.html" class="sg-dd-link">Báo cáo ra vào cổng</a>
         </div>
       </div>
@@ -152,7 +152,7 @@
   <main class="page-wrap">
     
     <div class="page-head">
-      <div><h1 class="page-h1">Báo cáo Giao nhận Container</h1><div class="page-sub">Tổng hợp chứng từ EIR, PINCODE và tình trạng vỏ/seal khi giao nhận với khách hàng</div></div>
+      <div><h1 class="page-h1">Báo cáo xếp dỡ</h1><div class="page-sub">Tổng hợp chứng từ EIR, PINCODE và tình trạng vỏ/seal khi giao nhận với khách hàng</div></div>
       <button class="btn-green" onclick="alert('Đang xuất Báo cáo giao nhận Excel...')">Xuất Excel</button>
     </div>
     <section class="filter-card"><div class="f-group"><span class="f-label">Từ ngày</span><input class="f-input mono" value="01/12/2026" /></div>
@@ -161,7 +161,7 @@
     
     <section class="grid-card">
       <div class="grid-header">
-        <span class="grid-title">BÁO CÁO GIAO NHẬN CONTAINER (EIR)</span>
+        <span class="grid-title">BÁO CÁO XẾP DỠ (EIR)</span>
         <span class="mono" id="rowCount" style="font-size:12px;color:#64748b;font-weight:700"></span>
       </div>
       <div style="overflow-x:auto">
