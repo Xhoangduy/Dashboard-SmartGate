@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giám sát Container Điều độ · SmartGate OCR</title>
+  <title>Giám sát OCR · SmartGate</title>
   <style>
     @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/font-4.woff2") format('woff2'); }
     @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/font-6.woff2") format('woff2'); }
@@ -405,7 +405,7 @@
       <a href="03-trung-tam-canh-bao-sai-khac.html">Cảnh báo <span class="sg-badge-red">23</span></a>
       <a href="04-giam-sat-cong.html">Giám sát Cổng</a>
       <a href="05-giam-sat-cau-tau-sts.html">Giám sát Cẩu tàu STS</a>
-      <a href="06-giam-sat-container-dieu-do.html" class="active">Giám sát Hư hỏng</a>
+      <a href="06-giam-sat-container-dieu-do.html" class="active">Giám sát OCR</a>
     </nav>
     <span class="sg-time mono">01/12/2026 18:25</span>
   </header>
@@ -433,10 +433,22 @@
         <span class="f-label">Thiết bị</span>
         <select class="f-select" id="fDevice">
           <option value="all">Tất cả thiết bị</option>
+          <option value="Vào 1">Cổng Vào 1</option>
+          <option value="Vào 2">Cổng Vào 2</option>
+          <option value="Ra 4">Cổng Ra 4</option>
           <option value="STS-01">STS-01</option>
           <option value="STS-02">STS-02</option>
           <option value="STS-03">STS-03</option>
           <option value="STS-04">STS-04</option>
+        </select>
+      </div>
+      <div class="f-group" style="max-width: 170px">
+        <span class="f-label">Tàu</span>
+        <select class="f-select" id="fVessel">
+          <option value="all">Tất cả tàu</option>
+          <option value="ONE HARMONY 037N">ONE HARMONY 037N</option>
+          <option value="WAN HAI 316 S021">WAN HAI 316 S021</option>
+          <option value="MSC LENA 656E">MSC LENA 656E</option>
         </select>
       </div>
       <div class="f-group" style="max-width: 150px">
@@ -562,6 +574,7 @@
         <div>
           <div class="kv-row"><span>Loại điểm OCR</span><span id="mType"></span></div>
           <div class="kv-row"><span>Thiết bị</span><span id="mDevice"></span></div>
+          <div class="kv-row"><span>Tàu / Chuyến</span><span id="mVessel"></span></div>
           <div class="kv-row"><span>Tác nghiệp</span><span id="mOp"></span></div>
           <div class="kv-row"><span>Thời gian</span><span id="mTime" class="mono"></span></div>
           <div class="kv-row"><span>Container</span><span id="mCont" class="mono"></span></div>
@@ -575,18 +588,18 @@
 
   <script>
     const RECORDS = [
-      { id: 1, date: '01/12/2026', time: '16:47:09', type: 'Cổng', device: '—', op: 'Giao hàng', conts: ['CSNU2575766', 'CSLU2374595'], locs: ['Mặt nóc', 'Vách trái', 'Vách phải'], dmgs: [{ k: 'other', t: 'other_damage – Hư hỏng khác' }, { k: 'dent', t: 'dent – Móp / lõm' }], conf: 88.4, img: 'assets/images/gate/gate-1-noc.jpg' },
-      { id: 2, date: '01/12/2026', time: '16:27:03', type: 'Cổng', device: '—', op: 'Giao hàng', conts: ['OOCU8831681'], locs: ['Vách phải'], dmgs: [{ k: 'tear', t: 'tear – Rách' }], conf: 25.3, img: 'assets/images/gate/gate-3-phai.jpg' },
-      { id: 3, date: '01/12/2026', time: '16:21:42', type: 'Cổng', device: '—', op: 'Giao hàng', conts: ['GMDU8182394'], locs: ['Mặt nóc'], dmgs: [{ k: 'rust', t: 'rust – Gỉ sét' }], conf: 44.9, img: 'assets/images/gate/gate-1-noc.jpg' },
-      { id: 4, date: '01/12/2026', time: '16:14:58', type: 'Cổng', device: '—', op: 'Hạ bãi', conts: ['OOLU0943402'], locs: ['Vách trái'], dmgs: [{ k: 'dent', t: 'dent – Móp / lõm' }], conf: 83.6, img: 'assets/images/gate/gate-2-trai.jpg' },
-      { id: 5, date: '01/12/2026', time: '16:01:18', type: 'Cổng', device: '—', op: 'Giao hàng', conts: ['OOLU0384304'], locs: ['Vách trái', 'Vách phải'], dmgs: [{ k: 'tear', t: 'tear – Rách' }, { k: 'rust', t: 'rust – Gỉ sét' }], conf: 51.3, img: 'assets/images/gate/gate-2-trai.jpg' },
-      { id: 6, date: '01/12/2026', time: '15:47:26', type: 'Cổng', device: '—', op: 'Giao hàng', conts: ['CSLU2276855', 'CSLU2201202'], locs: ['Mặt nóc', 'Vách trái', 'Vách phải'], dmgs: [{ k: 'other', t: 'other_damage – Hư hỏng khác' }, { k: 'tear', t: 'tear – Rách' }, { k: 'dent', t: 'dent – Móp / lõm' }], conf: 92.4, img: 'assets/images/gate/gate-1-noc.jpg' },
-      { id: 7, date: '01/12/2026', time: '11:21:05', type: 'Cẩu', device: 'STS-02', op: 'Xếp tàu', conts: ['TCNU1665156'], locs: ['Cửa sau'], dmgs: [{ k: 'other', t: 'other_damage – Mất seal' }], conf: 91.2, img: 'assets/images/img-1.jpg' },
-      { id: 8, date: '01/12/2026', time: '11:14:49', type: 'Cẩu', device: 'STS-01', op: 'Xếp tàu', conts: ['ONEU0187665'], locs: ['Vách trái'], dmgs: [{ k: 'tear', t: 'tear – Thủng vách' }], conf: 89.5, img: 'assets/images/img-2.jpg' },
-      { id: 9, date: '01/12/2026', time: '11:06:32', type: 'Cẩu', device: 'STS-03', op: 'Dỡ tàu', conts: ['WHSU3283019'], locs: ['Vách trái'], dmgs: [{ k: 'dent', t: 'dent – Móp / lõm' }], conf: 84.0, img: 'assets/images/img-2.jpg' },
-      { id: 10, date: '01/12/2026', time: '10:55:19', type: 'Cẩu', device: 'STS-02', op: 'Xếp tàu', conts: ['ONEU0822267'], locs: ['Mặt nóc'], dmgs: [{ k: 'rust', t: 'rust – Gỉ sét' }], conf: 61.5, img: 'assets/images/img-1.jpg' },
-      { id: 11, date: '01/12/2026', time: '14:10:52', type: 'Cổng', device: '—', op: 'Hạ bãi', conts: ['FCIU5311411'], locs: ['Vách trái', 'Vách phải'], dmgs: [{ k: 'other', t: 'other_damage – Hư hỏng khác' }, { k: 'dent', t: 'dent – Móp / lõm' }], conf: 82.1, img: 'assets/images/gate/gate-3-phai.jpg' },
-      { id: 12, date: '01/12/2026', time: '10:38:12', type: 'Cẩu', device: 'STS-04', op: 'Dỡ tàu', conts: ['WHSU6416497'], locs: ['Vách phải'], dmgs: [{ k: 'rust', t: 'rust – Gỉ sét' }], conf: 78.8, img: 'assets/images/img-1.jpg' }
+      { id: 1, date: '01/12/2026', time: '16:47:09', type: 'Cổng', device: 'Ra 4', vessel: 'WAN HAI 316 S021', op: 'Giao hàng', conts: ['CSNU2575766', 'CSLU2374595'], locs: ['Mặt nóc', 'Vách trái', 'Vách phải'], dmgs: [{ k: 'other', t: 'other_damage – Hư hỏng khác' }, { k: 'dent', t: 'dent – Móp / lõm' }], conf: 88.4, img: 'assets/images/gate/gate-1-noc.jpg' },
+      { id: 2, date: '01/12/2026', time: '16:27:03', type: 'Cổng', device: 'Ra 4', vessel: 'WAN HAI 316 S021', op: 'Giao hàng', conts: ['OOCU8831681'], locs: ['Vách phải'], dmgs: [{ k: 'tear', t: 'tear – Rách' }], conf: 25.3, img: 'assets/images/gate/gate-3-phai.jpg' },
+      { id: 3, date: '01/12/2026', time: '16:21:42', type: 'Cổng', device: 'Ra 4', vessel: 'MSC LENA 656E', op: 'Giao hàng', conts: ['GMDU8182394'], locs: ['Mặt nóc'], dmgs: [{ k: 'rust', t: 'rust – Gỉ sét' }], conf: 44.9, img: 'assets/images/gate/gate-1-noc.jpg' },
+      { id: 4, date: '01/12/2026', time: '16:14:58', type: 'Cổng', device: 'Vào 1', vessel: 'ONE HARMONY 037N', op: 'Hạ bãi', conts: ['OOLU0943402'], locs: ['Vách trái'], dmgs: [{ k: 'dent', t: 'dent – Móp / lõm' }], conf: 83.6, img: 'assets/images/gate/gate-2-trai.jpg' },
+      { id: 5, date: '01/12/2026', time: '16:01:18', type: 'Cổng', device: 'Ra 4', vessel: 'WAN HAI 316 S021', op: 'Giao hàng', conts: ['OOLU0384304'], locs: ['Vách trái', 'Vách phải'], dmgs: [{ k: 'tear', t: 'tear – Rách' }, { k: 'rust', t: 'rust – Gỉ sét' }], conf: 51.3, img: 'assets/images/gate/gate-2-trai.jpg' },
+      { id: 6, date: '01/12/2026', time: '15:47:26', type: 'Cổng', device: 'Ra 4', vessel: 'MSC LENA 656E', op: 'Giao hàng', conts: ['CSLU2276855', 'CSLU2201202'], locs: ['Mặt nóc', 'Vách trái', 'Vách phải'], dmgs: [{ k: 'other', t: 'other_damage – Hư hỏng khác' }, { k: 'tear', t: 'tear – Rách' }, { k: 'dent', t: 'dent – Móp / lõm' }], conf: 92.4, img: 'assets/images/gate/gate-1-noc.jpg' },
+      { id: 7, date: '01/12/2026', time: '11:21:05', type: 'Cẩu', device: 'STS-02', vessel: 'ONE HARMONY 037N', op: 'Xếp tàu', conts: ['TCNU1665156'], locs: ['Cửa sau'], dmgs: [{ k: 'other', t: 'other_damage – Mất seal' }], conf: 91.2, img: 'assets/images/img-1.jpg' },
+      { id: 8, date: '01/12/2026', time: '11:14:49', type: 'Cẩu', device: 'STS-01', vessel: 'ONE HARMONY 037N', op: 'Xếp tàu', conts: ['ONEU0187665'], locs: ['Vách trái'], dmgs: [{ k: 'tear', t: 'tear – Thủng vách' }], conf: 89.5, img: 'assets/images/img-2.jpg' },
+      { id: 9, date: '01/12/2026', time: '11:06:32', type: 'Cẩu', device: 'STS-03', vessel: 'WAN HAI 316 S021', op: 'Dỡ tàu', conts: ['WHSU3283019'], locs: ['Vách trái'], dmgs: [{ k: 'dent', t: 'dent – Móp / lõm' }], conf: 84.0, img: 'assets/images/img-2.jpg' },
+      { id: 10, date: '01/12/2026', time: '10:55:19', type: 'Cẩu', device: 'STS-02', vessel: 'ONE HARMONY 037N', op: 'Xếp tàu', conts: ['ONEU0822267'], locs: ['Mặt nóc'], dmgs: [{ k: 'rust', t: 'rust – Gỉ sét' }], conf: 61.5, img: 'assets/images/img-1.jpg' },
+      { id: 11, date: '01/12/2026', time: '14:10:52', type: 'Cổng', device: 'Vào 2', vessel: 'MSC LENA 656E', op: 'Hạ bãi', conts: ['FCIU5311411'], locs: ['Vách trái', 'Vách phải'], dmgs: [{ k: 'other', t: 'other_damage – Hư hỏng khác' }, { k: 'dent', t: 'dent – Móp / lõm' }], conf: 82.1, img: 'assets/images/gate/gate-3-phai.jpg' },
+      { id: 12, date: '01/12/2026', time: '10:38:12', type: 'Cẩu', device: 'STS-04', vessel: 'WAN HAI 316 S021', op: 'Dỡ tàu', conts: ['WHSU6416497'], locs: ['Vách phải'], dmgs: [{ k: 'rust', t: 'rust – Gỉ sét' }], conf: 78.8, img: 'assets/images/img-1.jpg' }
     ];
 
     const $ = id => document.getElementById(id);
@@ -594,12 +607,14 @@
     function getFiltered() {
       const fType = $('fType').value;
       const fDev = $('fDevice').value;
+      const fVes = $('fVessel').value;
       const fOp = $('fOp').value;
       const fDmg = $('fDmg').value;
       const q = $('fCont').value.trim().toUpperCase();
       return RECORDS.filter(r => {
         if (fType !== 'all' && r.type !== fType) return false;
         if (fDev !== 'all' && r.device !== fDev) return false;
+        if (fVes !== 'all' && r.vessel !== fVes) return false;
         if (fOp !== 'all' && r.op !== fOp) return false;
         if (fDmg !== 'all' && !r.dmgs.some(d => d.k === fDmg)) return false;
         if (q && !r.conts.join(' ').toUpperCase().includes(q)) return false;
@@ -611,11 +626,11 @@
       const list = getFiltered();
       const twin = list.filter(r => r.conts.length > 1).length;
       const single = list.length - twin;
-      const devs = new Set(list.map(r => r.device).filter(d => d && d !== '—'));
+      const devs = new Set(list.map(r => r.device));
 
       $('kpiTotal').textContent = list.length;
       $('kpiSplit').textContent = `${single} cont đơn · ${twin} cont kẹp`;
-      $('kpiDevices').textContent = `${devs.size} cẩu STS`;
+      $('kpiDevices').textContent = `${devs.size} thiết bị`;
       $('gridCount').textContent = `${list.length} / ${RECORDS.length} phiên`;
 
       $('gridTbody').innerHTML = list.map((r, i) => {
@@ -654,6 +669,7 @@
           $('modalImg').src = rec.img;
           $('mType').textContent = rec.type;
           $('mDevice').textContent = rec.device;
+          $('mVessel').textContent = rec.vessel;
           $('mOp').textContent = rec.op;
           $('mTime').textContent = `${rec.time} · ${rec.date}`;
           $('mCont').textContent = rec.conts.join(', ');
@@ -668,12 +684,14 @@
     $('btnSearch').addEventListener('click', render);
     $('fType').addEventListener('change', render);
     $('fDevice').addEventListener('change', render);
+    $('fVessel').addEventListener('change', render);
     $('fOp').addEventListener('change', render);
     $('fDmg').addEventListener('change', render);
     $('fCont').addEventListener('keydown', e => { if (e.key === 'Enter') render(); });
     $('btnReset').addEventListener('click', () => {
       $('fType').value = 'all';
       $('fDevice').value = 'all';
+      $('fVessel').value = 'all';
       $('fOp').value = 'all';
       $('fDmg').value = 'all';
       $('fCont').value = '';
