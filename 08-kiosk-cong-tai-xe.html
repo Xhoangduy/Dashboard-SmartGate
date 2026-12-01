@@ -460,6 +460,7 @@
 .sg-user-pill{display:inline-flex;align-items:center;gap:6px;background:#ffffff1a;border:1px solid #ffffff29;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;color:#fff}
 .sg-role-tag{background:#f59e0b;color:#0f172a;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;letter-spacing:.03em}
 
+.sg-logout-btn{display:inline-flex;align-items:center;gap:5px;background:#ffffff14;border:1px solid #ffffff33;color:#fff;padding:5px 11px;border-radius:8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s ease}.sg-logout-btn:hover{background:#ec3237;border-color:#ec3237}
 </style>
 </head>
 <body>
@@ -490,7 +491,16 @@
         </div>
       </div>
     </nav>
-    <span class="sg-time mono">01/12/2026 18:52</span>
+    <div class="sg-right-meta">
+      <span class="sg-user-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        admin <span class="sg-role-tag">ADMIN</span>
+      </span>
+      <button type="button" class="sg-logout-btn" onclick="alert('Đã đăng xuất khỏi hệ thống SmartGate')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Đăng xuất
+      </button>
+    </div>
   </header>
 
   <main class="kiosk-outer">
