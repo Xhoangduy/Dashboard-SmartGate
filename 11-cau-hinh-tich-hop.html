@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cấu hình Tích hợp &amp; Cảnh báo · SmartGate</title>
+  <style>
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/font-4.woff2") format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/font-6.woff2") format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 500; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 600; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 700; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 800; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100vh; background: #f3f6fa; color: #14233a; font-family: 'Lexend Deca', system-ui, -apple-system, sans-serif; font-size: 13px; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    .sg-header { background: #00467f; border-bottom: 3px solid #ec3237; color: #fff; padding: 10px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .sg-brand { display: flex; align-items: center; gap: 10px; }
+    .sg-logo { width: 38px; height: 38px; border: 1px solid #ffffff99; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+    .sg-nav-center { display: flex; justify-content: flex-start; align-items: center; gap: 4px; flex-wrap: wrap; margin-left: 8px; }
+    .sg-nav-item { position: relative; }
+    .sg-nav-item::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
+    .sg-nav-btn { color: #fff !important; text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 11px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; background: transparent; border: 0; font-family: inherit; transition: background .15s ease; white-space: nowrap; }
+    .sg-nav-btn:hover { background: #ffffff1f; }
+    .sg-nav-btn.active { background: #ffffff29; }
+    .sg-dd-menu { position: absolute; top: calc(100% + 4px); left: 0; min-width: 230px; background: #fff; border: 1px solid #dbe3ee; border-radius: 10px; padding: 6px; box-shadow: 0 12px 28px rgba(15,23,42,.18); display: none; flex-direction: column; gap: 2px; z-index: 300; }
+    .sg-nav-item:hover .sg-dd-menu, .sg-nav-item:focus-within .sg-dd-menu { display: flex; }
+    .sg-dd-link { color: #14233a !important; text-decoration: none; font-weight: 600; font-size: 13px; padding: 9px 12px; border-radius: 7px; display: flex; align-items: center; justify-content: space-between; white-space: nowrap; }
+    .sg-dd-link:hover { background: #eff6ff; color: #00467f !important; }
+    .sg-dd-link.active { background: #dbeafe; color: #00467f !important; font-weight: 800; }
+    .sg-badge-red { background: #ec3237; color: #fff; border-radius: 99px; padding: 1px 7px; font-size: 11px; font-weight: 800; margin-left: 4px; }
+    .sg-right-meta { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sg-user-pill { display: inline-flex; align-items: center; gap: 6px; background: #ffffff1a; border: 1px solid #ffffff29; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; }
+    .sg-role-tag { background: #f59e0b; color: #0f172a; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; }
+    .sg-logout-btn { display: inline-flex; align-items: center; gap: 5px; background: #ffffff14; border: 1px solid #ffffff33; color: #fff; padding: 5px 11px; border-radius: 8px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .sg-logout-btn:hover { background: #ec3237; border-color: #ec3237; }
+
+    .page-wrap { max-width: 1280px; margin: 0 auto; padding: 18px 24px 32px; display: flex; flex-direction: column; gap: 14px; }
+    .cfg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .cfg-card { background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .cfg-title { font-size: 14px; font-weight: 800; color: #00467f; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .f-group { display: flex; flex-direction: column; gap: 4px; }
+    .f-label { font-size: 11.5px; font-weight: 700; color: #475569; }
+    .f-input, .f-select { height: 38px; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font: inherit; font-size: 12.5px; color: #14233a; background: #fff; outline: none; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+    .btn-primary { height: 38px; padding: 0 18px; border-radius: 8px; border: 0; background: #1d4ed8; color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-outline { height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #1e293b; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    @media (max-width: 860px) { .cfg-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="sg-header">
+    <div class="sg-brand">
+      <span class="sg-logo">CEH</span>
+      <div>
+        <div style="font-weight: 800; font-size: 16px; letter-spacing: .02em">SMARTGATE · ĐIỀU ĐỘ</div>
+        <div style="font-size: 11.5px; color: #cfe2f5">Tân Cảng Sài Gòn · OCR Cổng &amp; Cầu tàu</div>
+      </div>
+    </div>
+    <nav aria-label="Phân hệ" class="sg-nav-center">
+      <a href="01-tong-quan-cong-cau-tau.html" class="sg-nav-btn">Tổng quan</a>
+      <div class="sg-nav-item">
+        <button type="button" class="sg-nav-btn">Giám sát <span style="font-size:10px;opacity:.85">&#9662;</span></button>
+        <div class="sg-dd-menu">
+          <a href="04-giam-sat-cong.html" class="sg-dd-link">Giám sát Cổng</a>
+          <a href="05-giam-sat-cau-tau-sts.html" class="sg-dd-link">Giám sát Cẩu tàu STS</a>
+          <a href="06-giam-sat-container-dieu-do.html" class="sg-dd-link">Giám sát OCR</a>
+          <a href="08-kiosk-cong-tai-xe.html" class="sg-dd-link">Kiosk Cổng</a>
+        </div>
+      </div>
+      <div class="sg-nav-item">
+        <button type="button" class="sg-nav-btn">Thống kê báo cáo <span class="sg-badge-red">23</span> <span style="font-size:10px;opacity:.85">&#9662;</span></button>
+        <div class="sg-dd-menu">
+          <a href="03-trung-tam-canh-bao-sai-khac.html" class="sg-dd-link">Cảnh báo <span class="sg-badge-red">23</span></a>
+          <a href="07-ti-le-doi-chieu-ocr.html" class="sg-dd-link">Tỉ lệ đối chiếu OCR</a>
+        </div>
+      </div>
+      <div class="sg-nav-item">
+        <button type="button" class="sg-nav-btn active">Công cụ <span style="font-size:10px;opacity:.85">&#9662;</span></button>
+        <div class="sg-dd-menu">
+          <a href="09-cau-hinh-thiet-bi.html" class="sg-dd-link">Cấu hình Thiết bị</a>
+          <a href="10-cau-hinh-camera.html" class="sg-dd-link">Cấu hình Camera &amp; OCR</a>
+          <a href="11-cau-hinh-tich-hop.html" class="sg-dd-link active">Cấu hình Tích hợp &amp; Cảnh báo</a>
+        </div>
+      </div>
+    </nav>
+    <div class="sg-right-meta">
+      <span class="sg-user-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        admin <span class="sg-role-tag">ADMIN</span>
+      </span>
+      <button type="button" class="sg-logout-btn" onclick="alert('Đã đăng xuất khỏi hệ thống SmartGate')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Đăng xuất
+      </button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="cfg-grid">
+      <section class="cfg-card">
+        <div class="cfg-title">1. Kết nối TOS / Tally &amp; PINCODE</div>
+        <div class="f-group"><span class="f-label">TOS API Endpoint</span><input class="f-input mono" value="https://tos-api.tancang.vn/v2/smartgate" /></div>
+        <div class="f-group"><span class="f-label">Tally STS Endpoint</span><input class="f-input mono" value="https://tally.tancang.vn/api/sts-moves" /></div>
+        <div class="f-group"><span class="f-label">Chu kỳ đồng bộ (giây)</span><input class="f-input mono" type="number" value="5" /></div>
+        <div><button class="btn-outline" onclick="alert('Kết nối TOS & Tally thành công (HTTP 200 · 18ms)')">Kiểm tra kết nối TOS</button></div>
+      </section>
+
+      <section class="cfg-card">
+        <div class="cfg-title">2. Quy tắc Đối chiếu &amp; Tự động mở Barrier</div>
+        <div class="f-group"><span class="f-label">Ngưỡng tin cậy AI OCR tự động mở Barrier (%)</span><input class="f-input mono" type="number" value="90" /></div>
+        <div class="f-group"><span class="f-label">Sai số trọng lượng cho phép (tấn)</span><input class="f-input mono" value="1.0" /></div>
+        <div class="toggle-row"><span>Tự động giữ xe khi mất Seal hoặc sai ISO</span><input type="checkbox" checked /></div>
+        <div class="toggle-row"><span>Hiển thị chỉ dẫn vị trí bãi lên Kiosk tài xế</span><input type="checkbox" checked /></div>
+      </section>
+
+      <section class="cfg-card" style="grid-column: 1 / -1">
+        <div class="cfg-title">3. Kênh nhận Cảnh báo Điều độ</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="f-group"><span class="f-label">Webhook Telegram / Zalo nhóm Điều độ</span><input class="f-input mono" value="https://api.telegram.org/bot.../sendMessage" /></div>
+          <div class="f-group"><span class="f-label">Email nhận báo cáo sai khác</span><input class="f-input" value="dieudo-smartgate@cehsoft.vn" /></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px">
+          <button class="btn-primary" onclick="alert('Đã lưu toàn bộ cấu hình Tích hợp & Cảnh báo!')">Lưu cấu hình</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

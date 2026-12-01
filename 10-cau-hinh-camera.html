@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cấu hình Camera &amp; OCR · SmartGate</title>
+  <style>
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/font-4.woff2") format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/font-6.woff2") format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 500; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 600; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 700; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 800; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100vh; background: #f3f6fa; color: #14233a; font-family: 'Lexend Deca', system-ui, -apple-system, sans-serif; font-size: 13px; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    .sg-header { background: #00467f; border-bottom: 3px solid #ec3237; color: #fff; padding: 10px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .sg-brand { display: flex; align-items: center; gap: 10px; }
+    .sg-logo { width: 38px; height: 38px; border: 1px solid #ffffff99; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+    .sg-nav-center { display: flex; justify-content: flex-start; align-items: center; gap: 4px; flex-wrap: wrap; margin-left: 8px; }
+    .sg-nav-item { position: relative; }
+    .sg-nav-item::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
+    .sg-nav-btn { color: #fff !important; text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 11px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; background: transparent; border: 0; font-family: inherit; transition: background .15s ease; white-space: nowrap; }
+    .sg-nav-btn:hover { background: #ffffff1f; }
+    .sg-nav-btn.active { background: #ffffff29; }
+    .sg-dd-menu { position: absolute; top: calc(100% + 4px); left: 0; min-width: 230px; background: #fff; border: 1px solid #dbe3ee; border-radius: 10px; padding: 6px; box-shadow: 0 12px 28px rgba(15,23,42,.18); display: none; flex-direction: column; gap: 2px; z-index: 300; }
+    .sg-nav-item:hover .sg-dd-menu, .sg-nav-item:focus-within .sg-dd-menu { display: flex; }
+    .sg-dd-link { color: #14233a !important; text-decoration: none; font-weight: 600; font-size: 13px; padding: 9px 12px; border-radius: 7px; display: flex; align-items: center; justify-content: space-between; white-space: nowrap; }
+    .sg-dd-link:hover { background: #eff6ff; color: #00467f !important; }
+    .sg-dd-link.active { background: #dbeafe; color: #00467f !important; font-weight: 800; }
+    .sg-badge-red { background: #ec3237; color: #fff; border-radius: 99px; padding: 1px 7px; font-size: 11px; font-weight: 800; margin-left: 4px; }
+    .sg-right-meta { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sg-user-pill { display: inline-flex; align-items: center; gap: 6px; background: #ffffff1a; border: 1px solid #ffffff29; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; }
+    .sg-role-tag { background: #f59e0b; color: #0f172a; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; }
+    .sg-logout-btn { display: inline-flex; align-items: center; gap: 5px; background: #ffffff14; border: 1px solid #ffffff33; color: #fff; padding: 5px 11px; border-radius: 8px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .sg-logout-btn:hover { background: #ec3237; border-color: #ec3237; }
+
+    .page-wrap { max-width: 1560px; margin: 0 auto; padding: 16px 24px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .toolbar-card { background: #fff; border: 1px solid #dbe3ee; border-radius: 10px; padding: 12px 16px; display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+    .f-group { display: flex; flex-direction: column; gap: 4px; min-width: 160px; }
+    .f-label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+    .f-input, .f-select { height: 36px; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font: inherit; font-size: 12.5px; color: #14233a; background: #fff; outline: none; }
+    .btn-primary { height: 36px; padding: 0 14px; border-radius: 7px; border: 0; background: #1d4ed8; color: #fff; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-sm { padding: 5px 9px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .btn-sm:hover { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+
+    .grid-card { background: #fff; border: 1px solid #dbe3ee; border-radius: 10px; overflow: hidden; }
+    .grid-header { padding: 12px 16px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+    .grid-title { font-size: 13px; font-weight: 800; color: #00467f; text-transform: uppercase; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .data-table th { background: #f8fafc; color: #475569; font-weight: 700; font-size: 11px; text-transform: uppercase; text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+    .data-table td { padding: 10px 12px; border-bottom: 1px solid #eef2f6; vertical-align: middle; }
+    .data-table tbody tr:hover { background: #f8fbff; }
+
+    .ai-chip { display: inline-block; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 5px; margin: 1px 2px; }
+    .b-on { background: #dcfce7; color: #15803d; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.78); display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border-radius: 12px; max-width: 720px; width: 100%; overflow: hidden; }
+    .modal-head { background: #00467f; color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .preview-stage { position: relative; background: #0f172a; padding: 12px; text-align: center; }
+    .preview-stage img { max-width: 100%; max-height: 360px; border-radius: 6px; }
+    .roi-box { position: absolute; border: 2px dashed #22c55e; top: 24%; left: 18%; width: 64%; height: 52%; pointer-events: none; }
+    .roi-tag { position: absolute; top: -22px; left: 0; background: #16a34a; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header class="sg-header">
+    <div class="sg-brand">
+      <span class="sg-logo">CEH</span>
+      <div>
+        <div style="font-weight: 800; font-size: 16px; letter-spacing: .02em">SMARTGATE · ĐIỀU ĐỘ</div>
+        <div style="font-size: 11.5px; color: #cfe2f5">Tân Cảng Sài Gòn · OCR Cổng &amp; Cầu tàu</div>
+      </div>
+    </div>
+    <nav aria-label="Phân hệ" class="sg-nav-center">
+      <a href="01-tong-quan-cong-cau-tau.html" class="sg-nav-btn">Tổng quan</a>
+      <div class="sg-nav-item">
+        <button type="button" class="sg-nav-btn">Giám sát <span style="font-size:10px;opacity:.85">&#9662;</span></button>
+        <div class="sg-dd-menu">
+          <a href="04-giam-sat-cong.html" class="sg-dd-link">Giám sát Cổng</a>
+          <a href="05-giam-sat-cau-tau-sts.html" class="sg-dd-link">Giám sát Cẩu tàu STS</a>
+          <a href="06-giam-sat-container-dieu-do.html" class="sg-dd-link">Giám sát OCR</a>
+          <a href="08-kiosk-cong-tai-xe.html" class="sg-dd-link">Kiosk Cổng</a>
+        </div>
+      </div>
+      <div class="sg-nav-item">
+        <button type="button" class="sg-nav-btn">Thống kê báo cáo <span class="sg-badge-red">23</span> <span style="font-size:10px;opacity:.85">&#9662;</span></button>
+        <div class="sg-dd-menu">
+          <a href="03-trung-tam-canh-bao-sai-khac.html" class="sg-dd-link">Cảnh báo <span class="sg-badge-red">23</span></a>
+          <a href="07-ti-le-doi-chieu-ocr.html" class="sg-dd-link">Tỉ lệ đối chiếu OCR</a>
+        </div>
+      </div>
+      <div class="sg-nav-item">
+        <button type="button" class="sg-nav-btn active">Công cụ <span style="font-size:10px;opacity:.85">&#9662;</span></button>
+        <div class="sg-dd-menu">
+          <a href="09-cau-hinh-thiet-bi.html" class="sg-dd-link">Cấu hình Thiết bị</a>
+          <a href="10-cau-hinh-camera.html" class="sg-dd-link active">Cấu hình Camera &amp; OCR</a>
+          <a href="11-cau-hinh-tich-hop.html" class="sg-dd-link">Cấu hình Tích hợp &amp; Cảnh báo</a>
+        </div>
+      </div>
+    </nav>
+    <div class="sg-right-meta">
+      <span class="sg-user-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        admin <span class="sg-role-tag">ADMIN</span>
+      </span>
+      <button type="button" class="sg-logout-btn" onclick="alert('Đã đăng xuất khỏi hệ thống SmartGate')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Đăng xuất
+      </button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="toolbar-card">
+      <div class="f-group">
+        <span class="f-label">Điểm gắn Camera</span>
+        <select class="f-select" id="fPoint">
+          <option value="all">Tất cả điểm (Cổng &amp; STS)</option>
+          <option value="Cổng Ra 4">Cổng Ra 4</option>
+          <option value="Cổng Vào 1">Cổng Vào 1</option>
+          <option value="STS-01">STS-01</option>
+          <option value="STS-02">STS-02</option>
+        </select>
+      </div>
+      <div class="f-group">
+        <span class="f-label">Góc chụp</span>
+        <select class="f-select" id="fAngle">
+          <option value="all">Tất cả góc</option>
+          <option value="Nóc">Nóc</option>
+          <option value="Vách trái">Vách trái</option>
+          <option value="Vách phải">Vách phải</option>
+          <option value="Số container">Số container</option>
+        </select>
+      </div>
+      <div class="f-group" style="flex:1">
+        <span class="f-label">Tìm Camera / RTSP</span>
+        <input class="f-input" id="fQuery" type="text" placeholder="Mã camera hoặc địa chỉ RTSP..." />
+      </div>
+      <button class="btn-primary" onclick="alert('Đã đồng bộ cấu hình Camera xuống Edge AI Box!')">Lưu &amp; Đồng bộ AI</button>
+    </section>
+
+    <section class="grid-card">
+      <div class="grid-header">
+        <span class="grid-title">CẤU HÌNH CAMERA &amp; NGƯỠNG NHẬN DIỆN AI OCR</span>
+        <span class="mono" id="camCount" style="font-size:12px;color:#64748b;font-weight:700">8 camera</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Mã Camera</th>
+              <th>Điểm gắn</th>
+              <th>Góc chụp</th>
+              <th>RTSP Stream</th>
+              <th>Độ phân giải / FPS</th>
+              <th>Ngưỡng AI</th>
+              <th>Module kích hoạt</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="camTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="pTitle" style="font-weight:800">Xem luồng &amp; Vùng nhận diện ROI</span>
+        <button onclick="document.getElementById('previewModal').classList.remove('open')" style="background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:6px;padding:5px 10px;cursor:pointer;font-weight:700">Đóng &times;</button>
+      </div>
+      <div class="preview-stage">
+        <img id="pImg" src="assets/images/gate/gate-1-noc.jpg" alt="Preview" />
+        <div class="roi-box"><span class="roi-tag">VÙNG ROI OCR · NGƯỠNG ≥ 85%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CAMS = [
+      { id: 'CAM-R4-TOP', point: 'Cổng Ra 4', angle: 'Nóc', rtsp: 'rtsp://10.16.10.41:554/stream1', res: '2560x1440 · 25fps', th: '85%', ai: ['Hư hỏng (dent/rust)', 'Mã ISO'], img: 'assets/images/gate/gate-1-noc.jpg' },
+      { id: 'CAM-R4-L', point: 'Cổng Ra 4', angle: 'Vách trái', rtsp: 'rtsp://10.16.10.42:554/stream1', res: '2560x1440 · 25fps', th: '85%', ai: ['Số Cont', 'Hư hỏng'], img: 'assets/images/gate/gate-2-trai.jpg' },
+      { id: 'CAM-R4-R', point: 'Cổng Ra 4', angle: 'Vách phải', rtsp: 'rtsp://10.16.10.43:554/stream1', res: '2560x1440 · 25fps', th: '85%', ai: ['Số Cont', 'Hư hỏng'], img: 'assets/images/gate/gate-3-phai.jpg' },
+      { id: 'CAM-R4-NO', point: 'Cổng Ra 4', angle: 'Số container', rtsp: 'rtsp://10.16.10.44:554/stream1', res: '1920x1080 · 30fps', th: '90%', ai: ['Số Cont', 'ISO', 'Seal'], img: 'assets/images/gate/gate-4-socont1.jpg' },
+      { id: 'CAM-V1-LPR', point: 'Cổng Vào 1', angle: 'Số container', rtsp: 'rtsp://10.16.10.11:554/stream1', res: '1920x1080 · 30fps', th: '88%', ai: ['Biển số LPR', 'Số Cont'], img: 'assets/images/gate/gate-5-socont2.jpg' },
+      { id: 'CAM-STS01-TOP', point: 'STS-01', angle: 'Nóc', rtsp: 'rtsp://10.16.20.11:554/spreader', res: '2560x1440 · 25fps', th: '85%', ai: ['Số Cont', 'Hư hỏng'], img: 'assets/images/img-2.jpg' },
+      { id: 'CAM-STS01-SIDE', point: 'STS-01', angle: 'Vách trái', rtsp: 'rtsp://10.16.20.12:554/side', res: '1920x1080 · 25fps', th: '85%', ai: ['Số Cont', 'IMDG'], img: 'assets/images/img-1.jpg' },
+      { id: 'CAM-STS02-SEAL', point: 'STS-02', angle: 'Số container', rtsp: 'rtsp://10.16.20.22:554/door', res: '1920x1080 · 30fps', th: '88%', ai: ['Seal cửa', 'Số Cont'], img: 'assets/images/img-1.jpg' }
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    function render() {
+      const p = $('fPoint').value;
+      const a = $('fAngle').value;
+      const q = $('fQuery').value.trim().toUpperCase();
+      const list = CAMS.filter(c => {
+        if (p !== 'all' && c.point !== p) return false;
+        if (a !== 'all' && c.angle !== a) return false;
+        if (q && !(c.id + ' ' + c.rtsp).toUpperCase().includes(q)) return false;
+        return true;
+      });
+      $('camCount').textContent = `${list.length} camera`;
+      $('camTbody').innerHTML = list.map((c, i) => `
+        <tr>
+          <td style="color:#64748b;font-weight:700">${i + 1}</td>
+          <td class="mono" style="font-weight:800;color:#00467f">${c.id}</td>
+          <td style="font-weight:700">${c.point}</td>
+          <td>${c.angle}</td>
+          <td class="mono" style="font-size:11.5px;color:#475569">${c.rtsp}</td>
+          <td class="mono" style="font-size:11.5px">${c.res}</td>
+          <td class="mono" style="font-weight:800;color:#15803d">${c.th}</td>
+          <td>${c.ai.map(x => `<span class="ai-chip">${x}</span>`).join('')}</td>
+          <td><span class="b-on">Đang chạy</span></td>
+          <td><button class="btn-sm" onclick="openPreview('${c.id}')">Xem luồng &amp; ROI</button></td>
+        </tr>
+      `).join('');
+    }
+
+    window.openPreview = (id) => {
+      const c = CAMS.find(x => x.id === id);
+      if (!c) return;
+      $('pTitle').textContent = `${c.id} · ${c.point} (${c.angle})`;
+      $('pImg').src = c.img;
+      $('previewModal').classList.add('open');
+    };
+
+    $('fPoint').addEventListener('change', render);
+    $('fAngle').addEventListener('change', render);
+    $('fQuery').addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
