@@ -250,6 +250,20 @@
   src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qnJy8.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+.sg-nav-center{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.sg-nav-item{position:relative}
+.sg-nav-item::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
+.sg-nav-btn{color:#fff !important;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:transparent;border:0;font-family:inherit;transition:background .15s ease;white-space:nowrap}
+.sg-nav-btn:hover{background:#ffffff1f;color:#fff !important}
+.sg-nav-btn.active{background:#ffffff29;color:#fff !important}
+.sg-dd-menu{position:absolute;top:calc(100% + 4px);left:0;min-width:225px;background:#fff;border:1px solid #dbe3ee;border-radius:10px;padding:6px;box-shadow:0 12px 28px rgba(15,23,42,.18);display:none;flex-direction:column;gap:2px;z-index:300}
+.sg-nav-item:hover .sg-dd-menu,.sg-nav-item:focus-within .sg-dd-menu{display:flex}
+.sg-dd-link{color:#14233a !important;text-decoration:none;font-weight:600;font-size:13px;padding:9px 12px;border-radius:7px;display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
+.sg-dd-link:hover{background:#eff6ff;color:#00467f !important}
+.sg-dd-link.active{background:#dbeafe;color:#00467f !important;font-weight:800}
+.sg-badge-red{background:#ec3237;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:800;margin-left:4px}
+
 </style>
 <style>
 body{margin:0;background:#f3f6fa}
@@ -265,17 +279,26 @@ a{color:#00529c}a:hover{color:#003563}
       <span style="width: 40px; height: 40px; border: 1px solid #ffffff99; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 13px">CEH</span>
       <div><div style="font-weight: 800; font-size: 17px; letter-spacing: .02em">SMARTGATE · ĐIỀU ĐỘ</div><div style="font-size: 12px; color: #cfe2f5">Tân Cảng Sài Gòn · OCR Cổng &amp; Cầu tàu</div></div>
     </div>
-    <nav aria-label="Phân hệ" style="display: flex; gap: 4px; flex-wrap: wrap">
-      <a href="01-tong-quan-cong-cau-tau.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px">Tổng quan</a>
-      <a href="02-giam-sat-luot-container.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px; background: #ffffff26">Giám sát lượt container</a>
-      <a href="03-trung-tam-canh-bao-sai-khac.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px">Cảnh báo <span style="background: #ec3237; border-radius: 99px; padding: 1px 7px; font-size: 12px; margin-left: 4px">23</span></a>
-      <a href="04-giam-sat-cong.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px">Giám sát Cổng</a>
-      <a href="05-giam-sat-cau-tau-sts.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px">Giám sát Cẩu tàu STS</a>
-      <a href="06-giam-sat-container-dieu-do.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px">Giám sát OCR</a>
-      <a href="07-ti-le-doi-chieu-ocr.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px">Tỉ lệ đối chiếu OCR</a>
-      <a href="08-kiosk-cong-tai-xe.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px">Kiosk Cổng</a>
+    <nav aria-label="Phân hệ" class="sg-nav-center">
+      <a href="01-tong-quan-cong-cau-tau.html" class="sg-nav-btn">Tổng quan</a>
+      <div class="sg-nav-item">
+        <button type="button" class="sg-nav-btn">Giám sát <span style="font-size:10px;opacity:.85">&#9662;</span></button>
+        <div class="sg-dd-menu">
+          <a href="04-giam-sat-cong.html" class="sg-dd-link">Giám sát Cổng</a>
+          <a href="05-giam-sat-cau-tau-sts.html" class="sg-dd-link">Giám sát Cẩu tàu STS</a>
+          <a href="06-giam-sat-container-dieu-do.html" class="sg-dd-link">Giám sát OCR</a>
+          <a href="08-kiosk-cong-tai-xe.html" class="sg-dd-link">Kiosk Cổng</a>
+        </div>
+      </div>
+      <div class="sg-nav-item">
+        <button type="button" class="sg-nav-btn">Thống kê báo cáo <span class="sg-badge-red">23</span> <span style="font-size:10px;opacity:.85">&#9662;</span></button>
+        <div class="sg-dd-menu">
+          <a href="03-trung-tam-canh-bao-sai-khac.html" class="sg-dd-link">Cảnh báo <span class="sg-badge-red">23</span></a>
+          <a href="07-ti-le-doi-chieu-ocr.html" class="sg-dd-link">Tỉ lệ đối chiếu OCR</a>
+        </div>
+      </div>
     </nav>
-    <span class="mono" style="margin-left: auto; background: #ffffff1f; padding: 6px 10px; border-radius: 8px; font-weight: 700">01/12/2026 12:01</span>
+    <span class="mono" style=" background: #ffffff1f; padding: 6px 10px; border-radius: 8px; font-weight: 700">01/12/2026 12:01</span>
   </header>
 
   <main style="max-width: 1440px; margin: 0 auto; padding: 20px 28px 28px; display: flex; flex-direction: column; gap: 14px">
@@ -303,7 +326,7 @@ a{color:#00529c}a:hover{color:#003563}
           <button sc-camel-on-click="{{ c.pick }}" style="{{ c.style }}">{{ c.label }} · {{ c.n }}</button>
         </sc-for>
       </div>
-      <button style="margin-left: auto; padding: 9px 14px; border-radius: 8px; border: 1px solid #107c41; background: #107c41; color: #fff; font-weight: 700; font: inherit; font-weight: 700; cursor: pointer">Xuất Excel</button>
+      <button style=" padding: 9px 14px; border-radius: 8px; border: 1px solid #107c41; background: #107c41; color: #fff; font-weight: 700; font: inherit; font-weight: 700; cursor: pointer">Xuất Excel</button>
     </section>
 
     <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start">

@@ -63,7 +63,7 @@
       margin-left: 4px;
     }
     .sg-time {
-      margin-left: auto;
+      
       background: #ffffff1f;
       padding: 6px 10px;
       border-radius: 8px;
@@ -389,7 +389,21 @@
       .kpi-grid { grid-template-columns: 1fr; }
       .modal-body { grid-template-columns: 1fr; }
     }
-  </style>
+  
+.sg-nav-center{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.sg-nav-item{position:relative}
+.sg-nav-item::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
+.sg-nav-btn{color:#fff !important;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:transparent;border:0;font-family:inherit;transition:background .15s ease;white-space:nowrap}
+.sg-nav-btn:hover{background:#ffffff1f;color:#fff !important}
+.sg-nav-btn.active{background:#ffffff29;color:#fff !important}
+.sg-dd-menu{position:absolute;top:calc(100% + 4px);left:0;min-width:225px;background:#fff;border:1px solid #dbe3ee;border-radius:10px;padding:6px;box-shadow:0 12px 28px rgba(15,23,42,.18);display:none;flex-direction:column;gap:2px;z-index:300}
+.sg-nav-item:hover .sg-dd-menu,.sg-nav-item:focus-within .sg-dd-menu{display:flex}
+.sg-dd-link{color:#14233a !important;text-decoration:none;font-weight:600;font-size:13px;padding:9px 12px;border-radius:7px;display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
+.sg-dd-link:hover{background:#eff6ff;color:#00467f !important}
+.sg-dd-link.active{background:#dbeafe;color:#00467f !important;font-weight:800}
+.sg-badge-red{background:#ec3237;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:800;margin-left:4px}
+
+</style>
 </head>
 <body>
   <header class="sg-header">
@@ -400,15 +414,24 @@
         <div style="font-size: 11.5px; color: #cfe2f5">Tân Cảng Sài Gòn · OCR Cổng &amp; Cầu tàu</div>
       </div>
     </div>
-    <nav class="sg-nav" aria-label="Phân hệ">
-      <a href="01-tong-quan-cong-cau-tau.html">Tổng quan</a>
-      <a href="02-giam-sat-luot-container.html">Giám sát lượt container</a>
-      <a href="03-trung-tam-canh-bao-sai-khac.html">Cảnh báo <span class="sg-badge-red">23</span></a>
-      <a href="04-giam-sat-cong.html">Giám sát Cổng</a>
-      <a href="05-giam-sat-cau-tau-sts.html">Giám sát Cẩu tàu STS</a>
-      <a href="06-giam-sat-container-dieu-do.html" class="active">Giám sát OCR</a>
-      <a href="07-ti-le-doi-chieu-ocr.html">Tỉ lệ đối chiếu OCR</a>
-      <a href="08-kiosk-cong-tai-xe.html">Kiosk Cổng</a>
+    <nav aria-label="Phân hệ" class="sg-nav-center">
+      <a href="01-tong-quan-cong-cau-tau.html" class="sg-nav-btn">Tổng quan</a>
+      <div class="sg-nav-item">
+        <button type="button" class="sg-nav-btn active">Giám sát <span style="font-size:10px;opacity:.85">&#9662;</span></button>
+        <div class="sg-dd-menu">
+          <a href="04-giam-sat-cong.html" class="sg-dd-link">Giám sát Cổng</a>
+          <a href="05-giam-sat-cau-tau-sts.html" class="sg-dd-link">Giám sát Cẩu tàu STS</a>
+          <a href="06-giam-sat-container-dieu-do.html" class="sg-dd-link active">Giám sát OCR</a>
+          <a href="08-kiosk-cong-tai-xe.html" class="sg-dd-link">Kiosk Cổng</a>
+        </div>
+      </div>
+      <div class="sg-nav-item">
+        <button type="button" class="sg-nav-btn">Thống kê báo cáo <span class="sg-badge-red">23</span> <span style="font-size:10px;opacity:.85">&#9662;</span></button>
+        <div class="sg-dd-menu">
+          <a href="03-trung-tam-canh-bao-sai-khac.html" class="sg-dd-link">Cảnh báo <span class="sg-badge-red">23</span></a>
+          <a href="07-ti-le-doi-chieu-ocr.html" class="sg-dd-link">Tỉ lệ đối chiếu OCR</a>
+        </div>
+      </div>
     </nav>
     <span class="sg-time mono">01/12/2026 18:25</span>
   </header>
