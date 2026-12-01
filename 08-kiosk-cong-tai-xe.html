@@ -189,18 +189,18 @@
     }
     .demo-btn.active { background: #00467f; color: #fff; }
 
-    /* Main 2-Column Body */
+    /* Main 1-Column Body */
     .kiosk-body {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 18px;
+      grid-template-columns: 1fr;
+      gap: 16px;
       flex: 1;
       min-height: 0;
     }
-    .kiosk-left, .kiosk-right {
+    .kiosk-left {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     /* Status Banner */
@@ -493,10 +493,10 @@
       <!-- Thanh điều khiển trên cùng -->
       <div class="kiosk-topbar">
         <select class="lane-select" id="laneSelect">
-          <option value="CỔNG VÀO 1 - LÀN 1">CỔNG VÀO 1 - LÀN 1</option>
-          <option value="CỔNG VÀO 2 - LÀN 2">CỔNG VÀO 2 - LÀN 2</option>
-          <option value="CỔNG RA 4 - LÀN 4">CỔNG RA 4 - LÀN 4</option>
-          <option value="CỔNG RA 5 - LÀN 5">CỔNG RA 5 - LÀN 5</option>
+          <option value="CỔNG VÀO 1">CỔNG VÀO 1</option>
+          <option value="CỔNG VÀO 2">CỔNG VÀO 2</option>
+          <option value="CỔNG RA 4">CỔNG RA 4</option>
+          <option value="CỔNG RA 5">CỔNG RA 5</option>
         </select>
 
         <input class="kiosk-input mono" id="inpPin" type="text" placeholder="MÃ PINCODE" />
@@ -514,19 +514,18 @@
 
         <!-- Nút mô phỏng luồng xe chạy qua cho demo -->
         <div class="demo-bar" title="Mô phỏng trạng thái xe chạy qua cổng">
-          <button class="demo-btn active" data-mode="waiting">Chờ xe / QR</button>
-          <button class="demo-btn" data-mode="pass">Xe hợp lệ (Mở Barrier)</button>
+          <button class="demo-btn" data-mode="waiting">Chờ xe / QR</button>
+          <button class="demo-btn active" data-mode="pass">Xe hợp lệ (Mở Barrier)</button>
           <button class="demo-btn" data-mode="warn">Cảnh báo (Kiểm tra)</button>
         </div>
       </div>
 
-      <!-- Nội dung 2 cột -->
+      <!-- Nội dung chính -->
       <div class="kiosk-body">
-        <!-- CỘT TRÁI -->
         <div class="kiosk-left">
           <div class="status-banner" id="statusBanner">
-            <div class="status-headline" id="statusHeadline">ĐANG CHỜ XE / QUÉT MÃ QR</div>
-            <div class="status-sub" id="statusSub">Hệ thống sẵn sàng. Mời tài xế chạy xe vào làn hoặc quét mã QR / nhập PINCODE.</div>
+            <div class="status-headline" id="statusHeadline">HỢP LỆ · MỜI XE QUA CỔNG</div>
+            <div class="status-sub" id="statusSub">Đã khớp PINCODE &amp; dữ liệu OCR tự động · Barrier đang mở.</div>
           </div>
 
           <div class="info-panel">
@@ -544,45 +543,6 @@
               <div class="info-row"><span class="info-k">Lộ trình / Vị trí bãi:</span><span class="info-v" id="vRoute" style="color: #0284c7">-</span></div>
               <div class="info-row"><span class="info-k">Yêu cầu cân:</span><span class="info-v" id="vWeight">-</span></div>
             </div>
-          </div>
-        </div>
-
-        <!-- CỘT PHẢI -->
-        <div class="kiosk-right">
-          <div class="cam-panel">
-            <div class="cam-head">
-              <div class="cam-title" id="camTitle">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                <span>CAMERA GIÁM SÁT (CỔNG VÀO 1 - LÀN 1)</span>
-              </div>
-              <span class="live-pill"><span class="live-dot"></span> LIVE</span>
-            </div>
-
-            <div class="cam-tabs" id="camTabs">
-              <button class="cam-tab active" data-cam="0">Cam 1 · Đầu xe</button>
-              <button class="cam-tab" data-cam="1">Cam 2 · Nóc</button>
-              <button class="cam-tab" data-cam="2">Cam 3 · Vách trái</button>
-              <button class="cam-tab" data-cam="3">Cam 4 · Vách phải</button>
-              <button class="cam-tab" data-cam="4">Cam 5 · Số cont</button>
-            </div>
-
-            <div class="cam-viewport" id="camViewport">
-              <div style="text-align: center; padding: 20px">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="opacity: 0.7"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-                <div style="margin-top: 8px; font-weight: 600">Camera đang chờ xe vào làn</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="support-box">
-            <div class="support-title">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              HỖ TRỢ KỸ THUẬT
-            </div>
-            <button class="support-link" id="btnSupport">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              Tôi không thể thực hiện thủ tục qua cổng · Gọi điều độ hỗ trợ
-            </button>
           </div>
         </div>
       </div>
@@ -663,8 +623,7 @@
       }
     };
 
-    let currentMode = 'waiting';
-    let currentCam = 0;
+    let currentMode = 'pass';
 
     const $ = id => document.getElementById(id);
 
@@ -686,28 +645,6 @@
 
       $('inpPin').value = s.inpPin;
       $('inpTruck').value = s.inpTruck;
-
-      const laneText = $('laneSelect').value;
-      $('camTitle').innerHTML = `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <span>CAMERA GIÁM SÁT (${laneText})</span>
-      `;
-
-      const vp = $('camViewport');
-      if (currentMode === 'waiting') {
-        vp.innerHTML = `
-          <div style="text-align: center; padding: 20px">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="opacity: 0.7"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            <div style="margin-top: 8px; font-weight: 600">Camera đang chờ xe vào làn</div>
-          </div>
-        `;
-      } else {
-        const c = CAM_IMGS[currentCam];
-        vp.innerHTML = `
-          <img src="${c.img}" alt="${c.label}" />
-          <div class="cam-overlay">${c.label} · ${s.truck} · ${s.cont}</div>
-        `;
-      }
     }
 
     document.querySelectorAll('.demo-btn').forEach(btn => {
@@ -719,25 +656,12 @@
       });
     });
 
-    document.querySelectorAll('.cam-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.cam-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        currentCam = Number(tab.getAttribute('data-cam'));
-        render();
-      });
-    });
-
     $('laneSelect').addEventListener('change', render);
     $('btnConfirm').addEventListener('click', () => {
       document.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('active'));
       document.querySelector('.demo-btn[data-mode="pass"]').classList.add('active');
       currentMode = 'pass';
       render();
-    });
-
-    $('btnSupport').addEventListener('click', () => {
-      alert('Đã gửi tín hiệu yêu cầu hỗ trợ đến phòng Điều độ Cổng (' + $('laneSelect').value + '). Nhân viên sẽ hỗ trợ ngay!');
     });
 
     $('btnHistory').addEventListener('click', () => $('histModal').classList.add('open'));
