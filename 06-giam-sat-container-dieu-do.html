@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giám sát Container Điều độ · SmartGate OCR</title>
+  <style>
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/font-4.woff2") format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/font-6.woff2") format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 500; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 600; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 700; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 800; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #f3f6fa;
+      color: #14233a;
+      font-family: 'Lexend Deca', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* Header CEHSoft SmartGate */
+    .sg-header {
+      background: #00467f;
+      border-bottom: 3px solid #ec3237;
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .sg-brand { display: flex; align-items: center; gap: 10px; }
+    .sg-logo {
+      width: 38px; height: 38px;
+      border: 1px solid #ffffff99;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 13px;
+    }
+    .sg-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    .sg-nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .sg-nav a:hover { background: #ffffff1a; }
+    .sg-nav a.active { background: #ffffff26; }
+    .sg-badge-red {
+      background: #ec3237;
+      border-radius: 99px;
+      padding: 1px 7px;
+      font-size: 11px;
+      margin-left: 4px;
+    }
+    .sg-time {
+      margin-left: auto;
+      background: #ffffff1f;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    /* Main Container */
+    .page-wrap {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 14px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Top Filter Card */
+    .filter-card {
+      background: #ffffff;
+      border: 1px solid #dbe3ee;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .f-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 135px;
+      flex: 1 1 140px;
+    }
+    .f-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .f-input, .f-select {
+      width: 100%;
+      height: 36px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font: inherit;
+      font-size: 12.5px;
+      color: #14233a;
+      background: #fff;
+      outline: none;
+    }
+    .f-input:focus, .f-select:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+    }
+    .f-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn-search {
+      height: 36px;
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 0 14px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-search:hover { background: #1e40af; }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 7px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .btn-icon:hover { background: #f1f5f9; color: #00467f; }
+    .btn-excel { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
+    .btn-excel:hover { background: #dcfce7; }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #dbe3ee;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-left { display: flex; align-items: center; gap: 12px; }
+    .kpi-ico {
+      width: 38px; height: 38px;
+      border-radius: 9px;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .kpi-title { font-size: 12px; color: #64748b; font-weight: 600; }
+    .kpi-val { font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+    .kpi-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+      width: 220px;
+      max-width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      border-radius: 99px;
+    }
+
+    /* Data Grid Card */
+    .grid-card {
+      background: #ffffff;
+      border: 1px solid #dbe3ee;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .grid-header {
+      padding: 11px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .grid-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #00467f;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .data-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: middle;
+    }
+    .data-table tbody tr:hover {
+      background: #f8fbff;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .badge-gate { background: #dbeafe; color: #1e40af; }
+    .badge-crane { background: #ede9fe; color: #5b21b6; }
+    .badge-op { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
+
+    .loc-chip {
+      display: inline-block;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin: 2px 3px 2px 0;
+    }
+
+    .dmg-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin: 2px 3px 2px 0;
+      white-space: nowrap;
+    }
+    .dmg-dent { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .dmg-tear { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
+    .dmg-rust { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
+    .dmg-other { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    .conf-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .conf-high { background: #dcfce7; color: #15803d; }
+    .conf-mid { background: #fef3c7; color: #b45309; }
+    .conf-low { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+    .btn-detail {
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      color: #dc2626;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .btn-detail:hover {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+    }
+
+    /* Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 880px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: #00467f;
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+    .modal-img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #dbe3ee;
+      max-height: 320px;
+      object-fit: cover;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 12.5px;
+    }
+    .kv-row span:first-child { color: #64748b; }
+    .kv-row span:last-child { font-weight: 700; color: #0f172a; }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .modal-body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sg-header">
+    <div class="sg-brand">
+      <span class="sg-logo">CEH</span>
+      <div>
+        <div style="font-weight: 800; font-size: 16px; letter-spacing: .02em">SMARTGATE · ĐIỀU ĐỘ</div>
+        <div style="font-size: 11.5px; color: #cfe2f5">Tân Cảng Sài Gòn · OCR Cổng &amp; Cầu tàu</div>
+      </div>
+    </div>
+    <nav class="sg-nav" aria-label="Phân hệ">
+      <a href="01-tong-quan-cong-cau-tau.html">Tổng quan</a>
+      <a href="02-giam-sat-luot-container.html">Giám sát lượt container</a>
+      <a href="03-trung-tam-canh-bao-sai-khac.html">Cảnh báo <span class="sg-badge-red">23</span></a>
+      <a href="04-giam-sat-cong.html">Giám sát Cổng</a>
+      <a href="05-giam-sat-cau-tau-sts.html">Giám sát Cẩu tàu STS</a>
+      <a href="06-giam-sat-container-dieu-do.html" class="active">Giám sát Hư hỏng</a>
+    </nav>
+    <span class="sg-time mono">01/12/2026 18:25</span>
+  </header>
+
+  <main class="page-wrap">
+    <!-- Bộ lọc phía trên (đã bỏ Số xe & Số mooc; thêm Loại, Thiết bị, Tác nghiệp) -->
+    <section class="filter-card">
+      <div class="f-group">
+        <span class="f-label">Từ ngày</span>
+        <input class="f-input mono" type="text" value="01/12/2026 00:00:00" />
+      </div>
+      <div class="f-group">
+        <span class="f-label">Đến ngày</span>
+        <input class="f-input mono" type="text" value="01/12/2026 23:59:59" />
+      </div>
+      <div class="f-group" style="max-width: 130px">
+        <span class="f-label">Loại</span>
+        <select class="f-select" id="fType">
+          <option value="all">Tất cả</option>
+          <option value="Cổng">Cổng</option>
+          <option value="Cẩu">Cẩu</option>
+        </select>
+      </div>
+      <div class="f-group" style="max-width: 150px">
+        <span class="f-label">Thiết bị</span>
+        <select class="f-select" id="fDevice">
+          <option value="all">Tất cả thiết bị</option>
+          <option value="Vào 1">Cổng Vào 1</option>
+          <option value="Vào 2">Cổng Vào 2</option>
+          <option value="Ra 4">Cổng Ra 4</option>
+          <option value="STS-01">STS-01</option>
+          <option value="STS-02">STS-02</option>
+          <option value="STS-03">STS-03</option>
+          <option value="STS-04">STS-04</option>
+        </select>
+      </div>
+      <div class="f-group" style="max-width: 150px">
+        <span class="f-label">Tác nghiệp</span>
+        <select class="f-select" id="fOp">
+          <option value="all">Tất cả tác nghiệp</option>
+          <option value="Hạ bãi">Hạ bãi</option>
+          <option value="Giao hàng">Giao hàng</option>
+          <option value="Xếp tàu">Xếp tàu</option>
+          <option value="Dỡ tàu">Dỡ tàu</option>
+        </select>
+      </div>
+      <div class="f-group">
+        <span class="f-label">Tình trạng hư hỏng</span>
+        <select class="f-select" id="fDmg">
+          <option value="all">Tất cả tình trạng</option>
+          <option value="dent">dent – Móp / lõm</option>
+          <option value="tear">tear – Rách</option>
+          <option value="rust">rust – Gỉ sét</option>
+          <option value="other">other_damage – Hư hỏng khác</option>
+        </select>
+      </div>
+      <div class="f-group">
+        <span class="f-label">Số container</span>
+        <input class="f-input" id="fCont" type="text" placeholder="Nhập container..." />
+      </div>
+      <div class="f-actions">
+        <button class="btn-search" id="btnSearch">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Tra cứu
+        </button>
+        <button class="btn-icon btn-excel" title="Xuất Excel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 13 6 6M15 13l-6 6"/></svg>
+        </button>
+        <button class="btn-icon" id="btnReset" title="Làm mới bộ lọc">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3 thẻ KPI tóm tắt -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-left">
+          <div class="kpi-ico" style="background: #fef3c7; color: #d97706">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <div class="kpi-title">Phiên hư hỏng</div>
+            <div class="kpi-val" id="kpiTotal">12</div>
+          </div>
+        </div>
+        <span class="kpi-pill" style="background: #fffbeb; color: #b45309; border: 1px solid #fde68a" id="kpiSplit">10 cont đơn · 2 cont kẹp</span>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-left">
+          <div class="kpi-ico" style="background: #ffe4e6; color: #e11d48">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="kpi-title">Tỷ lệ hư hỏng</div>
+            <div class="progress-track"><div class="progress-fill" style="width: 52.6%"></div></div>
+          </div>
+        </div>
+        <span class="mono" style="font-size: 18px; font-weight: 800; color: #e11d48">52,6%</span>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-left">
+          <div class="kpi-ico" style="background: #dbeafe; color: #1d4ed8">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <div>
+            <div class="kpi-title">Cổng / Cẩu phát sinh</div>
+            <div class="kpi-val" id="kpiDevices">6 thiết bị</div>
+          </div>
+        </div>
+        <span class="kpi-pill" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe" id="kpiDevNote">Cổng &amp; STS</span>
+      </div>
+    </section>
+
+    <!-- Bảng dữ liệu -->
+    <section class="grid-card">
+      <div class="grid-header">
+        <span class="grid-title">DANH SÁCH PHIÊN PHÁT HIỆN HƯ HỎNG</span>
+        <span class="mono" id="gridCount" style="font-size: 12px; color: #64748b; font-weight: 700">12 / 12 phiên</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Thời gian</th>
+              <th>Loại</th>
+              <th>Thiết bị</th>
+              <th>Tác nghiệp</th>
+              <th>Container</th>
+              <th>Vị trí hư hỏng</th>
+              <th>Tình trạng hư hỏng</th>
+              <th>Độ tin cậy</th>
+              <th>Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="gridTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Xem chi tiết -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="modalTitle" style="font-weight: 800; font-size: 14px">Chi tiết phiên hư hỏng</span>
+        <button id="btnCloseModal" style="background: rgba(255,255,255,0.15); color: #fff; border: 0; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-weight: 700">Đóng &times;</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <img id="modalImg" class="modal-img" src="assets/images/gate/gate-1-noc.jpg" alt="Ảnh hư hỏng container" />
+        </div>
+        <div>
+          <div class="kv-row"><span>Loại điểm OCR</span><span id="mType"></span></div>
+          <div class="kv-row"><span>Thiết bị</span><span id="mDevice"></span></div>
+          <div class="kv-row"><span>Tác nghiệp</span><span id="mOp"></span></div>
+          <div class="kv-row"><span>Thời gian</span><span id="mTime" class="mono"></span></div>
+          <div class="kv-row"><span>Container</span><span id="mCont" class="mono"></span></div>
+          <div class="kv-row"><span>Vị trí hư hỏng</span><span id="mLoc"></span></div>
+          <div class="kv-row"><span>Tình trạng</span><span id="mDmg"></span></div>
+          <div class="kv-row"><span>Độ tin cậy AI</span><span id="mConf" class="mono"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RECORDS = [
+      { id: 1, date: '01/12/2026', time: '16:47:09', type: 'Cổng', device: 'Ra 4', op: 'Giao hàng', conts: ['CSNU2575766', 'CSLU2374595'], locs: ['Mặt nóc', 'Vách trái', 'Vách phải'], dmgs: [{ k: 'other', t: 'other_damage – Hư hỏng khác' }, { k: 'dent', t: 'dent – Móp / lõm' }], conf: 88.4, img: 'assets/images/gate/gate-1-noc.jpg' },
+      { id: 2, date: '01/12/2026', time: '16:27:03', type: 'Cổng', device: 'Ra 4', op: 'Giao hàng', conts: ['OOCU8831681'], locs: ['Vách phải'], dmgs: [{ k: 'tear', t: 'tear – Rách' }], conf: 25.3, img: 'assets/images/gate/gate-3-phai.jpg' },
+      { id: 3, date: '01/12/2026', time: '16:21:42', type: 'Cổng', device: 'Ra 4', op: 'Giao hàng', conts: ['GMDU8182394'], locs: ['Mặt nóc'], dmgs: [{ k: 'rust', t: 'rust – Gỉ sét' }], conf: 44.9, img: 'assets/images/gate/gate-1-noc.jpg' },
+      { id: 4, date: '01/12/2026', time: '16:14:58', type: 'Cổng', device: 'Vào 1', op: 'Hạ bãi', conts: ['OOLU0943402'], locs: ['Vách trái'], dmgs: [{ k: 'dent', t: 'dent – Móp / lõm' }], conf: 83.6, img: 'assets/images/gate/gate-2-trai.jpg' },
+      { id: 5, date: '01/12/2026', time: '16:01:18', type: 'Cổng', device: 'Ra 4', op: 'Giao hàng', conts: ['OOLU0384304'], locs: ['Vách trái', 'Vách phải'], dmgs: [{ k: 'tear', t: 'tear – Rách' }, { k: 'rust', t: 'rust – Gỉ sét' }], conf: 51.3, img: 'assets/images/gate/gate-2-trai.jpg' },
+      { id: 6, date: '01/12/2026', time: '15:47:26', type: 'Cổng', device: 'Ra 4', op: 'Giao hàng', conts: ['CSLU2276855', 'CSLU2201202'], locs: ['Mặt nóc', 'Vách trái', 'Vách phải'], dmgs: [{ k: 'other', t: 'other_damage – Hư hỏng khác' }, { k: 'tear', t: 'tear – Rách' }, { k: 'dent', t: 'dent – Móp / lõm' }], conf: 92.4, img: 'assets/images/gate/gate-1-noc.jpg' },
+      { id: 7, date: '01/12/2026', time: '11:21:05', type: 'Cẩu', device: 'STS-02', op: 'Xếp tàu', conts: ['TCNU1665156'], locs: ['Cửa sau'], dmgs: [{ k: 'other', t: 'other_damage – Mất seal' }], conf: 91.2, img: 'assets/images/img-1.jpg' },
+      { id: 8, date: '01/12/2026', time: '11:14:49', type: 'Cẩu', device: 'STS-01', op: 'Xếp tàu', conts: ['ONEU0187665'], locs: ['Vách trái'], dmgs: [{ k: 'tear', t: 'tear – Thủng vách' }], conf: 89.5, img: 'assets/images/img-2.jpg' },
+      { id: 9, date: '01/12/2026', time: '11:06:32', type: 'Cẩu', device: 'STS-03', op: 'Dỡ tàu', conts: ['WHSU3283019'], locs: ['Vách trái'], dmgs: [{ k: 'dent', t: 'dent – Móp / lõm' }], conf: 84.0, img: 'assets/images/img-2.jpg' },
+      { id: 10, date: '01/12/2026', time: '10:55:19', type: 'Cẩu', device: 'STS-02', op: 'Xếp tàu', conts: ['ONEU0822267'], locs: ['Mặt nóc'], dmgs: [{ k: 'rust', t: 'rust – Gỉ sét' }], conf: 61.5, img: 'assets/images/img-1.jpg' },
+      { id: 11, date: '01/12/2026', time: '14:10:52', type: 'Cổng', device: 'Vào 2', op: 'Hạ bãi', conts: ['FCIU5311411'], locs: ['Vách trái', 'Vách phải'], dmgs: [{ k: 'other', t: 'other_damage – Hư hỏng khác' }, { k: 'dent', t: 'dent – Móp / lõm' }], conf: 82.1, img: 'assets/images/gate/gate-3-phai.jpg' },
+      { id: 12, date: '01/12/2026', time: '10:38:12', type: 'Cẩu', device: 'STS-04', op: 'Dỡ tàu', conts: ['WHSU6416497'], locs: ['Vách phải'], dmgs: [{ k: 'rust', t: 'rust – Gỉ sét' }], conf: 78.8, img: 'assets/images/img-1.jpg' }
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    function getFiltered() {
+      const fType = $('fType').value;
+      const fDev = $('fDevice').value;
+      const fOp = $('fOp').value;
+      const fDmg = $('fDmg').value;
+      const q = $('fCont').value.trim().toUpperCase();
+      return RECORDS.filter(r => {
+        if (fType !== 'all' && r.type !== fType) return false;
+        if (fDev !== 'all' && r.device !== fDev) return false;
+        if (fOp !== 'all' && r.op !== fOp) return false;
+        if (fDmg !== 'all' && !r.dmgs.some(d => d.k === fDmg)) return false;
+        if (q && !r.conts.join(' ').toUpperCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function render() {
+      const list = getFiltered();
+      const twin = list.filter(r => r.conts.length > 1).length;
+      const single = list.length - twin;
+      const devs = new Set(list.map(r => r.device));
+
+      $('kpiTotal').textContent = list.length;
+      $('kpiSplit').textContent = `${single} cont đơn · ${twin} cont kẹp`;
+      $('kpiDevices').textContent = `${devs.size} thiết bị`;
+      $('gridCount').textContent = `${list.length} / ${RECORDS.length} phiên`;
+
+      $('gridTbody').innerHTML = list.map((r, i) => {
+        const typeBadge = r.type === 'Cổng'
+          ? '<span class="badge badge-gate">Cổng</span>'
+          : '<span class="badge badge-crane">Cẩu</span>';
+        const locHtml = r.locs.map(l => `<span class="loc-chip">${l}</span>`).join('');
+        const dmgHtml = r.dmgs.map(d => `<span class="dmg-chip dmg-${d.k}">${d.t}</span>`).join('');
+        const confCls = r.conf >= 80 ? 'conf-high' : r.conf >= 60 ? 'conf-mid' : 'conf-low';
+        return `
+          <tr>
+            <td style="color:#64748b; font-weight:700">${i + 1}</td>
+            <td><div style="font-weight:700">${r.date}</div><div class="mono" style="font-size:11px; color:#64748b">${r.time}</div></td>
+            <td>${typeBadge}</td>
+            <td style="font-weight:700; white-space:nowrap">${r.device}</td>
+            <td><span class="badge badge-op">${r.op}</span></td>
+            <td class="mono" style="font-weight:700; font-size:12px; line-height:1.45">${r.conts.join('<br>')}</td>
+            <td>${locHtml}</td>
+            <td>${dmgHtml}</td>
+            <td><span class="conf-badge ${confCls}">${r.conf.toFixed(1).replace('.', ',')}%</span></td>
+            <td>
+              <button class="btn-detail" data-id="${r.id}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><circle cx="12" cy="12" r="2"/></svg>
+                Xem chi tiết
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.btn-detail').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rec = RECORDS.find(x => x.id === Number(btn.getAttribute('data-id')));
+          if (!rec) return;
+          $('modalTitle').textContent = `Chi tiết hư hỏng · ${rec.conts.join(' / ')}`;
+          $('modalImg').src = rec.img;
+          $('mType').textContent = rec.type;
+          $('mDevice').textContent = rec.device;
+          $('mOp').textContent = rec.op;
+          $('mTime').textContent = `${rec.time} · ${rec.date}`;
+          $('mCont').textContent = rec.conts.join(', ');
+          $('mLoc').textContent = rec.locs.join(', ');
+          $('mDmg').textContent = rec.dmgs.map(d => d.t).join('; ');
+          $('mConf').textContent = rec.conf.toFixed(1).replace('.', ',') + '%';
+          $('detailModal').classList.add('open');
+        });
+      });
+    }
+
+    $('btnSearch').addEventListener('click', render);
+    $('fType').addEventListener('change', render);
+    $('fDevice').addEventListener('change', render);
+    $('fOp').addEventListener('change', render);
+    $('fDmg').addEventListener('change', render);
+    $('fCont').addEventListener('keydown', e => { if (e.key === 'Enter') render(); });
+    $('btnReset').addEventListener('click', () => {
+      $('fType').value = 'all';
+      $('fDevice').value = 'all';
+      $('fOp').value = 'all';
+      $('fDmg').value = 'all';
+      $('fCont').value = '';
+      render();
+    });
+
+    $('btnCloseModal').addEventListener('click', () => $('detailModal').classList.remove('open'));
+    $('detailModal').addEventListener('click', e => { if (e.target.id === 'detailModal') $('detailModal').classList.remove('open'); });
+
+    render();
+  </script>
+</body>
+</html>
