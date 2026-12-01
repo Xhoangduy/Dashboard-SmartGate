@@ -330,10 +330,10 @@
       .modal-body { grid-template-columns: 1fr; }
     }
   
-.sg-nav-center{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.sg-nav-center{display:flex;justify-content:flex-start;align-items:center;gap:4px;flex-wrap:wrap;margin-left:8px}
 .sg-nav-item{position:relative}
 .sg-nav-item::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
-.sg-nav-btn{color:#fff !important;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:transparent;border:0;font-family:inherit;transition:background .15s ease;white-space:nowrap}
+.sg-nav-btn{color:#fff !important;text-decoration:none;font-weight:700;font-size:13px;padding:7px 11px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:transparent;border:0;font-family:inherit;transition:background .15s ease;white-space:nowrap}
 .sg-nav-btn:hover{background:#ffffff1f;color:#fff !important}
 .sg-nav-btn.active{background:#ffffff29;color:#fff !important}
 .sg-dd-menu{position:absolute;top:calc(100% + 4px);left:0;min-width:225px;background:#fff;border:1px solid #dbe3ee;border-radius:10px;padding:6px;box-shadow:0 12px 28px rgba(15,23,42,.18);display:none;flex-direction:column;gap:2px;z-index:300}
@@ -342,6 +342,11 @@
 .sg-dd-link:hover{background:#eff6ff;color:#00467f !important}
 .sg-dd-link.active{background:#dbeafe;color:#00467f !important;font-weight:800}
 .sg-badge-red{background:#ec3237;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:800;margin-left:4px}
+
+
+.sg-right-meta{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sg-user-pill{display:inline-flex;align-items:center;gap:6px;background:#ffffff1a;border:1px solid #ffffff29;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;color:#fff}
+.sg-role-tag{background:#f59e0b;color:#0f172a;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;letter-spacing:.03em}
 
 </style>
 </head>
