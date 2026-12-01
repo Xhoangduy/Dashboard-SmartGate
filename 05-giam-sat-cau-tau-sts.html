@@ -694,7 +694,7 @@
               Thông tin lượt cẩu &amp; Tàu
             </div>
             <div class="kv-grid">
-              <div><div class="kv-k">Thiết bị cẩu</div><div class="kv-v" id="detCrane">STS-01 (Bến B1)</div></div>
+              <div><div class="kv-k">Thiết bị cẩu</div><div class="kv-v" id="detCrane">STS-01</div></div>
               <div><div class="kv-k">Thời gian</div><div class="kv-v mono" id="detTime">11:28:14</div></div>
               <div><div class="kv-k">Tàu / Chuyến</div><div class="kv-v" id="detVessel">ONE HARMONY 037N</div></div>
               <div><div class="kv-k">Tác nghiệp</div><div class="kv-v" id="detDir">Xếp tàu (Load)</div></div>
@@ -706,11 +706,11 @@
           <div class="detail-card">
             <div class="detail-card-title">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
-              Đối chiếu OCR Cẩu vs Kế hoạch TOS
+              Đối chiếu OCR Cẩu và Tally
             </div>
             <table class="cmp-table">
               <thead>
-                <tr><th>Thuộc tính</th><th>OCR Cẩu</th><th>TOS / Cổng</th><th>K/Q</th></tr>
+                <tr><th>Thuộc tính</th><th>OCR Cẩu</th><th>Tally</th><th>K/Q</th></tr>
               </thead>
               <tbody id="cmpTbody"></tbody>
             </table>
@@ -863,7 +863,7 @@
       badge.textContent = m.status === 'ok' ? 'Đạt' : 'Cảnh báo';
       badge.className = 'status-pill ' + (m.status === 'ok' ? 'status-ok' : 'status-warn');
 
-      $('detCrane').textContent = `${m.crane} (${m.berth})`;
+      $('detCrane').textContent = m.crane;
       $('detTime').textContent = m.time;
       $('detVessel').textContent = m.vessel;
       $('detDir').textContent = m.dir === 'load' ? 'Xếp tàu (Load)' : 'Dỡ tàu (Discharge)';
@@ -873,7 +873,7 @@
       const sealMatch = m.ocrSeal === m.tosSeal;
       const wDiff = Math.abs(parseFloat(m.ocrW.replace(',', '.')) - parseFloat(m.tosW.replace(',', '.'))) >= 1;
       $('cmpTbody').innerHTML = `
-        <tr><td>Số container</td><td class="mono"><b>${m.cont}</b></td><td class="mono">${m.cont}</td><td style="color:#15803d;font-weight:700">Khớp</td></tr>
+        <tr><td>Container</td><td class="mono"><b>${m.cont}</b></td><td class="mono">${m.cont}</td><td style="color:#15803d;font-weight:700">Khớp</td></tr>
         <tr><td>Mã ISO</td><td class="mono">${m.iso}</td><td class="mono">${m.iso}</td><td style="color:#15803d;font-weight:700">Khớp</td></tr>
         <tr style="background:${sealMatch ? 'transparent' : '#fef2f2'}"><td>Số Seal</td><td class="mono">${m.ocrSeal}</td><td class="mono">${m.tosSeal}</td><td style="color:${sealMatch ? '#15803d' : '#b91c1c'};font-weight:700">${sealMatch ? 'Khớp' : 'Lệch'}</td></tr>
         <tr style="background:${wDiff ? '#fef2f2' : 'transparent'}"><td>Trọng lượng</td><td class="mono">${m.ocrW}</td><td class="mono">${m.tosW}</td><td style="color:${wDiff ? '#b91c1c' : '#15803d'};font-weight:700">${wDiff ? 'Lệch' : 'Khớp'}</td></tr>
