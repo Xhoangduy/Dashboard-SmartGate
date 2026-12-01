@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giám sát Cổng · SmartGate OCR</title>
+  <style>
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/font-4.woff2") format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/font-6.woff2") format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 500; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 600; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 700; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 800; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #f3f6fa;
+      color: #14233a;
+      font-family: 'Lexend Deca', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* Header CEHSoft SmartGate */
+    .sg-header {
+      background: #00467f;
+      border-bottom: 3px solid #ec3237;
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .sg-brand { display: flex; align-items: center; gap: 10px; }
+    .sg-logo {
+      width: 38px; height: 38px;
+      border: 1px solid #ffffff99;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 13px;
+    }
+    .sg-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    .sg-nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .sg-nav a:hover { background: #ffffff1a; }
+    .sg-nav a.active { background: #ffffff26; }
+    .sg-badge-red {
+      background: #ec3237;
+      border-radius: 99px;
+      padding: 1px 7px;
+      font-size: 11.5px;
+      margin-left: 4px;
+    }
+    .sg-time {
+      margin-left: auto;
+      background: #ffffff1f;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    /* Top Selector Strip (đồng bộ với Giám sát Cẩu tàu STS) */
+    .selector-strip {
+      background: #0b1324;
+      color: #e2e8f0;
+      padding: 9px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #1e293b;
+    }
+    .selector-pill {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: inherit;
+      font-size: 12px;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .selector-pill:hover { background: #293548; color: #fff; }
+    .selector-pill.active {
+      background: #1d4ed8;
+      border-color: #3b82f6;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.35);
+    }
+    .dot-live {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+      flex-shrink: 0;
+    }
+    .pill-sub { font-size: 11px; opacity: 0.82; }
+
+    /* 3-Column Gate Workspace */
+    .gate-workspace {
+      display: grid;
+      grid-template-columns: 360px 1fr 330px;
+      gap: 12px;
+      padding: 12px 16px;
+      height: calc(100vh - 110px);
+      min-height: 580px;
+    }
+    .gate-workspace.right-collapsed {
+      grid-template-columns: 360px 1fr 48px;
+    }
+
+    .panel {
+      background: #ffffff;
+      border: 1px solid #dbe3ee;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .panel-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e6ecf4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: #00467f;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .icon-btn {
+      border: 1px solid #dbe3ee;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 7px;
+      padding: 5px 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .icon-btn:hover { background: #edf2f7; color: #00467f; }
+
+    /* Left Panel Filters */
+    .filter-box {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e6ecf4;
+      background: #fafcff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .filter-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #5b6677;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 12px;
+      color: #14233a;
+      background: #fff;
+      outline: none;
+    }
+    .field-input:focus, .field-select:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+    }
+    .search-row {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: #1e40af; }
+
+    .meta-strip {
+      padding: 6px 12px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #475569;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Gate Session Table */
+    .table-scroll {
+      flex: 1;
+      overflow-y: auto;
+    }
+    .session-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .session-table th {
+      position: sticky;
+      top: 0;
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      font-size: 11px;
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      z-index: 1;
+    }
+    .session-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: middle;
+    }
+    .session-row {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .session-row:hover { background: #eff6ff; }
+    .session-row.warn { background: #fffbeb; }
+    .session-row.warn:hover { background: #fef3c7; }
+    .session-row.selected {
+      background: #1d4ed8 !important;
+      color: #ffffff !important;
+    }
+    .session-row.selected .muted-cell { color: #dbeafe !important; }
+    .cont-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+    .warn-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Center Panel: Camera & OCR */
+    .badge-green {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .thumb-strip {
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      border-bottom: 1px solid #e6ecf4;
+      background: #fafcff;
+      flex-shrink: 0;
+    }
+    .thumb-card {
+      border: 2px solid #cbd5e1;
+      border-radius: 7px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #0f172a;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .thumb-card:hover { border-color: #60a5fa; }
+    .thumb-card.active {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
+    }
+    .thumb-num {
+      position: absolute;
+      top: 4px; left: 4px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      z-index: 2;
+    }
+    .thumb-img-wrap {
+      height: 62px;
+      overflow: hidden;
+      position: relative;
+    }
+    .thumb-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-label {
+      padding: 4px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      background: #f1f5f9;
+      color: #334155;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .thumb-card.active .thumb-label {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .viewer-toolbar {
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eef2f6;
+      flex-shrink: 0;
+    }
+    .viewer-stage {
+      flex: 1;
+      position: relative;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 16px;
+      min-height: 240px;
+    }
+    .viewer-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+      transition: transform 0.2s ease;
+    }
+    .ocr-tag-overlay {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #e2e8f0;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1e293b;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .nav-arrow:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .nav-prev { left: 14px; }
+    .nav-next { right: 14px; }
+
+    .viewer-footer {
+      padding: 10px 16px;
+      border-top: 1px solid #e6ecf4;
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .vf-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .vf-val {
+      margin-top: 2px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #00467f;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Right Panel: Session Details */
+    .detail-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .detail-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+    .detail-card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .kv-full { grid-column: 1 / -1; }
+    .kv-k { font-size: 11px; color: #64748b; }
+    .kv-v { font-size: 12px; font-weight: 700; color: #0f172a; margin-top: 2px; word-break: break-all; }
+
+    .ocr-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 12px;
+    }
+    .ocr-mini-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      padding: 6px 8px;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .ocr-mini-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .ocr-mini-table td:first-child { color: #64748b; width: 46%; }
+    .ocr-mini-table td:last-child { font-weight: 700; color: #0f172a; font-family: 'JetBrains Mono', monospace; }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .status-ok { background: #dcfce7; color: #15803d; }
+    .status-warn { background: #fee2e2; color: #b91c1c; }
+
+    .cond-box {
+      border-radius: 8px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .cond-box.ok {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+    .cond-box.warn {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+    .cond-title { font-size: 13px; font-weight: 800; margin-top: 6px; }
+    .cond-desc { font-size: 11.5px; margin-top: 4px; line-height: 1.45; opacity: 0.9; }
+
+    .right-collapsed-bar {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 12px;
+      gap: 12px;
+    }
+    .gate-workspace.right-collapsed .right-content { display: none; }
+    .gate-workspace.right-collapsed .right-collapsed-bar { display: flex; }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      max-width: 1080px;
+      width: 100%;
+      overflow: hidden;
+      color: #fff;
+    }
+    .modal-head {
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+    }
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      background: #020617;
+      max-height: 78vh;
+    }
+    .modal-body img {
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+    }
+
+    @media (max-width: 1180px) {
+      .gate-workspace {
+        grid-template-columns: 320px 1fr;
+        height: auto;
+      }
+      .right-panel { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sg-header">
+    <div class="sg-brand">
+      <span class="sg-logo">CEH</span>
+      <div>
+        <div style="font-weight: 800; font-size: 16px; letter-spacing: .02em">SMARTGATE · ĐIỀU ĐỘ</div>
+        <div style="font-size: 11.5px; color: #cfe2f5">Tân Cảng Sài Gòn · OCR Cổng &amp; Cầu tàu</div>
+      </div>
+    </div>
+    <nav class="sg-nav" aria-label="Phân hệ">
+      <a href="01-tong-quan-cong-cau-tau.html">Tổng quan</a>
+      <a href="02-giam-sat-luot-container.html">Giám sát lượt container</a>
+      <a href="03-trung-tam-canh-bao-sai-khac.html">Cảnh báo <span class="sg-badge-red">23</span></a>
+      <a href="04-giam-sat-cong.html" class="active">Giám sát Cổng</a>
+      <a href="05-giam-sat-cau-tau-sts.html">Giám sát Cẩu tàu STS</a>
+    </nav>
+    <span class="sg-time mono">01/12/2026 17:24</span>
+  </header>
+
+  <!-- Thanh chọn từng Cổng vào / ra -->
+  <section class="selector-strip" id="gateStrip">
+    <button class="selector-pill active" data-gate="all">
+      <span class="dot-live"></span>
+      <span style="font-weight: 800">Tất cả cổng</span>
+    </button>
+    <button class="selector-pill" data-gate="Vào 1">
+      <span class="dot-live"></span>
+      <span style="font-weight: 800">Cổng Vào 1</span>
+    </button>
+    <button class="selector-pill" data-gate="Vào 2">
+      <span class="dot-live"></span>
+      <span style="font-weight: 800">Cổng Vào 2</span>
+    </button>
+    <button class="selector-pill" data-gate="Ra 4">
+      <span class="dot-live"></span>
+      <span style="font-weight: 800">Cổng Ra 4</span>
+    </button>
+    <button class="selector-pill" data-gate="Ra 5">
+      <span class="dot-live"></span>
+      <span style="font-weight: 800">Cổng Ra 5</span>
+    </button>
+  </section>
+
+  <main class="gate-workspace" id="workspace">
+    <!-- CỘT TRÁI: DANH SÁCH PHIÊN QUA CỔNG -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+          <span>DANH SÁCH PHIÊN QUA CỔNG</span>
+        </div>
+        <button class="icon-btn" id="btnRefresh" title="Làm mới danh sách">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+      </div>
+
+      <div class="filter-box">
+        <div class="filter-grid-2">
+          <label class="field-label">Từ ngày
+            <input class="field-input mono" type="text" value="01/12/2026 00:00:00" />
+          </label>
+          <label class="field-label">Đến ngày
+            <input class="field-input mono" type="text" value="01/12/2026 23:59:59" />
+          </label>
+        </div>
+        <div class="search-row">
+          <select class="field-select" id="filterStatus" style="max-width: 135px">
+            <option value="all">Mọi trạng thái</option>
+            <option value="ok">Đạt / Hợp lệ</option>
+            <option value="warn">Cảnh báo</option>
+          </select>
+          <input class="field-input" id="searchInput" type="text" placeholder="Số cont / xe / mooc" />
+          <button class="btn-primary" id="btnSearch">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            Tìm
+          </button>
+        </div>
+      </div>
+
+      <div class="meta-strip">
+        <span id="gateScopeLabel">Tất cả cổng</span>
+        <span>admin</span>
+        <span id="countLabel">Hiển thị: 16</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="session-table">
+          <thead>
+            <tr>
+              <th>Cổng</th>
+              <th>Container</th>
+              <th>Số xe</th>
+              <th>Số mooc</th>
+              <th>Giờ</th>
+            </tr>
+          </thead>
+          <tbody id="sessionTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CỘT GIỮA: HÌNH ẢNH CAMERA & NHẬN DIỆN OCR -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title" id="centerTitle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>HÌNH ẢNH CAMERA &amp; NHẬN DIỆN OCR | CỔNG RA 4</span>
+        </div>
+        <span class="badge-green">5 ảnh camera</span>
+      </div>
+
+      <div class="thumb-strip" id="thumbStrip"></div>
+
+      <div class="viewer-toolbar">
+        <span id="angleName" style="font-weight: 700; color: #334155">1. Nóc</span>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span id="angleCounter" class="mono" style="font-size: 12px; color: #64748b">1 / 5</span>
+          <button class="btn-primary" id="btnZoom">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            Phóng to
+          </button>
+        </div>
+      </div>
+
+      <div class="viewer-stage">
+        <div class="ocr-tag-overlay" id="ocrOverlay">CAM #1 · NÓC · OCR: CSNU2897058 (99.4%)</div>
+        <button class="nav-arrow nav-prev" id="btnPrevCam" title="Ảnh trước">&lsaquo;</button>
+        <img id="mainCamImg" src="assets/images/img-1.jpg" alt="Camera cổng OCR" />
+        <button class="nav-arrow nav-next" id="btnNextCam" title="Ảnh tiếp">&rsaquo;</button>
+      </div>
+
+      <div class="viewer-footer">
+        <div>
+          <div class="vf-label">SỐ CONTAINER</div>
+          <div class="vf-val" id="footCont">CSNU2897058</div>
+        </div>
+        <div>
+          <div class="vf-label">BIỂN SỐ XE</div>
+          <div class="vf-val" id="footTruck" style="color: #1e293b">-</div>
+        </div>
+        <div>
+          <div class="vf-label">SỐ RƠ-MOÓC</div>
+          <div class="vf-val" id="footChassis" style="color: #1e293b">-</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CỘT PHẢI: CHI TIẾT PHIÊN -->
+    <aside class="panel right-panel" id="rightPanel">
+      <div class="right-collapsed-bar">
+        <button class="icon-btn" id="btnExpandRight" title="Mở rộng chi tiết">&lsaquo;</button>
+        <span style="writing-mode: vertical-rl; font-weight: 800; color: #00467f; font-size: 11.5px; letter-spacing: 0.05em">CHI TIẾT PHIÊN</span>
+      </div>
+
+      <div class="right-content" style="display: flex; flex-direction: column; height: 100%; min-height: 0;">
+        <div class="panel-header">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <div class="panel-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>CHI TIẾT PHIÊN</span>
+            </div>
+            <span class="status-pill status-ok" id="detailBadge">Đạt</span>
+          </div>
+          <button class="icon-btn" id="btnCollapseRight">Thu gọn &rsaquo;</button>
+        </div>
+
+        <div class="detail-scroll">
+          <div class="detail-card">
+            <div class="detail-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Thông tin phiên
+            </div>
+            <div class="kv-grid">
+              <div class="kv-full">
+                <div class="kv-k">Phiên</div>
+                <div class="kv-v mono" id="detUuid" style="font-size: 11px">d38ca319-19db-4853-83df-bd39489ab94f</div>
+              </div>
+              <div>
+                <div class="kv-k">Thời gian</div>
+                <div class="kv-v mono" id="detTime">17:24:02 - 01/12/2026</div>
+              </div>
+              <div>
+                <div class="kv-k">Cổng</div>
+                <div class="kv-v" id="detGate">Ra 4</div>
+              </div>
+              <div>
+                <div class="kv-k">ISO</div>
+                <div class="kv-v mono" id="detIso">22G1</div>
+              </div>
+              <div>
+                <div class="kv-k">Cân cổng</div>
+                <div class="kv-v mono" id="detWeight">21,4 tấn</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+              Thông tin OCR
+            </div>
+            <table class="ocr-mini-table">
+              <thead>
+                <tr><th colspan="2">Thông tin OCR</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Số container</td><td id="ocrCont">CSNU2897058</td></tr>
+                <tr><td>Loại container</td><td id="ocrIso">22G1</td></tr>
+                <tr><td>Số seal OCR</td><td id="ocrSeal">CSN884120</td></tr>
+                <tr><td>Biển số xe</td><td id="ocrTruck">-</td></tr>
+                <tr><td>Độ tin cậy AI</td><td id="ocrConf" style="color: #15803d">99.4%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Tình trạng container
+            </div>
+            <div class="cond-box ok" id="condBox">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <div class="cond-title" id="condTitle">Vỏ container nguyên vẹn &amp; đạt chuẩn</div>
+              <div class="cond-desc" id="condDesc">Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Lightbox phóng to ảnh -->
+  <div class="modal-backdrop" id="zoomModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="modalTitle" style="font-weight: 700; font-size: 13px">Xem ảnh phóng to</span>
+        <button class="icon-btn" id="btnCloseModal" style="background: #1e293b; color: #fff; border-color: #334155">Đóng &times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" src="assets/images/img-1.jpg" alt="Phóng to camera" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CAM_ANGLES = [
+      { id: 1, name: '1. Nóc', short: 'Nóc', img: 'assets/images/gate/gate-1-noc.jpg', filter: 'none' },
+      { id: 2, name: '2. Vách trái', short: 'Vách trái', img: 'assets/images/gate/gate-2-trai.jpg', filter: 'none' },
+      { id: 3, name: '3. Vách phải', short: 'Vách phải', img: 'assets/images/gate/gate-3-phai.jpg', filter: 'none' },
+      { id: 4, name: '4. Ảnh số container', short: 'Ảnh số container', img: 'assets/images/gate/gate-4-socont1.jpg', filter: 'none' },
+      { id: 5, name: '5. Ảnh số container', short: 'Ảnh số container (sau)', img: 'assets/images/gate/gate-5-socont2.jpg', filter: 'none' }
+    ];
+
+    const SESSIONS = [
+      { id: 'd38ca319-19db-4853-83df-bd39489ab94f', gate: 'Ra 4', conts: ['CSNU2897058'], truck: '-', chassis: '-', time: '17:24:02', iso: '22G1', seal: 'CSN884120', weight: '21,4 tấn', conf: '99.4%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
+      { id: '9a11e02f-41bc-4a88-9021-33c18f021104', gate: 'Ra 4', conts: ['OOCU9268090'], truck: '-', chassis: '-', time: '17:08:44', iso: '45G1', seal: 'OOL992104', weight: '26,8 tấn', conf: '98.9%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
+      { id: '44b2c19d-7712-40f1-a822-9100bc77a120', gate: 'Ra 4', conts: ['OOCU6011195'], truck: '-', chassis: '-', time: '16:54:28', iso: '45G1', seal: 'OOL991882', weight: '24,1 tấn', conf: '99.1%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
+      { id: '71ef092a-2281-4920-bc04-77a98219c301', gate: 'Ra 4', conts: ['CSNU2575766', 'CSLU2374595'], truck: '-', chassis: '-', time: '16:47:09', iso: '22G1', seal: 'CSL441092', weight: '32,5 tấn', conf: '94.2%', status: 'warn', noteTitle: 'Cảnh báo: Móp nhẹ vách trái & mờ ký tự', noteDesc: 'Camera vách trái phát hiện vết móp khu vực giữa thùng; đề nghị kiểm tra đối chiếu biên bản EIR.' },
+      { id: '88c91a3b-10fa-4321-8891-12ab0099ef12', gate: 'Ra 4', conts: ['CSNU2725260'], truck: '-', chassis: '-', time: '16:31:25', iso: '22G1', seal: 'CSN771230', weight: '19,8 tấn', conf: '99.6%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
+      { id: '52ab773c-9981-41e0-9b11-66432100fe99', gate: 'Ra 4', conts: ['OOCU8831681'], truck: '-', chassis: '-', time: '16:27:03', iso: '45R1', seal: 'Không thấy seal', weight: '25,0 tấn', conf: '91.5%', status: 'warn', noteTitle: 'Cảnh báo: Không nhận diện được Seal cửa', noteDesc: 'Ảnh camera cửa không phát hiện seal niêm phong; cần xác minh thủ công trước khi cho xe qua barrier.' },
+      { id: '61bc884d-0023-44a1-8c22-55412099ab33', gate: 'Ra 4', conts: ['GMDU8182394'], truck: '-', chassis: '-', time: '16:21:42', iso: '42G1', seal: 'GMD220194', weight: '22,7 tấn', conf: '93.8%', status: 'warn', noteTitle: 'Cảnh báo: Trầy xước sâu vách phải', noteDesc: 'Phát hiện vết trầy xước dài ~60cm trên vách phải so với dữ liệu vào bãi.' },
+      { id: '29de1120-5512-40b9-9f31-44321088cd44', gate: 'Vào 1', conts: ['OOLU0943402'], truck: '51D-482.19', chassis: '51R-112.08', time: '16:14:58', iso: '45G1', seal: 'OOL665102', weight: '27,3 tấn', conf: '99.2%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
+      { id: '33fa9981-6621-48c0-8e42-33210977bc55', gate: 'Ra 4', conts: ['OOLU0384304'], truck: '-', chassis: '-', time: '16:01:18', iso: '22G1', seal: 'OOL664901', weight: '18,9 tấn', conf: '95.0%', status: 'warn', noteTitle: 'Cảnh báo: Sai khác mã ISO khai báo', noteDesc: 'OCR nhận diện 22G1 khác với chứng từ khai báo 22R1.' },
+      { id: '18ef4432-7732-47d1-9d53-22109866ab66', gate: 'Ra 4', conts: ['CSLU2276855', 'CSLU2201202'], truck: '-', chassis: '-', time: '15:47:26', iso: '22G1', seal: 'CSL339012', weight: '34,0 tấn', conf: '92.7%', status: 'warn', noteTitle: 'Cảnh báo: Rỉ sét nóc container #1', noteDesc: 'Camera nóc phát hiện mảng rỉ sét lớn ở góc trước bên trái.' },
+      { id: '77ab2210-8843-46e2-8c64-11098755fa77', gate: 'Ra 4', conts: ['CSGU2649237', 'CSGU2932416'], truck: '-', chassis: '43RM00810', time: '15:32:33', iso: '22G1', seal: 'CSG551209', weight: '31,2 tấn', conf: '99.0%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
+      { id: '99cd3321-9954-45f3-9b75-00987644eb88', gate: 'Vào 2', conts: ['ONEU6336627'], truck: '50H-219.44', chassis: '51R-309.11', time: '15:16:24', iso: '45G1', seal: 'ONE887123', weight: '28,4 tấn', conf: '99.5%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
+      { id: '45ef5543-1165-44a4-8a86-99876533dc99', gate: 'Ra 4', conts: ['CSGU2067196', 'CSGU2236676'], truck: '-', chassis: '43R03521', time: '14:54:18', iso: '22G1', seal: 'CSG550981', weight: '29,6 tấn', conf: '98.8%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
+      { id: '67ab6654-2276-43b5-9f97-88765422cb00', gate: 'Ra 5', conts: ['CSNU1959480', 'CSNU2676519'], truck: '43C-198.20', chassis: '43R-019.82', time: '14:30:24', iso: '22G1', seal: 'CSN770122', weight: '30,1 tấn', conf: '99.1%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
+      { id: '89cd7765-3387-42c6-8e08-77654311ba11', gate: 'Ra 4', conts: ['FCIU5311411'], truck: '-', chassis: '-', time: '14:10:52', iso: '45G1', seal: 'FCI112094', weight: '23,5 tấn', conf: '93.1%', status: 'warn', noteTitle: 'Cảnh báo: Biến dạng khung cửa sau', noteDesc: 'Khung cửa có dấu hiệu cong nhẹ, đề nghị kiểm tra seal trước khi xuất cổng.' },
+      { id: '12ef8876-4498-41d7-9d19-66543200a922', gate: 'Ra 4', conts: ['GMDU2142239'], truck: '-', chassis: '-', time: '13:49:50', iso: '42G1', seal: 'GMD220018', weight: '20,2 tấn', conf: '94.6%', status: 'warn', noteTitle: 'Cảnh báo: Thủng nhỏ vách trái', noteDesc: 'Phát hiện điểm nghi ngờ thủng kích thước ~4cm trên vách trái.' }
+    ];
+
+    let selectedGate = 'all';
+    let selectedId = SESSIONS[0].id;
+    let activeCamIdx = 0;
+
+    const $ = id => document.getElementById(id);
+
+    function getFilteredSessions() {
+      const status = $('filterStatus').value;
+      const q = $('searchInput').value.trim().toUpperCase();
+      return SESSIONS.filter(s => {
+        if (selectedGate !== 'all' && s.gate !== selectedGate) return false;
+        if (status !== 'all' && s.status !== status) return false;
+        if (q) {
+          const hay = (s.conts.join(' ') + ' ' + s.truck + ' ' + s.chassis).toUpperCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTable() {
+      const list = getFilteredSessions();
+      $('gateScopeLabel').textContent = selectedGate === 'all' ? 'Tất cả cổng' : 'Cổng ' + selectedGate;
+      $('countLabel').textContent = 'Hiển thị: ' + list.length;
+
+      if (list.length && !list.some(s => s.id === selectedId)) {
+        selectedId = list[0].id;
+      }
+
+      const tbody = $('sessionTbody');
+      tbody.innerHTML = list.map(s => {
+        const isSel = s.id === selectedId;
+        const cls = ['session-row', s.status === 'warn' ? 'warn' : '', isSel ? 'selected' : ''].filter(Boolean).join(' ');
+        const contHtml = s.conts.map((c, idx) =>
+          (idx === 0 && s.status === 'warn' ? '<span class="warn-dot">!</span>' : '') + c
+        ).join('<br>');
+        return `
+          <tr class="${cls}" data-id="${s.id}">
+            <td style="white-space:nowrap; font-weight:600">${s.gate}</td>
+            <td class="cont-cell">${contHtml}</td>
+            <td class="muted-cell" style="color:#475569">${s.truck}</td>
+            <td class="muted-cell mono" style="color:#475569; font-size:11px">${s.chassis}</td>
+            <td class="muted-cell mono" style="color:#475569; font-size:11px">${s.time}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.session-row').forEach(row => {
+        row.addEventListener('click', () => {
+          selectedId = row.getAttribute('data-id');
+          renderAll();
+        });
+      });
+    }
+
+    function renderCenterAndRight() {
+      const s = SESSIONS.find(x => x.id === selectedId) || SESSIONS[0];
+      const cam = CAM_ANGLES[activeCamIdx];
+
+      $('centerTitle').innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>HÌNH ẢNH CAMERA &amp; NHẬN DIỆN OCR | CỔNG ${s.gate.toUpperCase()}</span>
+      `;
+
+      $('thumbStrip').innerHTML = CAM_ANGLES.map((a, idx) => `
+        <div class="thumb-card ${idx === activeCamIdx ? 'active' : ''}" data-idx="${idx}">
+          <span class="thumb-num">#${a.id}</span>
+          <div class="thumb-img-wrap">
+            <img src="${a.img}" alt="${a.name}" style="filter:${a.filter}" />
+          </div>
+          <div class="thumb-label">${a.name}</div>
+        </div>
+      `).join('');
+
+      $('thumbStrip').querySelectorAll('.thumb-card').forEach(el => {
+        el.addEventListener('click', () => {
+          activeCamIdx = Number(el.getAttribute('data-idx'));
+          renderCenterAndRight();
+        });
+      });
+
+      $('angleName').textContent = cam.short;
+      $('angleCounter').textContent = `${activeCamIdx + 1} / ${CAM_ANGLES.length}`;
+      $('mainCamImg').src = cam.img;
+      $('mainCamImg').style.filter = cam.filter;
+      $('ocrOverlay').textContent = `CAM #${cam.id} · ${cam.short.toUpperCase()} · OCR: ${s.conts[0]} (${s.conf})`;
+
+      $('footCont').textContent = s.conts.join(' / ');
+      $('footTruck').textContent = s.truck;
+      $('footChassis').textContent = s.chassis;
+
+      const badge = $('detailBadge');
+      badge.textContent = s.status === 'ok' ? 'Đạt' : 'Cảnh báo';
+      badge.className = 'status-pill ' + (s.status === 'ok' ? 'status-ok' : 'status-warn');
+
+      $('detUuid').textContent = s.id;
+      $('detTime').textContent = `${s.time} - 01/12/2026`;
+      $('detGate').textContent = s.gate;
+      $('detIso').textContent = s.iso;
+      $('detWeight').textContent = s.weight;
+
+      $('ocrCont').textContent = s.conts.join(', ');
+      $('ocrIso').textContent = s.iso;
+      $('ocrSeal').textContent = s.seal;
+      $('ocrTruck').textContent = s.truck;
+      $('ocrConf').textContent = s.conf;
+      $('ocrConf').style.color = s.status === 'ok' ? '#15803d' : '#b91c1c';
+
+      const condBox = $('condBox');
+      condBox.className = 'cond-box ' + (s.status === 'ok' ? 'ok' : 'warn');
+      $('condTitle').textContent = s.noteTitle;
+      $('condDesc').textContent = s.noteDesc;
+    }
+
+    function renderAll() {
+      renderTable();
+      renderCenterAndRight();
+    }
+
+    document.querySelectorAll('#gateStrip .selector-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#gateStrip .selector-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedGate = btn.getAttribute('data-gate');
+        renderAll();
+      });
+    });
+
+    $('btnSearch').addEventListener('click', renderAll);
+    $('btnRefresh').addEventListener('click', renderAll);
+    $('filterStatus').addEventListener('change', renderAll);
+    $('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') renderAll(); });
+
+    $('btnPrevCam').addEventListener('click', () => {
+      activeCamIdx = (activeCamIdx - 1 + CAM_ANGLES.length) % CAM_ANGLES.length;
+      renderCenterAndRight();
+    });
+    $('btnNextCam').addEventListener('click', () => {
+      activeCamIdx = (activeCamIdx + 1) % CAM_ANGLES.length;
+      renderCenterAndRight();
+    });
+
+    $('btnCollapseRight').addEventListener('click', () => $('workspace').classList.add('right-collapsed'));
+    $('btnExpandRight').addEventListener('click', () => $('workspace').classList.remove('right-collapsed'));
+
+    $('btnZoom').addEventListener('click', () => {
+      const s = SESSIONS.find(x => x.id === selectedId) || SESSIONS[0];
+      const cam = CAM_ANGLES[activeCamIdx];
+      $('modalTitle').textContent = `${s.conts.join(' / ')} · Cổng ${s.gate} · ${cam.name}`;
+      $('modalImg').src = cam.img;
+      $('modalImg').style.filter = cam.filter;
+      $('zoomModal').classList.add('open');
+    });
+    $('btnCloseModal').addEventListener('click', () => $('zoomModal').classList.remove('open'));
+    $('zoomModal').addEventListener('click', e => { if (e.target.id === 'zoomModal') $('zoomModal').classList.remove('open'); });
+
+    renderAll();
+  </script>
+</body>
+</html>

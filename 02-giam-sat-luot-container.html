@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<title>Giám sát lượt container theo vòng đời</title>
+<script src="assets/js/vendor-bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-1.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-2.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-3.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-4.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-1.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-2.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-3.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-4.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qpJy_KZA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qnJy8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qpJy_KZA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qnJy8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qpJy_KZA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qnJy8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qpJy_KZA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qnJy8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qpJy_KZA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lexend Deca';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qnJy8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body{margin:0;background:#f3f6fa}
+a{color:#00529c}a:hover{color:#003563}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.cell{padding:9px 8px;border-bottom:1px solid #eef2f6;vertical-align:top}
+.th{padding:9px 8px;border-bottom:1px solid #e8edf3;font-size:12px;color:#5b6677;text-align:left;background:#f7f9fc;position:sticky;top:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: 'Lexend Deca', system-ui, sans-serif; color: #14233a; font-size: 14px">
+  <header style="background: #00467f; border-bottom: 3px solid #ec3237; color: #fff; padding: 12px 28px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="width: 40px; height: 40px; border: 1px solid #ffffff99; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 13px">CEH</span>
+      <div><div style="font-weight: 800; font-size: 17px; letter-spacing: .02em">SMARTGATE · ĐIỀU ĐỘ</div><div style="font-size: 12px; color: #cfe2f5">Tân Cảng Sài Gòn · OCR Cổng &amp; Cầu tàu</div></div>
+    </div>
+    <nav aria-label="Phân hệ" style="display: flex; gap: 4px; flex-wrap: wrap">
+      <a href="01-tong-quan-cong-cau-tau.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px">Tổng quan</a>
+      <a href="02-giam-sat-luot-container.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px; background: #ffffff26">Giám sát lượt container</a>
+      <a href="03-trung-tam-canh-bao-sai-khac.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px">Cảnh báo <span style="background: #ec3237; border-radius: 99px; padding: 1px 7px; font-size: 12px; margin-left: 4px">23</span></a>
+      <a href="04-giam-sat-cong.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px">Giám sát Cổng</a>
+      <a href="05-giam-sat-cau-tau-sts.html" style="color: #fff; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 8px">Giám sát Cẩu tàu STS</a>
+    </nav>
+    <span class="mono" style="margin-left: auto; background: #ffffff1f; padding: 6px 10px; border-radius: 8px; font-weight: 700">01/12/2026 12:01</span>
+  </header>
+
+  <main style="max-width: 1440px; margin: 0 auto; padding: 20px 28px 28px; display: flex; flex-direction: column; gap: 14px">
+    <div>
+      <h1 style="margin: 0; font-size: 26px; letter-spacing: -.02em">Giám sát lượt container</h1>
+      <div style="color: #5b6677; margin-top: 4px">Đối chiếu kết quả OCR giữa hai điểm trong một vòng đời: hàng xuất <b>Cổng vào → Cầu tàu</b>, hàng nhập <b>Cầu tàu → Cổng ra</b></div>
+    </div>
+
+    <!-- Toolbar -->
+    <section style="background: #fff; border: 1px solid #e1e7ef; border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: end; flex-wrap: wrap">
+      <div role="group" aria-label="Chiều hàng" style="display: inline-flex; background: #edf2f8; border-radius: 10px; padding: 3px">
+        <button sc-camel-on-click="{{ setExp }}" style="{{ expStyle }}">Hàng xuất · Cổng → Cầu tàu</button>
+        <button sc-camel-on-click="{{ setImp }}" style="{{ impStyle }}">Hàng nhập · Cầu tàu → Cổng</button>
+      </div>
+      <label style="display: grid; gap: 4px; font-size: 12px; font-weight: 700; color: #5b6677">Ngày (theo điểm OCR 2)
+        <sc-raw-select sc-camel-on-change="{{ onDay }}" style="padding: 8px; border: 1px solid #ccd6e2; border-radius: 8px; font: inherit; color: #14233a; min-width: 150px">
+          <option value="01/12">01/12/2026 · hôm nay</option><option value="30/11">30/11/2026</option><option value="29/11">29/11/2026</option>
+        </sc-raw-select>
+      </label>
+      <label style="display: grid; gap: 4px; font-size: 12px; font-weight: 700; color: #5b6677; flex: 1 1 260px">Truy vấn số container
+        <input value="{{ q }}" sc-camel-on-input="{{ onQ }}" placeholder="VD: ONEU7151725 — tra cứu toàn bộ vòng đời" style="padding: 8px 10px; border: 1px solid #ccd6e2; border-radius: 8px; font: inherit; color: #14233a">
+      </label>
+      <div role="group" aria-label="Kết quả đối chiếu" style="display: flex; gap: 6px; flex-wrap: wrap">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+          <button sc-camel-on-click="{{ c.pick }}" style="{{ c.style }}">{{ c.label }} · {{ c.n }}</button>
+        </sc-for>
+      </div>
+      <button style="margin-left: auto; padding: 9px 14px; border-radius: 8px; border: 1px solid #107c41; background: #107c41; color: #fff; font-weight: 700; font: inherit; font-weight: 700; cursor: pointer">Xuất Excel</button>
+    </section>
+
+    <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start">
+      <!-- List -->
+      <section style="flex: 1 1 640px; min-width: 0; background: #fff; border: 1px solid #e1e7ef; border-radius: 14px; padding: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px">{{ listTitle }}</h2><span style="font-size: 12px; color: #5b6677">{{ listCount }}</span></div>
+        <div style="overflow: auto; max-height: 980px; margin-top: 10px">
+          <sc-raw-table style="width: 100%; border-collapse: collapse; white-space: nowrap; font-size: 13px">
+            <sc-raw-thead><sc-raw-tr><sc-raw-th class="th">Container</sc-raw-th><sc-raw-th class="th">{{ p1Name }}</sc-raw-th><sc-raw-th class="th">{{ p2Name }}</sc-raw-th><sc-raw-th class="th">Seal</sc-raw-th><sc-raw-th class="th">Hư hỏng</sc-raw-th><sc-raw-th class="th">Kết quả</sc-raw-th></sc-raw-tr></sc-raw-thead>
+            <sc-raw-tbody>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+                <sc-raw-tr sc-camel-on-click="{{ r.pick }}" style="cursor: pointer; background: {{ r.rowBg }}">
+                  <sc-raw-td class="cell"><b class="mono" style="color: #00427d">{{ r.cont }}</b><div style="font-size: 11.5px; color: #5b6677">{{ r.iso }} · {{ r.fe }} · {{ r.line }}</div></sc-raw-td>
+                  <sc-raw-td class="cell">{{ r.p1.time }}<div style="font-size: 11.5px; color: #5b6677">{{ r.p1.where }}</div></sc-raw-td>
+                  <sc-raw-td class="cell">{{ r.p2.time }}<div style="font-size: 11.5px; color: #5b6677">{{ r.p2.where }}</div></sc-raw-td>
+                  <sc-raw-td class="cell"><span style="font-size: 12px; font-weight: 700; color: {{ r.sealColor }}">{{ r.sealText }}</span></sc-raw-td>
+                  <sc-raw-td class="cell"><span style="font-size: 12px; font-weight: 700; color: {{ r.dmgColor }}">{{ r.dmgText }}</span></sc-raw-td>
+                  <sc-raw-td class="cell"><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: {{ r.bg }}; color: {{ r.fg }}">{{ r.result }}</span></sc-raw-td>
+                </sc-raw-tr>
+              </sc-for>
+            </sc-raw-tbody>
+          </sc-raw-table>
+          <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="text-align: center; color: #5b6677; padding: 24px">Không tìm thấy container trong ngày đã chọn.</p></sc-if>
+        </div>
+      </section>
+
+      <!-- Detail -->
+      <section style="flex: 1 1 560px; min-width: 0; background: #fff; border: 1px solid #e1e7ef; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: start; gap: 10px; flex-wrap: wrap">
+          <div>
+            <div style="font-size: 12px; color: #5b6677">{{ d.dirLabel }} · {{ d.vessel }}</div>
+            <div class="mono" style="font-size: 26px; font-weight: 700; color: #00427d">{{ d.cont }}</div>
+            <div style="font-size: 12.5px; color: #5b6677">{{ d.iso }} · {{ d.fe }} · {{ d.line }} · Booking/B/L {{ d.ref }}</div>
+          </div>
+          <span style="font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 99px; background: {{ d.bg }}; color: {{ d.fg }}">{{ d.result }}</span>
+        </div>
+
+        <!-- Timeline -->
+        <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{ d.timeline }}" as="t" hint-placeholder-count="4">
+            <li style="border-top: 4px solid {{ t.color }}; padding-top: 8px">
+              <div style="font-size: 11.5px; font-weight: 700; color: {{ t.color }}">{{ t.tag }}</div>
+              <div style="font-weight: 700; font-size: 13px">{{ t.title }}</div>
+              <div style="font-size: 12px; color: #5b6677">{{ t.sub }}</div>
+            </li>
+          </sc-for>
+        </ol>
+
+        <!-- Photos -->
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <figure style="margin: 0"><img src="assets/images/img-1.jpg" alt="Ảnh minh họa camera cổng" style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; display: block"><figcaption style="font-size: 12px; color: #5b6677; margin-top: 4px">{{ d.p1Cap }}</figcaption></figure>
+          <figure style="margin: 0"><img src="assets/images/img-2.jpg" alt="Ảnh minh họa camera cẩu STS" style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; display: block"><figcaption style="font-size: 12px; color: #5b6677; margin-top: 4px">{{ d.p2Cap }}</figcaption></figure>
+        </div>
+
+        <!-- Compare -->
+        <div style="overflow-x: auto">
+          <sc-raw-table style="width: 100%; border-collapse: collapse; font-size: 13px">
+            <sc-raw-thead><sc-raw-tr><sc-raw-th class="th">Thuộc tính OCR</sc-raw-th><sc-raw-th class="th">{{ d.p1Short }}</sc-raw-th><sc-raw-th class="th">{{ d.p2Short }}</sc-raw-th><sc-raw-th class="th">Đối chiếu</sc-raw-th></sc-raw-tr></sc-raw-thead>
+            <sc-raw-tbody>
+              <sc-for list="{{ d.cmp }}" as="c" hint-placeholder-count="9">
+                <sc-raw-tr style="background: {{ c.rowBg }}">
+                  <sc-raw-td class="cell" style="font-weight: 600">{{ c.k }}</sc-raw-td>
+                  <sc-raw-td class="cell">{{ c.a }}</sc-raw-td>
+                  <sc-raw-td class="cell" style="font-weight: {{ c.weight }}">{{ c.b }}</sc-raw-td>
+                  <sc-raw-td class="cell"><span style="font-size: 12px; font-weight: 800; color: {{ c.color }}">{{ c.res }}</span></sc-raw-td>
+                </sc-raw-tr>
+              </sc-for>
+            </sc-raw-tbody>
+          </sc-raw-table>
+        </div>
+
+        <!-- Damage map -->
+        <div>
+          <h3 style="margin: 0 0 8px; font-size: 14px">Sơ đồ hư hỏng 5 mặt</h3>
+          <div style="display: grid; grid-template-columns: 90px repeat(5, minmax(0, 1fr)); gap: 6px; font-size: 12px; align-items: center">
+            <span></span>
+            <sc-for list="{{ faces }}" as="f" hint-placeholder-count="5"><span style="text-align: center; color: #5b6677; font-weight: 700">{{ f }}</span></sc-for>
+            <sc-for list="{{ d.dmgRows }}" as="row" hint-placeholder-count="2">
+              <span style="font-weight: 700">{{ row.label }}</span>
+              <sc-for list="{{ row.cells }}" as="x" hint-placeholder-count="5">
+                <span style="height: 38px; border-radius: 7px; display: grid; place-items: center; text-align: center; font-weight: 700; border: 1px solid {{ x.border }}; background: {{ x.bg }}; color: {{ x.fg }}">{{ x.t }}</span>
+              </sc-for>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid #e8edf3; padding-top: 12px">
+          <button style="padding: 9px 14px; border-radius: 8px; border: 1px solid #00529c; background: #00529c; color: #fff; font: inherit; font-weight: 700; cursor: pointer">Xác nhận &amp; lập biên bản</button>
+          <button style="padding: 9px 14px; border-radius: 8px; border: 1px solid #c5d8ec; background: #fff; color: #00529c; font: inherit; font-weight: 700; cursor: pointer">Gửi hãng tàu</button>
+          <button style="padding: 9px 14px; border-radius: 8px; border: 1px solid #c5d8ec; background: #fff; color: #00529c; font: inherit; font-weight: 700; cursor: pointer">Xem video lượt cẩu</button>
+          <button style="padding: 9px 14px; border-radius: 8px; border: 1px solid #c5d8ec; background: #fff; color: #00529c; font: inherit; font-weight: 700; cursor: pointer">In phiếu EIR</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1500}}">
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { dir: 'exp', status: 'all', q: '', day: '01/12', sel: 'ONEU7151725' }; }
+  renderVals() {
+    const S = this.state;
+    const ok = 'OK', N = '';
+    // r: cont, iso, fe, line, vessel, ref, p1 {time, where, seal, sealOk, dmg[5], iso, w, imdg}, p2 {...} or null
+    const E = [
+      ['ONEU7151725','45G1','F','ONE','ONE HARMONY 037N','BKG ONEYSGN7731',['09:12','Cổng vào · Làn 2','ONE118842',1,[N,N,N,N,N],'45G1','27,6 t',''],['11:28','STS-01 · Bay 34/06/88','ONE118482',1,[N,N,N,N,N],'45G1','27,1 t','']],
+      ['TCNU1665156','45R1','F','ONE','ONE HARMONY 037N','BKG ONEYSGN7810',['07:31','Cổng vào · Làn 1','ONE120577',1,[N,N,N,N,N],'45R1','24,8 t',''],['10:49','STS-02 · Bay 12/09/16','—',0,[N,N,N,N,N],'45R1','24,9 t','']],
+      ['ONEU0187665','42G1','F','ONE','ONE HARMONY 037N','BKG ONEYSGN7702',['30/11 16:05','Cổng vào · Làn 3','ONE117903',1,[N,N,N,N,N],'42G1','21,3 t',''],['10:46','STS-01 · Bay 24/07/90','ONE117903',1,[N,N,'Thủng',N,N],'42G1','21,1 t','']],
+      ['ONEU0822267','45R1','F','ONE','ONE HARMONY 037N','BKG ONEYSGN7745',['06:48','Cổng vào · Làn 4','ONE119240',1,[N,N,N,N,N],'45R1','26,9 t',''],['10:33','STS-02 · Bay 34/09/10','ONE119240',1,[N,N,N,N,N],'45R1','24,5 t','']],
+      ['TCNU3003478','45G1','F','ONE','ONE HARMONY 037N','BKG ONEYSGN7698',['30/11 21:40','Cổng vào · Làn 1','ONE116771',1,[N,'Trầy xước',N,N,N],'45G1','19,2 t',''],['11:59','STS-01 · Bay 06/15/04','ONE116771',1,[N,'Trầy xước',N,N,N],'45G1','19,2 t','']],
+      ['ONEU4357754','45G1','F','ONE','ONE HARMONY 037N','BKG ONEYSGN7766',['08:02','Cổng vào · Làn 3','ONE119958',1,[N,N,N,N,N],'45G1','22,4 t','3'],['11:58','STS-02 · Bay 30/04/86','ONE119958',1,[N,N,N,N,N],'45G1','22,3 t','3']],
+      ['ONEU3531882','22G1','E','ONE','ONE HARMONY 037N','BKG ONEYSGN7801',['09:40','Cổng vào · Làn 2','—',1,[N,N,N,N,N],'22G1','2,2 t',''],['11:27','STS-01 · Bay 11/02/84','—',1,[N,N,N,N,N],'22G1','2,2 t','']],
+      ['MSCU4821931','42G1','F','MSC','MSC LENA 656E','BKG MEDUVN55120',['11:55','Cổng vào · Làn 1','MSC5531207',1,[N,N,N,N,N],'42G1','31,4 t',''],null],
+      ['CMAU3304188','45G1','F','CMA CGM','CMA CGM TAGE 0FL3SN','BKG CGMVN88213',['11:49','Cổng vào · Làn 3','CMA0091552',1,[N,N,N,'Móp',N],'45G1','28,9 t',''],null]
+    ];
+    const I = [
+      ['WHSU3283019','45G1','F','WAN HAI','WAN HAI 316 S021','B/L WHLC031A7712',['11:06','STS-04 · dỡ Bay 38/05/08','WHL778120',1,[N,N,N,N,N],'45G1','26,0 t',''],['11:50','Cổng ra · Làn 6','WHL778120',1,[N,'Biến dạng',N,N,N],'45G1','26,1 t','']],
+      ['WHSU0560953','45R1','E','WAN HAI','WAN HAI 316 S021','B/L WHLC031A7690',['11:01','STS-03 · dỡ Bay 32/12/06','—',1,[N,N,N,N,N],'45R1','4,8 t',''],['11:21','Cổng ra · Làn 5','—',1,[N,N,N,N,N],'42R1','4,8 t','']],
+      ['WHSU6228252','22R1','F','WAN HAI','WAN HAI 316 S021','B/L WHLC031A7655',['10:41','STS-03 · dỡ Bay 39/01/88','WHL776905',1,[N,N,N,N,N],'22R1','18,2 t',''],['11:44','Cổng ra · Làn 8','WHL776950',1,[N,N,N,N,N],'22R1','18,2 t','']],
+      ['WHSU9100331','22R1','F','WAN HAI','WAN HAI 316 S021','B/L WHLC031A7701',['11:05','STS-04 · dỡ Bay 35/00/88','WHL778004',1,[N,N,N,N,N],'22R1','20,4 t',''],['11:37','Cổng ra · Làn 6','WHL778004',1,[N,N,N,N,N],'22R1','20,4 t','']],
+      ['WHSU8386895','22G1','F','WAN HAI','WAN HAI 316 S021','B/L WHLC031A7633',['10:32','STS-04 · dỡ Bay 31/12/86','WHL775512',1,[N,N,N,N,N],'22G1','17,6 t','8'],['11:15','Cổng ra · Làn 5','WHL775512',1,[N,N,N,N,N],'22G1','17,6 t','8']],
+      ['WHSU2447735','45R1','F','WAN HAI','WAN HAI 316 S021','B/L WHLC031A7690',['10:58','STS-03 · dỡ Bay 16/04/86','WHL777330',1,[N,N,N,N,N],'45R1','25,7 t',''],['11:30','Cổng ra · Làn 8','WHL777330',1,[N,N,N,N,N],'45R1','25,7 t','']],
+      ['WHSU4010868','45G1','F','WAN HAI','WAN HAI 316 S021','B/L WHLC031A7720',['12:00','STS-03 · dỡ Bay 22/06/84','WHL778301',1,[N,N,N,N,N],'45G1','23,9 t',''],null],
+      ['WHSU6416497','42G1','F','WAN HAI','WAN HAI 316 S021','B/L WHLC031A7726',['11:57','STS-04 · dỡ Bay 18/02/82','WHL778297',1,[N,N,'Rỉ sét',N,N],'42G1','20,8 t',''],null]
+    ];
+    const faces = ['Mặt trước', 'Mặt cửa', 'Hông trái', 'Hông phải', 'Nóc'];
+    const exp = S.dir === 'exp';
+    const analyse = (a) => {
+      const [cont, iso, fe, line, vessel, ref, p1, p2] = a;
+      const pt = (p) => p && { time: p[0], where: p[1], seal: p[2], sealOk: p[3], dmg: p[4], iso: p[5], w: p[6], imdg: p[7] };
+      const A = pt(p1), B = pt(p2);
+      const issues = [];
+      if (B) {
+        if (fe === 'F' && !B.sealOk) issues.push('seal-lost');
+        else if (fe === 'F' && A.seal !== B.seal) issues.push('seal-diff');
+        if (B.dmg.some((x, i) => x && !A.dmg[i])) issues.push('dmg');
+        if (A.iso !== B.iso) issues.push('iso');
+        if (Math.abs(parseFloat(A.w.replace(',', '.')) - parseFloat(B.w.replace(',', '.'))) >= 1) issues.push('w');
+        if (A.imdg !== B.imdg) issues.push('imdg');
+      }
+      const status = !B ? 'pending' : issues.length ? 'diff' : 'ok';
+      return { cont, iso, fe, line, vessel, ref, A, B, issues, status };
+    };
+    const all = (exp ? E : I).map(analyse);
+    const q = S.q.trim().toUpperCase().replace(/\s/g, '');
+    const base = all.filter(r => !q || r.cont.includes(q));
+    const n = k => base.filter(r => k === 'all' || r.status === k).length;
+    const list = base.filter(r => S.status === 'all' || r.status === S.status);
+    const chipDefs = [['all', 'Tất cả'], ['diff', 'Có sai khác'], ['pending', 'Đang trong vòng đời'], ['ok', 'Khớp · hoàn tất']];
+    const chips = chipDefs.map(([k, label]) => ({ label, n: n(k), pick: () => this.setState({ status: k }),
+      style: 'padding:8px 12px;border-radius:99px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;' + (S.status === k ? 'background:#14233a;color:#fff;border:1px solid #14233a' : 'background:#fff;color:#14233a;border:1px solid #e1e7ef') }));
+    const RES = { ok: ['Khớp', '#e2f8ec', '#126a4a'], diff: ['Sai khác', '#ffe2e4', '#a2182a'], pending: ['Chờ điểm 2', '#eef2ff', '#2b4fa8'] };
+    const label = r => r.status === 'diff' ? ({ 'seal-lost': 'Mất seal', 'seal-diff': 'Seal khác số', dmg: 'Hư hỏng mới', iso: 'ISO khác', w: 'Lệch trọng lượng', imdg: 'Nhãn IMDG khác' })[r.issues[0]] + (r.issues.length > 1 ? ' +' + (r.issues.length - 1) : '') : RES[r.status][0];
+    const sel = all.find(r => r.cont === S.sel) || list[0] || all[0];
+    const rows = list.map(r => {
+      const sealBad = r.issues.includes('seal-lost') || r.issues.includes('seal-diff'), dmgBad = r.issues.includes('dmg');
+      const dmgNow = (r.B || r.A).dmg.filter(Boolean);
+      return { cont: r.cont, iso: r.iso, fe: r.fe === 'F' ? 'Full' : 'Empty', line: r.line,
+        p1: { time: r.A.time, where: r.A.where }, p2: r.B ? { time: r.B.time, where: r.B.where } : { time: '—', where: exp ? 'Đang trong bãi, chờ xếp tàu' : 'Đang trong bãi, chờ giao' },
+        sealText: r.fe === 'E' ? 'Rỗng' : !r.B ? 'Đã ghi nhận' : sealBad ? (r.issues.includes('seal-lost') ? 'Mất seal' : 'Khác số') : 'Khớp',
+        sealColor: sealBad ? '#a2182a' : '#3f4a5a',
+        dmgText: dmgBad ? 'Mới phát sinh' : dmgNow.length ? 'Có từ trước' : 'Không', dmgColor: dmgBad ? '#a2182a' : '#3f4a5a',
+        result: label(r), bg: RES[r.status][1], fg: RES[r.status][2], rowBg: r === sel ? '#e3eefa' : 'transparent',
+        pick: () => this.setState({ sel: r.cont }) };
+    });
+    const p1Name = exp ? 'OCR 1 · Cổng vào' : 'OCR 1 · Cẩu STS dỡ', p2Name = exp ? 'OCR 2 · Cẩu STS xếp' : 'OCR 2 · Cổng ra';
+    const A = sel.A, B = sel.B || { seal: '—', sealOk: 1, dmg: [N, N, N, N, N], iso: '—', w: '—', imdg: '', time: '—', where: '—' };
+    const has = !!sel.B;
+    const cmpRow = (k, a, b, bad) => ({ k, a, b, res: !has ? 'Chờ' : bad ? 'Sai khác' : 'Khớp', color: !has ? '#5b6677' : bad ? '#a2182a' : '#126a4a', rowBg: has && bad ? '#fff2f2' : 'transparent', weight: has && bad ? 800 : 400 });
+    const cmp = [
+      cmpRow('Số container', sel.cont, has ? sel.cont : '—', false),
+      cmpRow('Mã ISO', A.iso, B.iso, sel.issues.includes('iso')),
+      cmpRow('Số seal', sel.fe === 'E' ? 'Không áp dụng' : A.seal, sel.fe === 'E' ? 'Không áp dụng' : (B.sealOk ? B.seal : 'Không phát hiện seal'), sel.issues.includes('seal-diff') || sel.issues.includes('seal-lost')),
+      ...faces.map((f, i) => cmpRow('Hư hỏng · ' + f, A.dmg[i] || 'Không', has ? (B.dmg[i] || 'Không') : '—', !!(B.dmg[i] && !A.dmg[i]))),
+      cmpRow('Nhãn IMDG', A.imdg ? 'Class ' + A.imdg : 'Không', has ? (B.imdg ? 'Class ' + B.imdg : 'Không') : '—', sel.issues.includes('imdg')),
+      cmpRow('Trọng lượng', A.w + (exp ? ' (cân cổng)' : ' (cảm biến cẩu)'), B.w + (has ? (exp ? ' (cảm biến cẩu)' : ' (cân cổng)') : ''), sel.issues.includes('w'))
+    ];
+    const cell = (v, prev, isB) => {
+      const fresh = isB && v && !prev;
+      return { t: v || '—', bg: fresh ? '#ffe2e4' : v ? '#fff2c9' : '#f4f7fa', fg: fresh ? '#a2182a' : v ? '#7a5600' : '#8f9aab', border: fresh ? '#e58a94' : '#e4eaf1' };
+    };
+    const dmgRows = [
+      { label: exp ? 'Cổng vào' : 'Cẩu STS', cells: A.dmg.map(v => cell(v, null, false)) },
+      { label: exp ? 'Cẩu STS' : 'Cổng ra', cells: B.dmg.map((v, i) => has ? cell(v, A.dmg[i], true) : { t: 'Chờ', bg: '#f4f7fa', fg: '#8f9aab', border: '#e4eaf1' }) }
+    ];
+    const c1 = '#1f8ad6', c2 = '#e08a00', cg = '#8f9aab', cd = sel.status === 'diff' ? '#d4252b' : c2;
+    const timeline = exp ? [
+      { tag: 'LỆNH', title: 'Booking / VGM', sub: sel.ref.replace('BKG ', ''), color: cg },
+      { tag: 'OCR 1', title: 'Vào cổng', sub: A.time + ' · ' + A.where.split(' · ')[1], color: c1 },
+      { tag: 'BÃI', title: 'Hạ bãi chờ xếp', sub: has ? 'Block B2 · đã rời bãi' : 'Block B2-14-03-2', color: cg },
+      { tag: 'OCR 2', title: 'Cẩu STS xếp tàu', sub: has ? B.time + ' · ' + B.where.split(' · ')[0] : 'Chưa xếp', color: has ? cd : '#cfd8e3' }
+    ] : [
+      { tag: 'OCR 1', title: 'Cẩu STS dỡ', sub: A.time + ' · ' + A.where.split(' · ')[0], color: c2 },
+      { tag: 'BÃI', title: 'Hạ bãi chờ giao', sub: has ? 'Block A1 · đã rời bãi' : 'Block A1-07-02-3', color: cg },
+      { tag: 'OCR 2', title: 'Ra cổng', sub: has ? B.time + ' · ' + B.where.split(' · ')[1] : 'Chưa giao', color: has ? (sel.status === 'diff' ? '#d4252b' : c1) : '#cfd8e3' },
+      { tag: 'LỆNH', title: 'Lệnh giao hàng', sub: sel.ref.replace('B/L ', 'B/L '), color: cg }
+    ];
+    const d = { cont: sel.cont, iso: sel.iso, fe: sel.fe === 'F' ? 'Full' : 'Empty', line: sel.line, vessel: sel.vessel, ref: sel.ref.split(' ')[1],
+      dirLabel: exp ? 'Hàng xuất' : 'Hàng nhập', result: label(sel), bg: RES[sel.status][1], fg: RES[sel.status][2],
+      p1Short: exp ? 'Cổng vào' : 'Cẩu STS dỡ', p2Short: exp ? 'Cẩu STS xếp' : 'Cổng ra',
+      p1Cap: (exp ? 'Camera cổng · ' : 'Camera cẩu · ') + A.time + ' · ' + A.where + ' (ảnh minh họa)',
+      p2Cap: has ? (exp ? 'Camera cẩu · ' : 'Camera cổng · ') + B.time + ' · ' + B.where + ' (ảnh minh họa)' : 'Chưa qua điểm OCR 2',
+      cmp, dmgRows, timeline };
+    const btn = on => 'padding:8px 14px;border:0;border-radius:8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;' + (on ? 'background:#00529c;color:#fff' : 'background:transparent;color:#5b6677');
+    const switchDir = dir => () => { const first = (dir === 'exp' ? E : I)[0][0]; this.setState({ dir, sel: first, status: 'all' }); };
+    return { setExp: switchDir('exp'), setImp: switchDir('imp'), expStyle: btn(exp), impStyle: btn(!exp),
+      q: S.q, onQ: e => { const v = e.target.value; const hit = all.find(r => r.cont.includes(v.trim().toUpperCase().replace(/\s/g, ''))); this.setState(hit && v ? { q: v, sel: hit.cont } : { q: v }); },
+      onDay: e => this.setState({ day: e.target.value }), chips, rows, empty: !rows.length,
+      listTitle: exp ? 'Vòng đời hàng xuất · ' + S.day : 'Vòng đời hàng nhập · ' + S.day, listCount: rows.length + ' container',
+      p1Name, p2Name, d, faces };
+  }
+}
+</script>
+
+
+</body></html>

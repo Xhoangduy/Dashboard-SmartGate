@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giám sát Cẩu tàu STS · SmartGate OCR</title>
+  <style>
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/font-4.woff2") format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/font-6.woff2") format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 500; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 600; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 700; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+    @font-face { font-family: 'Lexend Deca'; font-style: normal; font-weight: 800; font-display: swap; src: url(https://fonts.gstatic.com/s/lexenddeca/v25/K2F1fZFYk-dHSE0UPPuwQ5qoJy_KZA.woff2) format('woff2'); }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #f3f6fa;
+      color: #14233a;
+      font-family: 'Lexend Deca', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* Header CEHSoft SmartGate */
+    .sg-header {
+      background: #00467f;
+      border-bottom: 3px solid #ec3237;
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .sg-brand { display: flex; align-items: center; gap: 10px; }
+    .sg-logo {
+      width: 38px; height: 38px;
+      border: 1px solid #ffffff99;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 13px;
+    }
+    .sg-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    .sg-nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .sg-nav a:hover { background: #ffffff1a; }
+    .sg-nav a.active { background: #ffffff26; }
+    .sg-badge-red {
+      background: #ec3237;
+      border-radius: 99px;
+      padding: 1px 7px;
+      font-size: 11.5px;
+      margin-left: 4px;
+    }
+    .sg-time {
+      margin-left: auto;
+      background: #ffffff1f;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    /* Top Selector Strip (đồng bộ với Giám sát Cổng) */
+    .selector-strip {
+      background: #0b1324;
+      color: #e2e8f0;
+      padding: 9px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #1e293b;
+    }
+    .selector-pill {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: inherit;
+      font-size: 12px;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .selector-pill:hover { background: #293548; color: #fff; }
+    .selector-pill.active {
+      background: #1d4ed8;
+      border-color: #3b82f6;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.35);
+    }
+    .dot-live {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+      flex-shrink: 0;
+    }
+    .pill-sub { font-size: 11px; opacity: 0.82; }
+
+    /* 3-Column STS Workspace */
+    .sts-workspace {
+      display: grid;
+      grid-template-columns: 360px 1fr 330px;
+      gap: 12px;
+      padding: 12px 16px;
+      height: calc(100vh - 122px);
+      min-height: 580px;
+    }
+    .sts-workspace.right-collapsed {
+      grid-template-columns: 360px 1fr 48px;
+    }
+
+    .panel {
+      background: #ffffff;
+      border: 1px solid #dbe3ee;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .panel-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e6ecf4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: #00467f;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .icon-btn {
+      border: 1px solid #dbe3ee;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 7px;
+      padding: 5px 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .icon-btn:hover { background: #edf2f7; color: #00467f; }
+
+    /* Left Panel Filters */
+    .filter-box {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e6ecf4;
+      background: #fafcff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .filter-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #5b6677;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 12px;
+      color: #14233a;
+      background: #fff;
+      outline: none;
+    }
+    .field-input:focus, .field-select:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+    }
+    .search-row {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-outline {
+      background: #fff;
+      color: #00467f;
+      border: 1px solid #c5d8ec;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: #f0f6ff; }
+
+    .meta-strip {
+      padding: 6px 12px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #475569;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* STS Move Table */
+    .table-scroll { flex: 1; overflow-y: auto; }
+    .move-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .move-table th {
+      position: sticky;
+      top: 0;
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      font-size: 11px;
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      z-index: 1;
+    }
+    .move-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: middle;
+    }
+    .move-row { cursor: pointer; transition: background 0.12s ease; }
+    .move-row:hover { background: #eff6ff; }
+    .move-row.warn { background: #fffbeb; }
+    .move-row.warn:hover { background: #fef3c7; }
+    .move-row.selected { background: #1d4ed8 !important; color: #ffffff !important; }
+    .move-row.selected .muted-cell { color: #dbeafe !important; }
+
+    .cont-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+    .warn-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .dir-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .dir-load { background: #dbeafe; color: #1e40af; }
+    .dir-disc { background: #fef3c7; color: #92400e; }
+    .move-row.selected .dir-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Center Panel: Camera & OCR */
+    .badge-green {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .thumb-strip {
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      border-bottom: 1px solid #e6ecf4;
+      background: #fafcff;
+      flex-shrink: 0;
+    }
+    .thumb-card {
+      border: 2px solid #cbd5e1;
+      border-radius: 7px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #0f172a;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .thumb-card:hover { border-color: #60a5fa; }
+    .thumb-card.active {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
+    }
+    .thumb-num {
+      position: absolute; top: 4px; left: 4px;
+      background: rgba(15, 23, 42, 0.8); color: #fff;
+      font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; z-index: 2;
+    }
+    .thumb-img-wrap { height: 62px; overflow: hidden; }
+    .thumb-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-label {
+      padding: 4px 6px; font-size: 11px; font-weight: 700; text-align: center;
+      background: #f1f5f9; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .thumb-card.active .thumb-label { background: #1d4ed8; color: #ffffff; }
+
+    .viewer-toolbar {
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eef2f6;
+      flex-shrink: 0;
+    }
+    .viewer-stage {
+      flex: 1;
+      position: relative;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 16px;
+      min-height: 240px;
+    }
+    .viewer-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+    }
+    .ocr-tag-overlay {
+      position: absolute; top: 14px; left: 16px;
+      background: rgba(15, 23, 42, 0.78); color: #e2e8f0;
+      padding: 5px 10px; border-radius: 6px; font-size: 11.5px;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .nav-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid #cbd5e1; background: rgba(255, 255, 255, 0.92);
+      color: #1e293b; font-size: 16px; font-weight: 700; cursor: pointer;
+      display: grid; place-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .nav-arrow:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .nav-prev { left: 14px; }
+    .nav-next { right: 14px; }
+
+    .viewer-footer {
+      padding: 10px 16px;
+      border-top: 1px solid #e6ecf4;
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .vf-label { font-size: 10.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.03em; }
+    .vf-val { margin-top: 2px; font-size: 14px; font-weight: 800; color: #00467f; font-family: 'JetBrains Mono', monospace; }
+
+    /* Right Panel: Detail */
+    .detail-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .detail-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+    .detail-card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kv-k { font-size: 11px; color: #64748b; }
+    .kv-v { font-size: 12px; font-weight: 700; color: #0f172a; margin-top: 2px; }
+
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .cmp-table th {
+      text-align: left; color: #64748b; font-weight: 700;
+      padding: 5px 6px; border-bottom: 1px solid #e2e8f0; background: #f8fafc;
+    }
+    .cmp-table td { padding: 6px; border-bottom: 1px solid #f1f5f9; }
+
+    .status-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+    .status-ok { background: #dcfce7; color: #15803d; }
+    .status-warn { background: #fee2e2; color: #b91c1c; }
+
+    .cond-box { border-radius: 8px; padding: 14px 12px; text-align: center; }
+    .cond-box.ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+    .cond-box.warn { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .cond-title { font-size: 13px; font-weight: 800; margin-top: 6px; }
+    .cond-desc { font-size: 11.5px; margin-top: 4px; line-height: 1.45; opacity: 0.9; }
+
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .right-collapsed-bar {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 12px;
+      gap: 12px;
+    }
+    .sts-workspace.right-collapsed .right-content { display: none; }
+    .sts-workspace.right-collapsed .right-collapsed-bar { display: flex; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.82);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+      max-width: 1080px; width: 100%; overflow: hidden; color: #fff;
+    }
+    .modal-head { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; }
+    .modal-body { padding: 16px; display: flex; justify-content: center; background: #020617; max-height: 78vh; }
+    .modal-body img { max-width: 100%; max-height: 72vh; object-fit: contain; }
+
+    @media (max-width: 1180px) {
+      .sts-workspace { grid-template-columns: 320px 1fr; height: auto; }
+      .right-panel { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sg-header">
+    <div class="sg-brand">
+      <span class="sg-logo">CEH</span>
+      <div>
+        <div style="font-weight: 800; font-size: 16px; letter-spacing: .02em">SMARTGATE · ĐIỀU ĐỘ</div>
+        <div style="font-size: 11.5px; color: #cfe2f5">Tân Cảng Sài Gòn · OCR Cổng &amp; Cầu tàu</div>
+      </div>
+    </div>
+    <nav class="sg-nav" aria-label="Phân hệ">
+      <a href="01-tong-quan-cong-cau-tau.html">Tổng quan</a>
+      <a href="02-giam-sat-luot-container.html">Giám sát lượt container</a>
+      <a href="03-trung-tam-canh-bao-sai-khac.html">Cảnh báo <span class="sg-badge-red">23</span></a>
+      <a href="04-giam-sat-cong.html">Giám sát Cổng</a>
+      <a href="05-giam-sat-cau-tau-sts.html" class="active">Giám sát Cẩu tàu STS</a>
+    </nav>
+    <span class="sg-time mono">01/12/2026 17:24</span>
+  </header>
+
+  <!-- Thanh chọn từng Cẩu tàu STS -->
+  <section class="selector-strip" id="craneStrip">
+    <button class="selector-pill active" data-crane="all">
+      <span class="dot-live"></span>
+      <div>
+        <div style="font-weight: 800">Tất cả cẩu STS (4)</div>
+        <div class="pill-sub">Bến B1 &amp; B2</div>
+      </div>
+    </button>
+    <button class="selector-pill" data-crane="STS-01">
+      <span class="dot-live"></span>
+      <div>
+        <div style="font-weight: 800">STS-01 · Bến B1</div>
+        <div class="pill-sub">ONE HARMONY 037N</div>
+      </div>
+    </button>
+    <button class="selector-pill" data-crane="STS-02">
+      <span class="dot-live"></span>
+      <div>
+        <div style="font-weight: 800">STS-02 · Bến B1</div>
+        <div class="pill-sub">ONE HARMONY 037N</div>
+      </div>
+    </button>
+    <button class="selector-pill" data-crane="STS-03">
+      <span class="dot-live"></span>
+      <div>
+        <div style="font-weight: 800">STS-03 · Bến B2</div>
+        <div class="pill-sub">WAN HAI 316 S021</div>
+      </div>
+    </button>
+    <button class="selector-pill" data-crane="STS-04">
+      <span class="dot-live"></span>
+      <div>
+        <div style="font-weight: 800">STS-04 · Bến B2</div>
+        <div class="pill-sub">WAN HAI 316 S021</div>
+      </div>
+    </button>
+  </section>
+
+  <main class="sts-workspace" id="workspace">
+    <!-- CỘT TRÁI: DANH SÁCH LƯỢT CẨU STS -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 21h16M7 21V5l10 4v12M7 9h10M12 13v4"/></svg>
+          <span>DANH SÁCH LƯỢT CẨU STS</span>
+        </div>
+        <button class="icon-btn" id="btnRefresh" title="Làm mới danh sách">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+      </div>
+
+      <div class="filter-box">
+        <div class="filter-grid-2">
+          <label class="field-label">Từ ngày
+            <input class="field-input mono" type="text" value="01/12/2026 00:00:00" />
+          </label>
+          <label class="field-label">Đến ngày
+            <input class="field-input mono" type="text" value="01/12/2026 23:59:59" />
+          </label>
+        </div>
+        <div class="search-row">
+          <select class="field-select" id="filterDir" style="max-width: 105px">
+            <option value="all">Xếp &amp; Dỡ</option>
+            <option value="load">Xếp tàu</option>
+            <option value="disc">Dỡ tàu</option>
+          </select>
+          <select class="field-select" id="filterStatus" style="max-width: 112px">
+            <option value="all">Mọi T/T</option>
+            <option value="ok">Đạt</option>
+            <option value="warn">Cảnh báo</option>
+          </select>
+          <input class="field-input" id="searchInput" type="text" placeholder="Cont / Bay" />
+          <button class="btn-primary" id="btnSearch">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            Tìm
+          </button>
+        </div>
+      </div>
+
+      <div class="meta-strip">
+        <span id="craneScopeLabel">Tất cả cẩu STS</span>
+        <span>admin</span>
+        <span id="countLabel">Hiển thị: 8</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="move-table">
+          <thead>
+            <tr>
+              <th>Cẩu</th>
+              <th>Container</th>
+              <th>Tác nghiệp</th>
+              <th>Bay</th>
+              <th>Giờ</th>
+            </tr>
+          </thead>
+          <tbody id="moveTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CỘT GIỮA: CAMERA CẨU TÀU STS & NHẬN DIỆN OCR -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title" id="centerTitle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>HÌNH ẢNH CAMERA &amp; NHẬN DIỆN OCR | CẨU STS-01</span>
+        </div>
+        <span class="badge-green">5 ảnh camera</span>
+      </div>
+
+      <div class="thumb-strip" id="thumbStrip"></div>
+
+      <div class="viewer-toolbar">
+        <span id="angleName" style="font-weight: 700; color: #334155">Spreader / Nóc</span>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span id="angleCounter" class="mono" style="font-size: 12px; color: #64748b">1 / 5</span>
+          <button class="btn-primary" id="btnZoom">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            Phóng to
+          </button>
+        </div>
+      </div>
+
+      <div class="viewer-stage">
+        <div class="ocr-tag-overlay" id="ocrOverlay">CAM #1 · STS-01 · BAY 34/06/88 · OCR: ONEU7151725</div>
+        <button class="nav-arrow nav-prev" id="btnPrevCam" title="Ảnh trước">&lsaquo;</button>
+        <img id="mainImg" src="assets/images/img-2.jpg" alt="Camera cẩu STS" />
+        <button class="nav-arrow nav-next" id="btnNextCam" title="Ảnh tiếp">&rsaquo;</button>
+      </div>
+
+      <div class="viewer-footer">
+        <div>
+          <div class="vf-label">SỐ CONTAINER</div>
+          <div class="vf-val" id="footCont">ONEU7151725</div>
+        </div>
+        <div>
+          <div class="vf-label">VỊ TRÍ BAY-ROW-TIER</div>
+          <div class="vf-val" id="footBay" style="color: #1e293b">34/06/88</div>
+        </div>
+        <div>
+          <div class="vf-label">CẢM BIẾN CẨU</div>
+          <div class="vf-val" id="footWeight" style="color: #1e293b">27,1 t</div>
+        </div>
+        <div>
+          <div class="vf-label">MÃ ISO</div>
+          <div class="vf-val" id="footIso" style="color: #1e293b">45G1</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CỘT PHẢI: CHI TIẾT LƯỢT CẨU -->
+    <aside class="panel right-panel" id="rightPanel">
+      <div class="right-collapsed-bar">
+        <button class="icon-btn" id="btnExpandRight" title="Mở rộng chi tiết">&lsaquo;</button>
+        <span style="writing-mode: vertical-rl; font-weight: 800; color: #00467f; font-size: 11.5px; letter-spacing: 0.05em">CHI TIẾT LƯỢT CẨU</span>
+      </div>
+
+      <div class="right-content" style="display: flex; flex-direction: column; height: 100%; min-height: 0;">
+        <div class="panel-header">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <div class="panel-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>CHI TIẾT LƯỢT CẨU</span>
+            </div>
+            <span class="status-pill status-ok" id="detailBadge">Đạt</span>
+          </div>
+          <button class="icon-btn" id="btnCollapseRight">Thu gọn &rsaquo;</button>
+        </div>
+
+        <div class="detail-scroll">
+          <div class="detail-card">
+            <div class="detail-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Thông tin lượt cẩu &amp; Tàu
+            </div>
+            <div class="kv-grid">
+              <div><div class="kv-k">Thiết bị cẩu</div><div class="kv-v" id="detCrane">STS-01 (Bến B1)</div></div>
+              <div><div class="kv-k">Thời gian</div><div class="kv-v mono" id="detTime">11:28:14</div></div>
+              <div><div class="kv-k">Tàu / Chuyến</div><div class="kv-v" id="detVessel">ONE HARMONY 037N</div></div>
+              <div><div class="kv-k">Tác nghiệp</div><div class="kv-v" id="detDir">Xếp tàu (Load)</div></div>
+              <div><div class="kv-k">Bay / Row / Tier</div><div class="kv-v mono" id="detBay">34/06/88</div></div>
+              <div><div class="kv-k">Xe đầu kéo bãi</div><div class="kv-v mono" id="detYt">YT-104</div></div>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+              Đối chiếu OCR Cẩu vs Kế hoạch TOS
+            </div>
+            <table class="cmp-table">
+              <thead>
+                <tr><th>Thuộc tính</th><th>OCR Cẩu</th><th>TOS / Cổng</th><th>K/Q</th></tr>
+              </thead>
+              <tbody id="cmpTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Tình trạng vỏ &amp; Seal khi cẩu
+            </div>
+            <div class="cond-box ok" id="condBox">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <div class="cond-title" id="condTitle">Container nguyên vẹn, khớp kế hoạch xếp tàu</div>
+              <div class="cond-desc" id="condDesc">Không phát hiện hư hỏng mới trên spreader camera; trọng lượng khớp VGM.</div>
+            </div>
+          </div>
+
+          <div class="action-grid">
+            <button class="btn-primary" style="justify-content: center; padding: 9px">Xác nhận lượt cẩu</button>
+            <button class="btn-outline" style="padding: 9px">Lập biên bản</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="zoomModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="modalTitle" style="font-weight: 700; font-size: 13px">Phóng to camera STS</span>
+        <button class="icon-btn" id="btnCloseModal" style="background: #1e293b; color: #fff; border-color: #334155">Đóng &times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" src="assets/images/img-2.jpg" alt="Phóng to" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STS_ANGLES = [
+      { id: 1, name: '1. Spreader / Nóc', short: 'Spreader / Nóc', img: 'assets/images/img-2.jpg', filter: 'contrast(1.05)' },
+      { id: 2, name: '2. Vách trái (Biển)', short: 'Vách trái (Biển)', img: 'assets/images/img-1.jpg', filter: 'brightness(1.02)' },
+      { id: 3, name: '3. Vách phải (Bờ)', short: 'Vách phải (Bờ)', img: 'assets/images/img-2.jpg', filter: 'hue-rotate(-10deg) contrast(1.06)' },
+      { id: 4, name: '4. Cửa & Seal', short: 'Cửa & Seal', img: 'assets/images/img-1.jpg', filter: 'contrast(1.12)' },
+      { id: 5, name: '5. Số cont / Đầu', short: 'Số cont / Đầu', img: 'assets/images/img-2.jpg', filter: 'brightness(0.95) contrast(1.1)' }
+    ];
+
+    const MOVES = [
+      { id: 'M01', crane: 'STS-01', berth: 'Bến B1', time: '11:28:14', cont: 'ONEU7151725', iso: '45G1', vessel: 'ONE HARMONY 037N', dir: 'load', bay: '34/06/88', yt: 'YT-104', ocrSeal: 'ONE118842', tosSeal: 'ONE118842', ocrW: '27,1 t', tosW: '27,6 t', status: 'ok', noteTitle: 'Container nguyên vẹn, khớp kế hoạch xếp tàu', noteDesc: 'Không phát hiện hư hỏng mới trên spreader camera; trọng lượng khớp VGM.' },
+      { id: 'M02', crane: 'STS-02', berth: 'Bến B1', time: '11:21:05', cont: 'TCNU1665156', iso: '45R1', vessel: 'ONE HARMONY 037N', dir: 'load', bay: '12/09/16', yt: 'YT-112', ocrSeal: 'Không thấy seal', tosSeal: 'ONE120577', ocrW: '24,9 t', tosW: '24,8 t', status: 'warn', noteTitle: 'Cảnh báo: Không phát hiện Seal khi nhấc cẩu', noteDesc: 'Camera cửa #4 không thấy seal niêm phong (tại cổng đã ghi nhận ONE120577). Cần kiểm tra trước khi hạ xuống hầm tàu.' },
+      { id: 'M03', crane: 'STS-01', berth: 'Bến B1', time: '11:14:49', cont: 'ONEU0187665', iso: '42G1', vessel: 'ONE HARMONY 037N', dir: 'load', bay: '24/07/90', yt: 'YT-108', ocrSeal: 'ONE117903', tosSeal: 'ONE117903', ocrW: '21,1 t', tosW: '21,3 t', status: 'warn', noteTitle: 'Cảnh báo: Phát hiện vết thủng hông trái', noteDesc: 'Camera vách trái phát hiện vết thủng mới ở khu vực góc trên (tại cổng vào bình thường).' },
+      { id: 'M04', crane: 'STS-03', berth: 'Bến B2', time: '11:06:32', cont: 'WHSU3283019', iso: '45G1', vessel: 'WAN HAI 316 S021', dir: 'disc', bay: '38/05/08', yt: 'YT-203', ocrSeal: 'WHL778120', tosSeal: 'WHL778120', ocrW: '26,0 t', tosW: '26,0 t', status: 'ok', noteTitle: 'Container nguyên vẹn khi dỡ từ tàu', noteDesc: 'Số container, mã ISO và seal khớp hoàn toàn với manifest tàu.' },
+      { id: 'M05', crane: 'STS-04', berth: 'Bến B2', time: '11:05:10', cont: 'WHSU9100331', iso: '22R1', vessel: 'WAN HAI 316 S021', dir: 'disc', bay: '35/00/88', yt: 'YT-210', ocrSeal: 'WHL778004', tosSeal: 'WHL778004', ocrW: '20,4 t', tosW: '20,4 t', status: 'ok', noteTitle: 'Container lạnh đạt chuẩn khi dỡ tàu', noteDesc: 'Vỏ container nguyên vẹn, seal nguyên niêm phong.' },
+      { id: 'M06', crane: 'STS-03', berth: 'Bến B2', time: '11:01:44', cont: 'WHSU0560953', iso: '45R1', vessel: 'WAN HAI 316 S021', dir: 'disc', bay: '32/12/06', yt: 'YT-205', ocrSeal: 'Rỗng', tosSeal: 'Rỗng', ocrW: '4,8 t', tosW: '4,8 t', status: 'ok', noteTitle: 'Container rỗng nguyên vẹn', noteDesc: 'Đã xác nhận tình trạng vỏ đạt chuẩn để hạ bãi.' },
+      { id: 'M07', crane: 'STS-02', berth: 'Bến B1', time: '10:55:19', cont: 'ONEU0822267', iso: '45R1', vessel: 'ONE HARMONY 037N', dir: 'load', bay: '34/09/10', yt: 'YT-115', ocrSeal: 'ONE119240', tosSeal: 'ONE119240', ocrW: '24,5 t', tosW: '26,9 t', status: 'warn', noteTitle: 'Cảnh báo: Chênh lệch trọng lượng > 2 tấn', noteDesc: 'Cảm biến cẩu đo 24,5 tấn, lệch 2,4 tấn so với cân cổng (26,9 tấn).' },
+      { id: 'M08', crane: 'STS-04', berth: 'Bến B2', time: '10:48:02', cont: 'WHSU8386895', iso: '22G1', vessel: 'WAN HAI 316 S021', dir: 'disc', bay: '31/12/86', yt: 'YT-214', ocrSeal: 'WHL775512', tosSeal: 'WHL775512', ocrW: '17,6 t', tosW: '17,6 t', status: 'ok', noteTitle: 'Container nguyên vẹn khi dỡ từ tàu', noteDesc: 'Khớp toàn bộ thông số OCR và manifest.' }
+    ];
+
+    let selectedCrane = 'all';
+    let selectedMoveId = MOVES[0].id;
+    let activeCamIdx = 0;
+
+    const $ = id => document.getElementById(id);
+
+    function getFilteredMoves() {
+      const status = $('filterStatus').value;
+      const dir = $('filterDir').value;
+      const q = $('searchInput').value.trim().toUpperCase();
+      return MOVES.filter(m => {
+        if (selectedCrane !== 'all' && m.crane !== selectedCrane) return false;
+        if (status !== 'all' && m.status !== status) return false;
+        if (dir !== 'all' && m.dir !== dir) return false;
+        if (q && !(m.cont + ' ' + m.bay + ' ' + m.ocrSeal).toUpperCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderMoves() {
+      const list = getFilteredMoves();
+      $('craneScopeLabel').textContent = selectedCrane === 'all' ? 'Tất cả cẩu STS' : 'Cẩu ' + selectedCrane;
+      $('countLabel').textContent = 'Hiển thị: ' + list.length;
+
+      if (list.length && !list.some(m => m.id === selectedMoveId)) {
+        selectedMoveId = list[0].id;
+      }
+
+      const tbody = $('moveTbody');
+      tbody.innerHTML = list.map(m => {
+        const isSel = m.id === selectedMoveId;
+        const cls = ['move-row', m.status === 'warn' ? 'warn' : '', isSel ? 'selected' : ''].filter(Boolean).join(' ');
+        const contHtml = (m.status === 'warn' ? '<span class="warn-dot">!</span>' : '') + m.cont;
+        const dirPill = m.dir === 'load'
+          ? '<span class="dir-pill dir-load">Xếp tàu</span>'
+          : '<span class="dir-pill dir-disc">Dỡ tàu</span>';
+        return `
+          <tr class="${cls}" data-id="${m.id}">
+            <td style="white-space:nowrap; font-weight:600">${m.crane}</td>
+            <td class="cont-cell">${contHtml}</td>
+            <td>${dirPill}</td>
+            <td class="muted-cell mono" style="color:#475569; font-size:11px">${m.bay}</td>
+            <td class="muted-cell mono" style="color:#475569; font-size:11px">${m.time}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.move-row').forEach(r => {
+        r.addEventListener('click', () => {
+          selectedMoveId = r.getAttribute('data-id');
+          renderAll();
+        });
+      });
+    }
+
+    function renderCenterAndRight() {
+      const m = MOVES.find(x => x.id === selectedMoveId) || MOVES[0];
+      const cam = STS_ANGLES[activeCamIdx];
+
+      $('centerTitle').innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>HÌNH ẢNH CAMERA &amp; NHẬN DIỆN OCR | CẨU ${m.crane}</span>
+      `;
+
+      $('thumbStrip').innerHTML = STS_ANGLES.map((a, idx) => `
+        <div class="thumb-card ${idx === activeCamIdx ? 'active' : ''}" data-idx="${idx}">
+          <span class="thumb-num">#${a.id}</span>
+          <div class="thumb-img-wrap"><img src="${a.img}" alt="${a.name}" style="filter:${a.filter}" /></div>
+          <div class="thumb-label">${a.name}</div>
+        </div>
+      `).join('');
+
+      $('thumbStrip').querySelectorAll('.thumb-card').forEach(el => {
+        el.addEventListener('click', () => {
+          activeCamIdx = Number(el.getAttribute('data-idx'));
+          renderCenterAndRight();
+        });
+      });
+
+      $('angleName').textContent = cam.short;
+      $('angleCounter').textContent = `${activeCamIdx + 1} / ${STS_ANGLES.length}`;
+      $('mainImg').src = cam.img;
+      $('mainImg').style.filter = cam.filter;
+      $('ocrOverlay').textContent = `CAM #${cam.id} · ${m.crane} · BAY ${m.bay} · OCR: ${m.cont}`;
+
+      $('footCont').textContent = m.cont;
+      $('footBay').textContent = m.bay;
+      $('footWeight').textContent = m.ocrW;
+      $('footIso').textContent = m.iso;
+
+      const badge = $('detailBadge');
+      badge.textContent = m.status === 'ok' ? 'Đạt' : 'Cảnh báo';
+      badge.className = 'status-pill ' + (m.status === 'ok' ? 'status-ok' : 'status-warn');
+
+      $('detCrane').textContent = `${m.crane} (${m.berth})`;
+      $('detTime').textContent = m.time;
+      $('detVessel').textContent = m.vessel;
+      $('detDir').textContent = m.dir === 'load' ? 'Xếp tàu (Load)' : 'Dỡ tàu (Discharge)';
+      $('detBay').textContent = m.bay;
+      $('detYt').textContent = m.yt;
+
+      const sealMatch = m.ocrSeal === m.tosSeal;
+      const wDiff = Math.abs(parseFloat(m.ocrW.replace(',', '.')) - parseFloat(m.tosW.replace(',', '.'))) >= 1;
+      $('cmpTbody').innerHTML = `
+        <tr><td>Số container</td><td class="mono"><b>${m.cont}</b></td><td class="mono">${m.cont}</td><td style="color:#15803d;font-weight:700">Khớp</td></tr>
+        <tr><td>Mã ISO</td><td class="mono">${m.iso}</td><td class="mono">${m.iso}</td><td style="color:#15803d;font-weight:700">Khớp</td></tr>
+        <tr style="background:${sealMatch ? 'transparent' : '#fef2f2'}"><td>Số Seal</td><td class="mono">${m.ocrSeal}</td><td class="mono">${m.tosSeal}</td><td style="color:${sealMatch ? '#15803d' : '#b91c1c'};font-weight:700">${sealMatch ? 'Khớp' : 'Lệch'}</td></tr>
+        <tr style="background:${wDiff ? '#fef2f2' : 'transparent'}"><td>Trọng lượng</td><td class="mono">${m.ocrW}</td><td class="mono">${m.tosW}</td><td style="color:${wDiff ? '#b91c1c' : '#15803d'};font-weight:700">${wDiff ? 'Lệch' : 'Khớp'}</td></tr>
+      `;
+
+      const condBox = $('condBox');
+      condBox.className = 'cond-box ' + (m.status === 'ok' ? 'ok' : 'warn');
+      $('condTitle').textContent = m.noteTitle;
+      $('condDesc').textContent = m.noteDesc;
+    }
+
+    function renderAll() {
+      renderMoves();
+      renderCenterAndRight();
+    }
+
+    document.querySelectorAll('#craneStrip .selector-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#craneStrip .selector-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedCrane = btn.getAttribute('data-crane');
+        renderAll();
+      });
+    });
+
+    $('btnSearch').addEventListener('click', renderAll);
+    $('btnRefresh').addEventListener('click', renderAll);
+    $('filterStatus').addEventListener('change', renderAll);
+    $('filterDir').addEventListener('change', renderAll);
+    $('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') renderAll(); });
+
+    $('btnPrevCam').addEventListener('click', () => {
+      activeCamIdx = (activeCamIdx - 1 + STS_ANGLES.length) % STS_ANGLES.length;
+      renderCenterAndRight();
+    });
+    $('btnNextCam').addEventListener('click', () => {
+      activeCamIdx = (activeCamIdx + 1) % STS_ANGLES.length;
+      renderCenterAndRight();
+    });
+
+    $('btnCollapseRight').addEventListener('click', () => $('workspace').classList.add('right-collapsed'));
+    $('btnExpandRight').addEventListener('click', () => $('workspace').classList.remove('right-collapsed'));
+
+    $('btnZoom').addEventListener('click', () => {
+      const m = MOVES.find(x => x.id === selectedMoveId) || MOVES[0];
+      const cam = STS_ANGLES[activeCamIdx];
+      $('modalTitle').textContent = `${m.crane} · ${m.cont} · ${cam.name}`;
+      $('modalImg').src = cam.img;
+      $('modalImg').style.filter = cam.filter;
+      $('zoomModal').classList.add('open');
+    });
+    $('btnCloseModal').addEventListener('click', () => $('zoomModal').classList.remove('open'));
+    $('zoomModal').addEventListener('click', e => { if (e.target.id === 'zoomModal') $('zoomModal').classList.remove('open'); });
+
+    renderAll();
+  </script>
+</body>
+</html>

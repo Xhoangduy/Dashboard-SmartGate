@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trung tâm điều độ · Giám sát OCR Cổng &amp; Cầu tàu</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; }
+    .topbar {
+      height: 48px;
+      background: #0b1324;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+    }
+    .brand { font-size: 14px; font-weight: 600; color: #e2e8f0; white-space: nowrap; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; }
+    .tab {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab:hover { background: #334155; color: #ffffff; }
+    .tab.active { background: #1d4ed8; border-color: #3b82f6; color: #ffffff; font-weight: 600; }
+    .open-ext {
+      font-size: 12px;
+      color: #93c5fd;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .open-ext:hover { text-decoration: underline; }
+    .frame-wrap { height: calc(100vh - 48px); width: 100%; background: #ffffff; }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">BDP SmartGate · Giám sát OCR Cổng &amp; Cầu tàu</div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-src="01-tong-quan-cong-cau-tau.html">1 · Tổng quan Cổng &amp; Cầu tàu</button>
+      <button class="tab" data-src="02-giam-sat-luot-container.html">2 · Giám sát lượt container (vòng đời)</button>
+      <button class="tab" data-src="03-trung-tam-canh-bao-sai-khac.html">3 · Trung tâm cảnh báo sai khác</button>
+      <button class="tab" data-src="04-giam-sat-cong.html">4 · Giám sát Cổng</button>
+      <button class="tab" data-src="05-giam-sat-cau-tau-sts.html">5 · Giám sát Cẩu tàu STS</button>
+    </nav>
+    <a class="open-ext" id="openExt" href="01-tong-quan-cong-cau-tau.html" target="_blank" rel="noopener">Mở tab riêng ↗</a>
+  </header>
+  <main class="frame-wrap">
+    <iframe id="viewer" src="01-tong-quan-cong-cau-tau.html" title="SmartGate Viewer"></iframe>
+  </main>
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const viewer = document.getElementById('viewer');
+    const openExt = document.getElementById('openExt');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const src = tab.getAttribute('data-src');
+        viewer.src = src;
+        openExt.href = src;
+      });
+    });
+  </script>
+</body>
+</html>
