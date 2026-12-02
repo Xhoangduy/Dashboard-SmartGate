@@ -117,6 +117,22 @@
     .infra-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fafcff; }
     .infra-row.warn { background: #fef2f2; border-color: #fecaca; }
 
+    /* Container Lifecycle Section & Modal */
+    .lc-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .lc-input { height: 34px; padding: 5px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font: inherit; font-size: 12.5px; min-width: 240px; flex: 1; outline: none; }
+    .lc-input:focus { border-color: #1d4ed8; }
+    .lc-link { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #1d4ed8; cursor: pointer; text-decoration: underline; }
+    .lc-link:hover { color: #003563; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.74); display: none; align-items: center; justify-content: center; z-index: 350; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border-radius: 12px; max-width: 920px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,.28); }
+    .modal-head { background: #00467f; color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 2; }
+    .modal-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .img-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .img-box { border: 1px solid #dbe3ee; border-radius: 8px; overflow: hidden; background: #f8fafc; }
+    .img-box img { width: 100%; height: 170px; object-fit: cover; display: block; }
+    .img-cap { padding: 6px 10px; font-size: 11.5px; font-weight: 700; color: #334155; border-top: 1px solid #e2e8f0; }
+
     @media (max-width: 1280px) {
       .kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .charts-grid, .live-grid, .bottom-grid { grid-template-columns: 1fr; }
@@ -316,6 +332,43 @@
       </div>
     </section>
 
+    <!-- KHỐI GIÁM SÁT LƯỢT CONTAINER (HÀNG NHẬP / HÀNG XUẤT) -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">Giám sát lượt container (Đối chiếu Vào ↔ Ra)</div>
+        <span class="mono" id="lcCount" style="font-size:12px;color:#64748b;font-weight:700">6 container</span>
+      </div>
+      <div class="lc-bar">
+        <div class="seg-box" id="lcDirSeg">
+          <button class="seg-btn active" data-dir="imp">Hàng Nhập (In Cầu tàu → Out Cổng)</button>
+          <button class="seg-btn" data-dir="exp">Hàng Xuất (In Cổng → Out Cầu tàu)</button>
+        </div>
+        <input class="lc-input mono" id="lcSearch" type="text" placeholder="Truy vấn số container (VD: WHSU3283019, ONEU7151725)..." />
+        <select class="lc-input" id="lcStatus" style="flex:0 0 170px;min-width:150px">
+          <option value="all">Tất cả kết quả</option>
+          <option value="ok">Khớp 100%</option>
+          <option value="diff">Có sai khác</option>
+          <option value="wait">Chờ điểm 2</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Số Container</th>
+              <th id="lcInCol">In · Cầu tàu</th>
+              <th id="lcOutCol">Out · Cổng</th>
+              <th>Tàu / Lệnh</th>
+              <th>Seal</th>
+              <th>Hư hỏng</th>
+              <th>Kết quả</th>
+            </tr>
+          </thead>
+          <tbody id="lcTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- TẦNG 3: TRẠNG THÁI TRỰC TIẾP CỔNG & CẨU BỜ STS -->
     <section class="live-grid">
       <div class="card">
@@ -429,6 +482,33 @@
     </section>
   </main>
 
+  <!-- Modal Chi tiết lượt container (Thông tin, Hình ảnh, Sai khác) -->
+  <div class="modal-backdrop" id="lcModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="lcModalTitle" style="font-weight:800;font-size:14px">Chi tiết lượt container</span>
+        <button onclick="document.getElementById('lcModal').classList.remove('open')" style="background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:6px;padding:5px 10px;cursor:pointer;font-weight:700">Đóng &times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:8px;border-bottom:1px solid #e2e8f0">
+          <div><b class="mono" id="mCont" style="font-size:17px;color:#00467f"></b> <span id="mMeta" style="color:#64748b;margin-left:8px"></span></div>
+          <span id="mBadge" class="pill p-ok"></span>
+        </div>
+        <div class="img-pair">
+          <div class="img-box"><img id="mImg1" src="assets/images/img-1.jpg" alt="Ảnh điểm In" /><div class="img-cap" id="mCap1"></div></div>
+          <div class="img-box"><img id="mImg2" src="assets/images/gate/gate-2-trai.jpg" alt="Ảnh điểm Out" /><div class="img-cap" id="mCap2"></div></div>
+        </div>
+        <div>
+          <div style="font-weight:800;color:#00467f;margin-bottom:6px">Đối chiếu &amp; Cảnh báo sai khác</div>
+          <table class="mini-table">
+            <thead><tr><th>Thuộc tính</th><th id="mTh1">Điểm In</th><th id="mTh2">Điểm Out</th><th>Kết quả</th></tr></thead>
+            <tbody id="mCmpBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DATA = {
       today: {
@@ -501,6 +581,88 @@
     });
 
     render('today');
+
+    // Dữ liệu Giám sát lượt container (Hàng Nhập & Hàng Xuất)
+    const LC_DATA = {
+      imp: [
+        { cont:'WHSU3283019', iso:'45G1', line:'WAN HAI', vessel:'WAN HAI 316 S021', ref:'EDO WHLC031A7712', inPoint:'STS-03 · 11:06', outPoint:'Cổng Ra 4 · 11:50', sealIn:'WHL778120', sealOut:'WHL778120', wIn:'26,0 t', wOut:'26,1 t', dmgIn:'Không', dmgOut:'Biến dạng vách trái', st:'diff', note:'Phát hiện biến dạng mới', img1:'assets/images/img-2.jpg', img2:'assets/images/gate/gate-2-trai.jpg' },
+        { cont:'WHSU6228252', iso:'22R1', line:'WAN HAI', vessel:'WAN HAI 316 S021', ref:'EDO WHLC031A7655', inPoint:'STS-03 · 10:41', outPoint:'Cổng Ra 2 · 11:44', sealIn:'WHL776905', sealOut:'WHL776950', wIn:'18,2 t', wOut:'18,2 t', dmgIn:'Không', dmgOut:'Không', st:'diff', note:'Sai số Seal', img1:'assets/images/img-1.jpg', img2:'assets/images/gate/gate-4-socont1.jpg' },
+        { cont:'WHSU9100331', iso:'22R1', line:'WAN HAI', vessel:'WAN HAI 316 S021', ref:'EDO WHLC031A7701', inPoint:'STS-02 · 11:05', outPoint:'Cổng Ra 4 · 11:37', sealIn:'WHL778004', sealOut:'WHL778004', wIn:'20,4 t', wOut:'20,4 t', dmgIn:'Không', dmgOut:'Không', st:'ok', note:'Khớp', img1:'assets/images/img-2.jpg', img2:'assets/images/gate/gate-3-phai.jpg' },
+        { cont:'WHSU8386895', iso:'22G1', line:'WAN HAI', vessel:'WAN HAI 316 S021', ref:'EDO WHLC031A7633', inPoint:'STS-01 · 10:32', outPoint:'Cổng Ra 5 · 11:15', sealIn:'WHL775512', sealOut:'WHL775512', wIn:'17,6 t', wOut:'17,6 t', dmgIn:'Không', dmgOut:'Không', st:'ok', note:'Khớp', img1:'assets/images/img-1.jpg', img2:'assets/images/gate/gate-2-trai.jpg' },
+        { cont:'WHSU4010868', iso:'45G1', line:'WAN HAI', vessel:'WAN HAI 316 S021', ref:'EDO WHLC031A7720', inPoint:'STS-03 · 12:00', outPoint:'Chưa ra cổng (Block A1)', sealIn:'WHL778301', sealOut:'—', wIn:'23,9 t', wOut:'—', dmgIn:'Không', dmgOut:'—', st:'wait', note:'Chờ giao', img1:'assets/images/img-2.jpg', img2:'assets/images/gate/gate-1-noc.jpg' }
+      ],
+      exp: [
+        { cont:'ONEU7151725', iso:'45G1', line:'ONE', vessel:'ONE HARMONY 037N', ref:'PIN-884920', inPoint:'Cổng Vào 2 · 09:12', outPoint:'STS-01 · 11:28', sealIn:'ONE118842', sealOut:'ONE118842', wIn:'27,6 t', wOut:'27,1 t', dmgIn:'Không', dmgOut:'Không', st:'ok', note:'Khớp', img1:'assets/images/gate/gate-2-trai.jpg', img2:'assets/images/img-2.jpg' },
+        { cont:'TCNU1665156', iso:'45R1', line:'ONE', vessel:'ONE HARMONY 037N', ref:'PIN-884918', inPoint:'Cổng Vào 1 · 07:31', outPoint:'STS-02 · 10:49', sealIn:'ONE120577', sealOut:'Không thấy seal', wIn:'24,8 t', wOut:'24,9 t', dmgIn:'Không', dmgOut:'Không', st:'diff', note:'Mất Seal', img1:'assets/images/gate/gate-4-socont1.jpg', img2:'assets/images/img-1.jpg' },
+        { cont:'ONEU0187665', iso:'42G1', line:'ONE', vessel:'ONE HARMONY 037N', ref:'PIN-884905', inPoint:'Cổng Vào 3 · 06:05', outPoint:'STS-01 · 10:46', sealIn:'ONE117903', sealOut:'ONE117903', wIn:'21,3 t', wOut:'21,1 t', dmgIn:'Không', dmgOut:'Thủng vách trái', st:'diff', note:'Hư hỏng mới', img1:'assets/images/gate/gate-2-trai.jpg', img2:'assets/images/img-2.jpg' },
+        { cont:'ONEU4357754', iso:'45G1', line:'ONE', vessel:'ONE HARMONY 037N', ref:'PIN-884930', inPoint:'Cổng Vào 5 · 08:02', outPoint:'STS-02 · 11:58', sealIn:'ONE119958', sealOut:'ONE119958', wIn:'22,4 t', wOut:'22,3 t', dmgIn:'Không', dmgOut:'Không', st:'ok', note:'Khớp', img1:'assets/images/gate/gate-3-phai.jpg', img2:'assets/images/img-1.jpg' },
+        { cont:'MSCU4821931', iso:'42G1', line:'MSC', vessel:'MSC LENA 656E', ref:'PIN-884942', inPoint:'Cổng Vào 7 · 11:55', outPoint:'Chưa xếp (Block B2)', sealIn:'MSC5531207', sealOut:'—', wIn:'31,4 t', wOut:'—', dmgIn:'Không', dmgOut:'—', st:'wait', note:'Chờ xếp tàu', img1:'assets/images/gate/gate-1-noc.jpg', img2:'assets/images/img-2.jpg' }
+      ]
+    };
+
+    let lcDir = 'imp';
+    function renderLC() {
+      const q = $('lcSearch').value.trim().toUpperCase();
+      const st = $('lcStatus').value;
+      const list = LC_DATA[lcDir].filter(r => (!q || r.cont.includes(q)) && (st === 'all' || r.st === st));
+      $('lcCount').textContent = `${list.length} container`;
+      $('lcInCol').textContent = lcDir === 'imp' ? 'In · Cầu tàu' : 'In · Cổng';
+      $('lcOutCol').textContent = lcDir === 'imp' ? 'Out · Cổng' : 'Out · Cầu tàu';
+
+      $('lcTbody').innerHTML = list.map(r => {
+        const pillCls = r.st === 'ok' ? 'p-ok' : r.st === 'diff' ? 'p-bad' : 'p-blue';
+        return `
+          <tr>
+            <td><span class="lc-link" onclick="openLC('${r.cont}')">${r.cont}</span><div style="font-size:11px;color:#64748b">${r.iso} · ${r.line}</div></td>
+            <td>${r.inPoint}</td>
+            <td>${r.outPoint}</td>
+            <td><div>${r.vessel}</div><div class="mono" style="font-size:11px;color:#64748b">${r.ref}</div></td>
+            <td class="mono" style="color:${r.sealIn!==r.sealOut && r.st==='diff' ? '#b91c1c;font-weight:700' : '#334155'}">${r.sealIn}</td>
+            <td style="color:${r.dmgOut!=='Không' && r.dmgOut!=='—' ? '#b91c1c;font-weight:700' : '#475569'}">${r.dmgOut}</td>
+            <td><span class="pill ${pillCls}">${r.note}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.openLC = (cont) => {
+      const r = [...LC_DATA.imp, ...LC_DATA.exp].find(x => x.cont === cont);
+      if (!r) return;
+      const isImp = LC_DATA.imp.some(x => x.cont === cont);
+      $('lcModalTitle').textContent = `Chi tiết lượt container · ${r.cont} (${isImp ? 'Hàng Nhập' : 'Hàng Xuất'})`;
+      $('mCont').textContent = r.cont;
+      $('mMeta').textContent = `${r.iso} · ${r.line} · ${r.vessel} · ${r.ref}`;
+      const b = $('mBadge');
+      b.textContent = r.note;
+      b.className = 'pill ' + (r.st === 'ok' ? 'p-ok' : r.st === 'diff' ? 'p-bad' : 'p-blue');
+      $('mImg1').src = r.img1; $('mCap1').textContent = `Điểm In: ${r.inPoint}`;
+      $('mImg2').src = r.img2; $('mCap2').textContent = `Điểm Out: ${r.outPoint}`;
+      $('mTh1').textContent = isImp ? 'OCR 1 · Cầu tàu' : 'OCR 1 · Cổng vào';
+      $('mTh2').textContent = isImp ? 'OCR 2 · Cổng ra' : 'OCR 2 · Cầu tàu';
+
+      const sealBad = r.st === 'diff' && r.sealIn !== r.sealOut;
+      const dmgBad = r.st === 'diff' && r.dmgOut !== 'Không' && r.dmgOut !== '—';
+      $('mCmpBody').innerHTML = `
+        <tr><td>Số Container</td><td class="mono"><b>${r.cont}</b></td><td class="mono"><b>${r.st==='wait'?'—':r.cont}</b></td><td><span class="pill p-ok">Khớp</span></td></tr>
+        <tr style="background:${sealBad?'#fef2f2':'transparent'}"><td>Số Seal</td><td class="mono">${r.sealIn}</td><td class="mono">${r.sealOut}</td><td><span class="pill ${sealBad?'p-bad':'p-ok'}">${sealBad?'Sai khác':'Khớp'}</span></td></tr>
+        <tr><td>Trọng lượng</td><td class="mono">${r.wIn}</td><td class="mono">${r.wOut}</td><td><span class="pill p-ok">Khớp</span></td></tr>
+        <tr style="background:${dmgBad?'#fef2f2':'transparent'}"><td>Hư hỏng vỏ</td><td>${r.dmgIn}</td><td>${r.dmgOut}</td><td><span class="pill ${dmgBad?'p-bad':'p-ok'}">${dmgBad?'Phát sinh mới':'Đạt'}</span></td></tr>
+      `;
+      $('lcModal').classList.add('open');
+    };
+
+    document.querySelectorAll('#lcDirSeg .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#lcDirSeg .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        lcDir = btn.getAttribute('data-dir');
+        renderLC();
+      });
+    });
+    $('lcSearch').addEventListener('input', renderLC);
+    $('lcStatus').addEventListener('change', renderLC);
+    $('lcModal').addEventListener('click', e => { if (e.target.id === 'lcModal') $('lcModal').classList.remove('open'); });
+    renderLC();
   </script>
 </body>
 </html>

@@ -75,11 +75,11 @@
     .selector-strip {
       background: #0b1324;
       color: #e2e8f0;
-      padding: 9px 24px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 6px;
       flex-wrap: wrap;
       border-bottom: 1px solid #1e293b;
     }
@@ -87,14 +87,14 @@
       border: 1px solid #334155;
       background: #1e293b;
       color: #cbd5e1;
-      border-radius: 8px;
-      padding: 7px 12px;
+      border-radius: 7px;
+      padding: 5px 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       text-align: left;
       transition: all 0.15s ease;
     }
@@ -701,28 +701,21 @@
     </div>
   </header>
 
-  <!-- Thanh chọn từng Cổng vào / ra -->
+  <!-- Thanh chọn từng Cổng vào / ra (7 Cổng vào & 5 Cổng ra) -->
   <section class="selector-strip" id="gateStrip">
-    <button class="selector-pill active" data-gate="all">
-      <span class="dot-live"></span>
-      <span style="font-weight: 800">Tất cả cổng</span>
-    </button>
-    <button class="selector-pill" data-gate="Vào 1">
-      <span class="dot-live"></span>
-      <span style="font-weight: 800">Cổng Vào 1</span>
-    </button>
-    <button class="selector-pill" data-gate="Vào 2">
-      <span class="dot-live"></span>
-      <span style="font-weight: 800">Cổng Vào 2</span>
-    </button>
-    <button class="selector-pill" data-gate="Ra 4">
-      <span class="dot-live"></span>
-      <span style="font-weight: 800">Cổng Ra 4</span>
-    </button>
-    <button class="selector-pill" data-gate="Ra 5">
-      <span class="dot-live"></span>
-      <span style="font-weight: 800">Cổng Ra 5</span>
-    </button>
+    <button class="selector-pill active" data-gate="all"><span class="dot-live"></span><span style="font-weight:800">Tất cả (12)</span></button>
+    <button class="selector-pill" data-gate="Vào 1"><span class="dot-live"></span><span style="font-weight:700">Vào 1</span></button>
+    <button class="selector-pill" data-gate="Vào 2"><span class="dot-live"></span><span style="font-weight:700">Vào 2</span></button>
+    <button class="selector-pill" data-gate="Vào 3"><span class="dot-live"></span><span style="font-weight:700">Vào 3</span></button>
+    <button class="selector-pill" data-gate="Vào 4"><span class="dot-live"></span><span style="font-weight:700">Vào 4</span></button>
+    <button class="selector-pill" data-gate="Vào 5"><span class="dot-live"></span><span style="font-weight:700">Vào 5</span></button>
+    <button class="selector-pill" data-gate="Vào 6"><span class="dot-live"></span><span style="font-weight:700">Vào 6</span></button>
+    <button class="selector-pill" data-gate="Vào 7"><span class="dot-live"></span><span style="font-weight:700">Vào 7</span></button>
+    <button class="selector-pill" data-gate="Ra 1"><span class="dot-live"></span><span style="font-weight:700">Ra 1</span></button>
+    <button class="selector-pill" data-gate="Ra 2"><span class="dot-live"></span><span style="font-weight:700">Ra 2</span></button>
+    <button class="selector-pill" data-gate="Ra 3"><span class="dot-live"></span><span style="font-weight:700">Ra 3</span></button>
+    <button class="selector-pill" data-gate="Ra 4"><span class="dot-live"></span><span style="font-weight:700">Ra 4</span></button>
+    <button class="selector-pill" data-gate="Ra 5"><span class="dot-live"></span><span style="font-weight:700">Ra 5</span></button>
   </section>
 
   <main class="gate-workspace" id="workspace">
@@ -940,17 +933,17 @@
       { id: '9a11e02f-41bc-4a88-9021-33c18f021104', gate: 'Ra 4', conts: ['OOCU9268090'], truck: '-', chassis: '-', time: '17:08:44', iso: '45G1', seal: 'OOL992104', weight: '26,8 tấn', conf: '98.9%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
       { id: '44b2c19d-7712-40f1-a822-9100bc77a120', gate: 'Ra 4', conts: ['OOCU6011195'], truck: '-', chassis: '-', time: '16:54:28', iso: '45G1', seal: 'OOL991882', weight: '24,1 tấn', conf: '99.1%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
       { id: '71ef092a-2281-4920-bc04-77a98219c301', gate: 'Ra 4', conts: ['CSNU2575766', 'CSLU2374595'], truck: '-', chassis: '-', time: '16:47:09', iso: '22G1', seal: 'CSL441092', weight: '32,5 tấn', conf: '94.2%', status: 'warn', noteTitle: 'Cảnh báo: Móp nhẹ vách trái & mờ ký tự', noteDesc: 'Camera vách trái phát hiện vết móp khu vực giữa thùng; đề nghị kiểm tra đối chiếu biên bản EIR.' },
-      { id: '88c91a3b-10fa-4321-8891-12ab0099ef12', gate: 'Ra 4', conts: ['CSNU2725260'], truck: '-', chassis: '-', time: '16:31:25', iso: '22G1', seal: 'CSN771230', weight: '19,8 tấn', conf: '99.6%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
-      { id: '52ab773c-9981-41e0-9b11-66432100fe99', gate: 'Ra 4', conts: ['OOCU8831681'], truck: '-', chassis: '-', time: '16:27:03', iso: '45R1', seal: 'Không thấy seal', weight: '25,0 tấn', conf: '91.5%', status: 'warn', noteTitle: 'Cảnh báo: Không nhận diện được Seal cửa', noteDesc: 'Ảnh camera cửa không phát hiện seal niêm phong; cần xác minh thủ công trước khi cho xe qua barrier.' },
-      { id: '61bc884d-0023-44a1-8c22-55412099ab33', gate: 'Ra 4', conts: ['GMDU8182394'], truck: '-', chassis: '-', time: '16:21:42', iso: '42G1', seal: 'GMD220194', weight: '22,7 tấn', conf: '93.8%', status: 'warn', noteTitle: 'Cảnh báo: Trầy xước sâu vách phải', noteDesc: 'Phát hiện vết trầy xước dài ~60cm trên vách phải so với dữ liệu vào bãi.' },
+      { id: '88c91a3b-10fa-4321-8891-12ab0099ef12', gate: 'Ra 1', conts: ['CSNU2725260'], truck: '-', chassis: '-', time: '16:31:25', iso: '22G1', seal: 'CSN771230', weight: '19,8 tấn', conf: '99.6%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
+      { id: '52ab773c-9981-41e0-9b11-66432100fe99', gate: 'Ra 2', conts: ['OOCU8831681'], truck: '-', chassis: '-', time: '16:27:03', iso: '45R1', seal: 'Không thấy seal', weight: '25,0 tấn', conf: '91.5%', status: 'warn', noteTitle: 'Cảnh báo: Không nhận diện được Seal cửa', noteDesc: 'Ảnh camera cửa không phát hiện seal niêm phong; cần xác minh thủ công trước khi cho xe qua barrier.' },
+      { id: '61bc884d-0023-44a1-8c22-55412099ab33', gate: 'Ra 3', conts: ['GMDU8182394'], truck: '-', chassis: '-', time: '16:21:42', iso: '42G1', seal: 'GMD220194', weight: '22,7 tấn', conf: '93.8%', status: 'warn', noteTitle: 'Cảnh báo: Trầy xước sâu vách phải', noteDesc: 'Phát hiện vết trầy xước dài ~60cm trên vách phải so với dữ liệu vào bãi.' },
       { id: '29de1120-5512-40b9-9f31-44321088cd44', gate: 'Vào 1', conts: ['OOLU0943402'], truck: '51D-482.19', chassis: '51R-112.08', time: '16:14:58', iso: '45G1', seal: 'OOL665102', weight: '27,3 tấn', conf: '99.2%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
-      { id: '33fa9981-6621-48c0-8e42-33210977bc55', gate: 'Ra 4', conts: ['OOLU0384304'], truck: '-', chassis: '-', time: '16:01:18', iso: '22G1', seal: 'OOL664901', weight: '18,9 tấn', conf: '95.0%', status: 'warn', noteTitle: 'Cảnh báo: Sai khác mã ISO khai báo', noteDesc: 'OCR nhận diện 22G1 khác với chứng từ khai báo 22R1.' },
-      { id: '18ef4432-7732-47d1-9d53-22109866ab66', gate: 'Ra 4', conts: ['CSLU2276855', 'CSLU2201202'], truck: '-', chassis: '-', time: '15:47:26', iso: '22G1', seal: 'CSL339012', weight: '34,0 tấn', conf: '92.7%', status: 'warn', noteTitle: 'Cảnh báo: Rỉ sét nóc container #1', noteDesc: 'Camera nóc phát hiện mảng rỉ sét lớn ở góc trước bên trái.' },
-      { id: '77ab2210-8843-46e2-8c64-11098755fa77', gate: 'Ra 4', conts: ['CSGU2649237', 'CSGU2932416'], truck: '-', chassis: '43RM00810', time: '15:32:33', iso: '22G1', seal: 'CSG551209', weight: '31,2 tấn', conf: '99.0%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
+      { id: '33fa9981-6621-48c0-8e42-33210977bc55', gate: 'Vào 3', conts: ['OOLU0384304'], truck: '51C-412.09', chassis: '-', time: '16:01:18', iso: '22G1', seal: 'OOL664901', weight: '18,9 tấn', conf: '95.0%', status: 'warn', noteTitle: 'Cảnh báo: Sai khác mã ISO khai báo', noteDesc: 'OCR nhận diện 22G1 khác với chứng từ khai báo 22R1.' },
+      { id: '18ef4432-7732-47d1-9d53-22109866ab66', gate: 'Vào 4', conts: ['CSLU2276855', 'CSLU2201202'], truck: '50H-118.92', chassis: '-', time: '15:47:26', iso: '22G1', seal: 'CSL339012', weight: '34,0 tấn', conf: '92.7%', status: 'warn', noteTitle: 'Cảnh báo: Rỉ sét nóc container #1', noteDesc: 'Camera nóc phát hiện mảng rỉ sét lớn ở góc trước bên trái.' },
+      { id: '77ab2210-8843-46e2-8c64-11098755fa77', gate: 'Vào 5', conts: ['CSGU2649237', 'CSGU2932416'], truck: '-', chassis: '43RM00810', time: '15:32:33', iso: '22G1', seal: 'CSG551209', weight: '31,2 tấn', conf: '99.0%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
       { id: '99cd3321-9954-45f3-9b75-00987644eb88', gate: 'Vào 2', conts: ['ONEU6336627'], truck: '50H-219.44', chassis: '51R-309.11', time: '15:16:24', iso: '45G1', seal: 'ONE887123', weight: '28,4 tấn', conf: '99.5%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
-      { id: '45ef5543-1165-44a4-8a86-99876533dc99', gate: 'Ra 4', conts: ['CSGU2067196', 'CSGU2236676'], truck: '-', chassis: '43R03521', time: '14:54:18', iso: '22G1', seal: 'CSG550981', weight: '29,6 tấn', conf: '98.8%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
+      { id: '45ef5543-1165-44a4-8a86-99876533dc99', gate: 'Vào 6', conts: ['CSGU2067196', 'CSGU2236676'], truck: '-', chassis: '43R03521', time: '14:54:18', iso: '22G1', seal: 'CSG550981', weight: '29,6 tấn', conf: '98.8%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
       { id: '67ab6654-2276-43b5-9f97-88765422cb00', gate: 'Ra 5', conts: ['CSNU1959480', 'CSNU2676519'], truck: '43C-198.20', chassis: '43R-019.82', time: '14:30:24', iso: '22G1', seal: 'CSN770122', weight: '30,1 tấn', conf: '99.1%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
-      { id: '89cd7765-3387-42c6-8e08-77654311ba11', gate: 'Ra 4', conts: ['FCIU5311411'], truck: '-', chassis: '-', time: '14:10:52', iso: '45G1', seal: 'FCI112094', weight: '23,5 tấn', conf: '93.1%', status: 'warn', noteTitle: 'Cảnh báo: Biến dạng khung cửa sau', noteDesc: 'Khung cửa có dấu hiệu cong nhẹ, đề nghị kiểm tra seal trước khi xuất cổng.' },
+      { id: '89cd7765-3387-42c6-8e08-77654311ba11', gate: 'Vào 7', conts: ['MSCU4821931'], truck: '51D-772.10', chassis: '51R-220.44', time: '14:10:52', iso: '45G1', seal: 'MSC5531207', weight: '31,4 tấn', conf: '99.2%', status: 'ok', noteTitle: 'Vỏ container nguyên vẹn & đạt chuẩn', noteDesc: 'Không phát hiện móp méo, rách thủng hay biến dạng kết cấu từ dữ liệu nhận diện.' },
       { id: '12ef8876-4498-41d7-9d19-66543200a922', gate: 'Ra 4', conts: ['GMDU2142239'], truck: '-', chassis: '-', time: '13:49:50', iso: '42G1', seal: 'GMD220018', weight: '20,2 tấn', conf: '94.6%', status: 'warn', noteTitle: 'Cảnh báo: Thủng nhỏ vách trái', noteDesc: 'Phát hiện điểm nghi ngờ thủng kích thước ~4cm trên vách trái.' }
     ];
 
