@@ -333,29 +333,145 @@
       </a>
     </section>
 
-    <!-- TẦNG 2: BIỂU ĐỒ LƯU LƯỢNG & PHÂN TÍCH ĐỐI CHIẾU -->
-    <section class="charts-grid">
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Lưu lượng Container (Cổng vs Cẩu bờ STS) <span id="chartScope" class="mono" style="font-size:11.5px;color:#64748b;font-weight:600">· Theo tháng</span></div>
-          <a href="21-thong-ke-tac-nghiep.html" class="card-link">Xem thống kê &rarr;</a>
+    <!-- TẦNG 2 (ĐẦU TRANG): TÀU ĐANG LÀM HÀNG (ĐA CẨU) & TỐC ĐỘ QUA CỔNG -->
+    <section class="cr-grid">
+      <div class="vessel-card">
+        <div class="v-head">
+          <div>
+            <div class="v-name">ONE HARMONY 037N · Bến B1</div>
+            <div class="v-sub mono">ATB: 01/12 06:00 &rarr; ETD: 02/12 18:00</div>
+          </div>
+          <span class="pill p-ok">Đang làm hàng · 72%</span>
         </div>
-        <div class="chart-wrap">
-          <div class="y-axis mono" id="yAxis"><span>200</span><span>150</span><span>100</span><span>50</span><span>0</span></div>
-          <div class="bar-area">
-            <div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line" style="border-color:transparent"></div></div>
-            <div class="bar-chart" id="hourlyChart"></div>
+        <div class="track"><div class="fill" style="width:72%;background:#10b981"></div></div>
+        <div class="v-stats">
+          <div><div class="v-sk">Cẩu STS</div><div class="v-sv mono">2</div></div>
+          <div><div class="v-sk">Đầu kéo YT</div><div class="v-sv mono">14</div></div>
+          <div><div class="v-sk">Moves / giờ</div><div class="v-sv mono" style="color:#15803d">60,5</div></div>
+        </div>
+        <div class="v-mid">
+          <div class="donut" style="background:conic-gradient(#10b981 0% 72%, #e2e8f0 72% 100%)"><div class="donut-in mono">72%</div></div>
+          <div style="flex:1;font-size:12px;display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;justify-content:space-between"><span>Dỡ tàu (Import):</span><b class="mono">410 / 550</b></div>
+            <div style="display:flex;justify-content:space-between"><span>Xếp tàu (Export):</span><b class="mono">317 / 460</b></div>
           </div>
         </div>
-        <div class="chart-legend">
-          <div style="display:flex;gap:16px">
-            <span><span class="leg-dot" style="background:#1d4ed8"></span>Lượt qua Cổng (Vào/Ra)</span>
-            <span><span class="leg-dot" style="background:#10b981"></span>Lượt Cẩu bờ STS (Xếp/Dỡ)</span>
+        <div style="border-top:1px solid #eef2f6;padding-top:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#475569;margin-bottom:5px">
+            <span>DANH SÁCH CẨU PHÂN BỔ</span>
+            <span class="mono" style="color:#00467f">2 cẩu hoạt động</span>
           </div>
-          <span id="chartPeak" class="mono" style="font-size:11.5px;color:#1d4ed8">Cao điểm: 15h (175 Cổng / 132 STS)</span>
+          <div style="display:flex;flex-direction:column;gap:5px;max-height:110px;overflow-y:auto">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:7px;background:#f8fafc;border:1px solid #e2e8f0;font-size:11.5px">
+              <div><b class="mono" style="color:#00467f">STS-01</b> <span style="color:#15803d;font-weight:700">· Đang xếp</span><div class="mono" style="font-size:10.5px;color:#64748b">ONEU7151725 (45G1)</div></div>
+              <b class="mono" style="color:#15803d">31,0 m/h</b>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:7px;background:#fffbeb;border:1px solid #fde68a;font-size:11.5px">
+              <div><b class="mono" style="color:#00467f">STS-02</b> <span style="color:#b45309;font-weight:700">· Cảnh báo Seal</span><div class="mono" style="font-size:10.5px;color:#b91c1c">TCNU1665156 (45R1)</div></div>
+              <b class="mono" style="color:#1d4ed8">29,5 m/h</b>
+            </div>
+          </div>
         </div>
       </div>
 
+      <div class="vessel-card">
+        <div class="v-head">
+          <div>
+            <div class="v-name">WAN HAI 316 S021 · Bến B2</div>
+            <div class="v-sub mono">ATB: 01/12 08:30 &rarr; ETD: 02/12 14:00</div>
+          </div>
+          <span class="pill p-blue">Đang làm hàng · 58%</span>
+        </div>
+        <div class="track"><div class="fill" style="width:58%;background:#1d4ed8"></div></div>
+        <div class="v-stats">
+          <div><div class="v-sk">Cẩu STS</div><div class="v-sv mono">1 <span style="font-size:11px;color:#64748b;font-weight:600">(+1 chờ)</span></div></div>
+          <div><div class="v-sk">Đầu kéo YT</div><div class="v-sv mono">8</div></div>
+          <div><div class="v-sk">Moves / giờ</div><div class="v-sv mono" style="color:#1d4ed8">28,4</div></div>
+        </div>
+        <div class="v-mid">
+          <div class="donut" style="background:conic-gradient(#1d4ed8 0% 58%, #e2e8f0 58% 100%)"><div class="donut-in mono">58%</div></div>
+          <div style="flex:1;font-size:12px;display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;justify-content:space-between"><span>Dỡ tàu (Import):</span><b class="mono">434 / 620</b></div>
+            <div style="display:flex;justify-content:space-between"><span>Xếp tàu (Export):</span><b class="mono">195 / 460</b></div>
+          </div>
+        </div>
+        <div style="border-top:1px solid #eef2f6;padding-top:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#475569;margin-bottom:5px">
+            <span>DANH SÁCH CẨU PHÂN BỔ</span>
+            <span class="mono" style="color:#00467f">2 cẩu theo kế hoạch</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;max-height:110px;overflow-y:auto">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:7px;background:#f8fafc;border:1px solid #e2e8f0;font-size:11.5px">
+              <div><b class="mono" style="color:#00467f">STS-03</b> <span style="color:#15803d;font-weight:700">· Đang dỡ</span><div class="mono" style="font-size:10.5px;color:#64748b">WHSU3283019 (45G1)</div></div>
+              <b class="mono" style="color:#15803d">28,4 m/h</b>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:7px;background:#f8fafc;border:1px dashed #cbd5e1;font-size:11.5px">
+              <div><b class="mono" style="color:#00467f">STS-02</b> <span style="color:#64748b;font-weight:700">· Dự kiến điều chuyển</span><div class="mono" style="font-size:10.5px;color:#64748b">Bắt đầu hỗ trợ lúc 18:30</div></div>
+              <span class="pill p-blue">Chờ lệnh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vessel-card">
+        <div class="v-head">
+          <div>
+            <div class="v-name">Tốc độ Cổng &amp; Cơ cấu Cont</div>
+            <div class="v-sub">Hiệu suất Kiosk OCR &amp; phân loại</div>
+          </div>
+          <a href="22-bao-cao-giao-nhan.html" class="card-link">Báo cáo &rarr;</a>
+        </div>
+        <div class="gauge-box">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#0369a1;text-transform:uppercase">TG qua cổng TB (Kiosk)</div>
+            <div style="font-size:11.5px;color:#475569;margin-top:2px">Từ quét QR/PIN &rarr; mở Barrier</div>
+          </div>
+          <div class="mono" style="font-size:24px;font-weight:800;color:#0284c7">3,8p</div>
+        </div>
+        <table class="mini-table" style="font-size:11.5px">
+          <thead><tr><th>Loại Cont</th><th>20ft</th><th>40ft / 45ft</th><th>Tổng</th></tr></thead>
+          <tbody>
+            <tr><td><b>GP</b> (Khô)</td><td class="mono">98.400</td><td class="mono">164.200</td><td class="mono"><b>262.600</b></td></tr>
+            <tr><td><b>RF</b> (Lạnh)</td><td class="mono">14.120</td><td class="mono">28.900</td><td class="mono"><b>43.020</b></td></tr>
+            <tr><td><b>DG / OT</b></td><td class="mono">4.280</td><td class="mono">8.520</td><td class="mono"><b>12.800</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DẢI TÀU DỰ KIẾN CẬP (ESTIMATED ARRIVAL) -->
+    <section class="eta-strip">
+      <span style="font-size:12px;font-weight:800;color:#00467f;text-transform:uppercase">Tàu dự kiến cập (ETA):</span>
+      <div class="eta-item"><b style="color:#0f172a">MSC LENA 656E</b><span class="mono" style="color:#1d4ed8">02/12 20:00</span><span class="pill p-blue">Bến B1</span></div>
+      <div class="eta-item"><b style="color:#0f172a">CMA CGM TAGE 0FL3SN</b><span class="mono" style="color:#1d4ed8">03/12 06:00</span><span class="pill p-blue">Bến B2</span></div>
+      <div class="eta-item"><b style="color:#0f172a">EVERGREEN FORTUNE</b><span class="mono" style="color:#1d4ed8">03/12 14:30</span><span class="pill p-warn">Chờ phân bến</span></div>
+      <a href="25-lich-trinh-tau.html" class="card-link" style="margin-left:auto">Xem lịch trình tàu &rarr;</a>
+    </section>
+
+    <!-- TẦNG 3: BIỂU ĐỒ LƯU LƯỢNG CONTAINER -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">Lưu lượng Container (Cổng vs Cẩu bờ STS) <span id="chartScope" class="mono" style="font-size:11.5px;color:#64748b;font-weight:600">· Theo tháng</span></div>
+        <a href="21-thong-ke-tac-nghiep.html" class="card-link">Xem thống kê &rarr;</a>
+      </div>
+      <div class="chart-wrap">
+        <div class="y-axis mono" id="yAxis"><span>200</span><span>150</span><span>100</span><span>50</span><span>0</span></div>
+        <div class="bar-area">
+          <div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line" style="border-color:transparent"></div></div>
+          <div class="bar-chart" id="hourlyChart"></div>
+        </div>
+      </div>
+      <div class="chart-legend">
+        <div style="display:flex;gap:16px">
+          <span><span class="leg-dot" style="background:#1d4ed8"></span>Lượt qua Cổng (Vào/Ra)</span>
+          <span><span class="leg-dot" style="background:#10b981"></span>Lượt Cẩu bờ STS (Xếp/Dỡ)</span>
+        </div>
+        <span id="chartPeak" class="mono" style="font-size:11.5px;color:#1d4ed8">Cao điểm: 15h (175 Cổng / 132 STS)</span>
+      </div>
+    </section>
+
+    <!-- TẦNG 4 (DƯỚI): CHẤT LƯỢNG ĐỐI CHIẾU OCR & SỨC KHỎE HẠ TẦNG -->
+    <section class="live-grid">
       <div class="card">
         <div class="card-head">
           <div class="card-title">Chất lượng Đối chiếu OCR &amp; Hư hỏng</div>
@@ -383,46 +499,34 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- KHỐI GIÁM SÁT LƯỢT CONTAINER (HÀNG NHẬP / HÀNG XUẤT) -->
-    <section class="card">
-      <div class="card-head">
-        <div class="card-title">Giám sát lượt container (Đối chiếu Vào ↔ Ra)</div>
-        <span class="mono" id="lcCount" style="font-size:12px;color:#64748b;font-weight:700">6 container</span>
-      </div>
-      <div class="lc-bar">
-        <div class="seg-box" id="lcDirSeg">
-          <button class="seg-btn active" data-dir="imp">Hàng Nhập (In Cầu tàu → Out Cổng)</button>
-          <button class="seg-btn" data-dir="exp">Hàng Xuất (In Cổng → Out Cầu tàu)</button>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Hạ tầng Camera, Edge AI &amp; API</div>
+          <a href="12-lich-su-api.html" class="card-link">Lịch sử API &rarr;</a>
         </div>
-        <input class="lc-input mono" id="lcSearch" type="text" placeholder="Truy vấn số container (VD: WHSU3283019, ONEU7151725)..." />
-        <select class="lc-input" id="lcStatus" style="flex:0 0 170px;min-width:150px">
-          <option value="all">Tất cả kết quả</option>
-          <option value="ok">Khớp 100%</option>
-          <option value="diff">Có sai khác</option>
-          <option value="wait">Chờ điểm 2</option>
-        </select>
-      </div>
-      <div style="overflow-x:auto">
-        <table class="mini-table">
-          <thead>
-            <tr>
-              <th>Số Container</th>
-              <th id="lcInCol">In · Cầu tàu</th>
-              <th id="lcOutCol">Out · Cổng</th>
-              <th>Tàu / Lệnh</th>
-              <th>Seal</th>
-              <th>Hư hỏng</th>
-              <th>Kết quả</th>
-            </tr>
-          </thead>
-          <tbody id="lcTbody"></tbody>
-        </table>
+        <div class="infra-list">
+          <div class="infra-row">
+            <div><div style="font-weight:700">Kết nối TOS &amp; PINCODE</div><div style="font-size:11.5px;color:#64748b">Độ trễ TB 42ms · Đồng bộ 5s/lần</div></div>
+            <span class="pill p-ok">200 OK</span>
+          </div>
+          <div class="infra-row">
+            <div><div style="font-weight:700">Kết nối Tally Cẩu bờ STS</div><div style="font-size:11.5px;color:#64748b">3/3 Edge AI Box đang hoạt động</div></div>
+            <span class="pill p-ok">Online</span>
+          </div>
+          <div class="infra-row">
+            <div><div style="font-weight:700">Hệ thống Camera RTSP</div><div style="font-size:11.5px;color:#64748b">36 / 36 mắt camera đang chạy</div></div>
+            <span class="pill p-ok">100%</span>
+          </div>
+          <div class="infra-row warn">
+            <div><div style="font-weight:700;color:#991b1b">GATE-OUT-05 (PLC Barrier)</div><div style="font-size:11.5px;color:#b91c1c">Mất tín hiệu ping 10.16.10.105</div></div>
+            <a href="09-cau-hinh-thiet-bi.html" class="pill p-bad">Kiểm tra</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- TẦNG 3: CHI TIẾT 12 CỔNG (7 VÀO / 5 RA) & 3 CẨU BỜ STS -->
+    <!-- TẦNG 5 (CHI TIẾT): BẢNG 12 CỔNG (7 VÀO / 5 RA) & 3 CẨU BỜ STS -->
     <section class="live-grid">
       <div class="card">
         <div class="card-head">
@@ -502,141 +606,61 @@
       </div>
     </section>
 
-    <!-- LIVE CONTROL ROOM: TÀU ĐANG LÀM HÀNG & TỐC ĐỘ QUA CỔNG -->
-    <section class="cr-grid">
-      <div class="vessel-card">
-        <div class="v-head">
-          <div>
-            <div class="v-name">ONE HARMONY 037N · Bến B1</div>
-            <div class="v-sub mono">ATB: 01/12 06:00 &rarr; ETD: 02/12 18:00</div>
-          </div>
-          <span class="pill p-ok">Đang làm hàng · 72%</span>
-        </div>
-        <div class="track"><div class="fill" style="width:72%;background:#10b981"></div></div>
-        <div class="v-stats">
-          <div><div class="v-sk">Cẩu STS</div><div class="v-sv mono">2</div></div>
-          <div><div class="v-sk">Đầu kéo YT</div><div class="v-sv mono">14</div></div>
-          <div><div class="v-sk">Moves / giờ</div><div class="v-sv mono" style="color:#15803d">60,5</div></div>
-        </div>
-        <div class="v-mid">
-          <div class="donut" style="background:conic-gradient(#10b981 0% 72%, #e2e8f0 72% 100%)"><div class="donut-in mono">72%</div></div>
-          <div style="flex:1;font-size:12px;display:flex;flex-direction:column;gap:4px">
-            <div style="display:flex;justify-content:space-between"><span>Dỡ tàu (Import):</span><b class="mono">410 / 550</b></div>
-            <div style="display:flex;justify-content:space-between"><span>Xếp tàu (Export):</span><b class="mono">317 / 460</b></div>
-            <div class="crane-chips" style="margin-top:4px">
-              <span class="crane-chip mono">STS-01: 31,0 m/h</span>
-              <span class="crane-chip mono">STS-02: 29,5 m/h</span>
-            </div>
-          </div>
-        </div>
+    <!-- BẢNG CHI TIẾT GIÁM SÁT LƯỢT CONTAINER (HÀNG NHẬP / HÀNG XUẤT) -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">Giám sát lượt container (Đối chiếu Vào ↔ Ra)</div>
+        <span class="mono" id="lcCount" style="font-size:12px;color:#64748b;font-weight:700">6 container</span>
       </div>
-
-      <div class="vessel-card">
-        <div class="v-head">
-          <div>
-            <div class="v-name">WAN HAI 316 S021 · Bến B2</div>
-            <div class="v-sub mono">ATB: 01/12 08:30 &rarr; ETD: 02/12 14:00</div>
-          </div>
-          <span class="pill p-blue">Đang làm hàng · 58%</span>
+      <div class="lc-bar">
+        <div class="seg-box" id="lcDirSeg">
+          <button class="seg-btn active" data-dir="imp">Hàng Nhập (In Cầu tàu → Out Cổng)</button>
+          <button class="seg-btn" data-dir="exp">Hàng Xuất (In Cổng → Out Cầu tàu)</button>
         </div>
-        <div class="track"><div class="fill" style="width:58%;background:#1d4ed8"></div></div>
-        <div class="v-stats">
-          <div><div class="v-sk">Cẩu STS</div><div class="v-sv mono">1</div></div>
-          <div><div class="v-sk">Đầu kéo YT</div><div class="v-sv mono">8</div></div>
-          <div><div class="v-sk">Moves / giờ</div><div class="v-sv mono" style="color:#1d4ed8">28,4</div></div>
-        </div>
-        <div class="v-mid">
-          <div class="donut" style="background:conic-gradient(#1d4ed8 0% 58%, #e2e8f0 58% 100%)"><div class="donut-in mono">58%</div></div>
-          <div style="flex:1;font-size:12px;display:flex;flex-direction:column;gap:4px">
-            <div style="display:flex;justify-content:space-between"><span>Dỡ tàu (Import):</span><b class="mono">434 / 620</b></div>
-            <div style="display:flex;justify-content:space-between"><span>Xếp tàu (Export):</span><b class="mono">195 / 460</b></div>
-            <div class="crane-chips" style="margin-top:4px">
-              <span class="crane-chip mono">STS-03: 28,4 m/h</span>
-            </div>
-          </div>
-        </div>
+        <input class="lc-input mono" id="lcSearch" type="text" placeholder="Truy vấn số container (VD: WHSU3283019, ONEU7151725)..." />
+        <select class="lc-input" id="lcStatus" style="flex:0 0 170px;min-width:150px">
+          <option value="all">Tất cả kết quả</option>
+          <option value="ok">Khớp 100%</option>
+          <option value="diff">Có sai khác</option>
+          <option value="wait">Chờ điểm 2</option>
+        </select>
       </div>
-
-      <div class="vessel-card">
-        <div class="v-head">
-          <div>
-            <div class="v-name">Tốc độ Cổng &amp; Cơ cấu Cont</div>
-            <div class="v-sub">Hiệu suất Kiosk OCR &amp; phân loại</div>
-          </div>
-          <a href="22-bao-cao-giao-nhan.html" class="card-link">Báo cáo &rarr;</a>
-        </div>
-        <div class="gauge-box">
-          <div>
-            <div style="font-size:11px;font-weight:700;color:#0369a1;text-transform:uppercase">TG qua cổng TB (Kiosk)</div>
-            <div style="font-size:11.5px;color:#475569;margin-top:2px">Từ quét QR/PIN &rarr; mở Barrier</div>
-          </div>
-          <div class="mono" style="font-size:24px;font-weight:800;color:#0284c7">3,8p</div>
-        </div>
-        <table class="mini-table" style="font-size:11.5px">
-          <thead><tr><th>Loại Cont</th><th>20ft</th><th>40ft / 45ft</th><th>Tổng</th></tr></thead>
-          <tbody>
-            <tr><td><b>GP</b> (Khô)</td><td class="mono">98.400</td><td class="mono">164.200</td><td class="mono"><b>262.600</b></td></tr>
-            <tr><td><b>RF</b> (Lạnh)</td><td class="mono">14.120</td><td class="mono">28.900</td><td class="mono"><b>43.020</b></td></tr>
-            <tr><td><b>DG / OT</b></td><td class="mono">4.280</td><td class="mono">8.520</td><td class="mono"><b>12.800</b></td></tr>
-          </tbody>
+      <div style="overflow-x:auto">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Số Container</th>
+              <th id="lcInCol">In · Cầu tàu</th>
+              <th id="lcOutCol">Out · Cổng</th>
+              <th>Tàu / Lệnh</th>
+              <th>Seal</th>
+              <th>Hư hỏng</th>
+              <th>Kết quả</th>
+            </tr>
+          </thead>
+          <tbody id="lcTbody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- DẢI TÀU DỰ KIẾN CẬP (ESTIMATED ARRIVAL) -->
-    <section class="eta-strip">
-      <span style="font-size:12px;font-weight:800;color:#00467f;text-transform:uppercase">Tàu dự kiến cập (ETA):</span>
-      <div class="eta-item"><b style="color:#0f172a">MSC LENA 656E</b><span class="mono" style="color:#1d4ed8">02/12 20:00</span><span class="pill p-blue">Bến B1</span></div>
-      <div class="eta-item"><b style="color:#0f172a">CMA CGM TAGE 0FL3SN</b><span class="mono" style="color:#1d4ed8">03/12 06:00</span><span class="pill p-blue">Bến B2</span></div>
-      <div class="eta-item"><b style="color:#0f172a">EVERGREEN FORTUNE</b><span class="mono" style="color:#1d4ed8">03/12 14:30</span><span class="pill p-warn">Chờ phân bến</span></div>
-      <a href="25-lich-trinh-tau.html" class="card-link" style="margin-left:auto">Xem lịch trình tàu &rarr;</a>
-    </section>
-
-    <!-- TẦNG 4: CẢNH BÁO MỚI NHẤT & SỨC KHỎE HẠ TẦNG -->
-    <section class="bottom-grid">
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Cảnh báo sai khác &amp; hư hỏng mới nhất</div>
-          <a href="03-trung-tam-canh-bao-sai-khac.html" class="card-link">Trung tâm cảnh báo (23) &rarr;</a>
-        </div>
-        <div style="overflow-x:auto">
-          <table class="mini-table">
-            <thead>
-              <tr><th>Giờ</th><th>Điểm OCR</th><th>Container</th><th>Vấn đề phát hiện</th><th>Thao tác</th></tr>
-            </thead>
-            <tbody>
-              <tr><td class="mono">16:47</td><td><b>Cổng Ra 4</b></td><td class="mono"><b>CSNU2575766</b></td><td><span class="pill p-warn">Móp vách trái (AI 88,4%)</span></td><td><a href="06-giam-sat-container-dieu-do.html" class="btn-xs">Kiểm tra</a></td></tr>
-              <tr><td class="mono">16:27</td><td><b>Cổng Ra 4</b></td><td class="mono"><b>OOCU8831681</b></td><td><span class="pill p-bad">Không thấy Seal cửa</span></td><td><a href="03-trung-tam-canh-bao-sai-khac.html" class="btn-xs">Xử lý</a></td></tr>
-              <tr><td class="mono">11:21</td><td><b>STS-02</b></td><td class="mono"><b>TCNU1665156</b></td><td><span class="pill p-bad">Mất Seal khi nhấc cẩu</span></td><td><a href="05-giam-sat-cau-tau-sts.html" class="btn-xs">Xử lý</a></td></tr>
-              <tr><td class="mono">11:14</td><td><b>STS-01</b></td><td class="mono"><b>ONEU0187665</b></td><td><span class="pill p-bad">Thủng vách trái mới</span></td><td><a href="03-trung-tam-canh-bao-sai-khac.html" class="btn-xs">Xử lý</a></td></tr>
-            </tbody>
-          </table>
-        </div>
+    <!-- BẢNG CHI TIẾT CẢNH BÁO SAI KHÁC & HƯ HỎNG MỚI NHẤT -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">Cảnh báo sai khác &amp; hư hỏng mới nhất</div>
+        <a href="03-trung-tam-canh-bao-sai-khac.html" class="card-link">Trung tâm cảnh báo (23) &rarr;</a>
       </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Hạ tầng Camera, Edge AI &amp; API</div>
-          <a href="12-lich-su-api.html" class="card-link">Lịch sử API &rarr;</a>
-        </div>
-        <div class="infra-list">
-          <div class="infra-row">
-            <div><div style="font-weight:700">Kết nối TOS &amp; PINCODE</div><div style="font-size:11.5px;color:#64748b">Độ trễ TB 42ms · Đồng bộ 5s/lần</div></div>
-            <span class="pill p-ok">200 OK</span>
-          </div>
-          <div class="infra-row">
-            <div><div style="font-weight:700">Kết nối Tally Cẩu bờ STS</div><div style="font-size:11.5px;color:#64748b">3/3 Edge AI Box đang hoạt động</div></div>
-            <span class="pill p-ok">Online</span>
-          </div>
-          <div class="infra-row">
-            <div><div style="font-weight:700">Hệ thống Camera RTSP</div><div style="font-size:11.5px;color:#64748b">36 / 36 mắt camera đang chạy</div></div>
-            <span class="pill p-ok">100%</span>
-          </div>
-          <div class="infra-row warn">
-            <div><div style="font-weight:700;color:#991b1b">GATE-OUT-05 (PLC Barrier)</div><div style="font-size:11.5px;color:#b91c1c">Mất tín hiệu ping 10.16.10.105</div></div>
-            <a href="09-cau-hinh-thiet-bi.html" class="pill p-bad">Kiểm tra</a>
-          </div>
-        </div>
+      <div style="overflow-x:auto">
+        <table class="mini-table">
+          <thead>
+            <tr><th>Giờ</th><th>Điểm OCR</th><th>Container</th><th>Vấn đề phát hiện</th><th>Thao tác</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">16:47</td><td><b>Cổng Ra 4</b></td><td class="mono"><b>CSNU2575766</b></td><td><span class="pill p-warn">Móp vách trái (AI 88,4%)</span></td><td><a href="06-giam-sat-container-dieu-do.html" class="btn-xs">Kiểm tra</a></td></tr>
+            <tr><td class="mono">16:27</td><td><b>Cổng Ra 4</b></td><td class="mono"><b>OOCU8831681</b></td><td><span class="pill p-bad">Không thấy Seal cửa</span></td><td><a href="03-trung-tam-canh-bao-sai-khac.html" class="btn-xs">Xử lý</a></td></tr>
+            <tr><td class="mono">11:21</td><td><b>STS-02</b></td><td class="mono"><b>TCNU1665156</b></td><td><span class="pill p-bad">Mất Seal khi nhấc cẩu</span></td><td><a href="05-giam-sat-cau-tau-sts.html" class="btn-xs">Xử lý</a></td></tr>
+            <tr><td class="mono">11:14</td><td><b>STS-01</b></td><td class="mono"><b>ONEU0187665</b></td><td><span class="pill p-bad">Thủng vách trái mới</span></td><td><a href="03-trung-tam-canh-bao-sai-khac.html" class="btn-xs">Xử lý</a></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
   </main>
