@@ -318,8 +318,15 @@
     <section class="charts-grid">
       <div class="card">
         <div class="card-head">
-          <div class="card-title">Lưu lượng Container theo giờ (Cổng vs Cẩu bờ STS) <span id="chartScope" class="mono" style="font-size:11.5px;color:#64748b;font-weight:600">· 02/12/2026</span></div>
-          <a href="21-thong-ke-tac-nghiep.html" class="card-link">Xem thống kê chi tiết &rarr;</a>
+          <div class="card-title">Lưu lượng Container (Cổng vs Cẩu bờ STS) <span id="chartScope" class="mono" style="font-size:11.5px;color:#64748b;font-weight:600">· Theo ngày</span></div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <div class="seg-box" id="chartModeSeg" style="height:30px">
+              <button class="seg-btn active" data-cmode="day" style="padding:4px 9px;font-size:11px">Ngày</button>
+              <button class="seg-btn" data-cmode="week" style="padding:4px 9px;font-size:11px">Tuần</button>
+              <button class="seg-btn" data-cmode="month" style="padding:4px 9px;font-size:11px">Tháng</button>
+            </div>
+            <a href="21-thong-ke-tac-nghiep.html" class="card-link">Xem thống kê &rarr;</a>
+          </div>
         </div>
         <div class="chart-wrap">
           <div class="y-axis mono" id="yAxis"><span>200</span><span>150</span><span>100</span><span>50</span><span>0</span></div>
@@ -593,22 +600,67 @@
       $('kAlert').textContent = d.alert;
       $('chartPeak').textContent = d.peak;
 
-      const step = d.maxY / 4;
-      $('yAxis').innerHTML = [4,3,2,1,0].map(k => `<span>${Math.round(k * step)}</span>`).join('');
+      renderChartData(d.hours, d.maxY, d.peak);
+    }
 
-      $('hourlyChart').innerHTML = d.hours.map(item => {
-        const gH = Math.max(8, Math.round((item.g / d.maxY) * 145));
-        const sH = Math.max(8, Math.round((item.s / d.maxY) * 145));
+    const CHART_MODES = {
+      day: {
+        scope: '· Theo ngày (theo giờ)',
+        maxY: 200,
+        peak: 'Cao điểm ngày: 15h (175 Cổng / 132 STS)',
+        bars: [
+          { h:'00h', g:54, s:38 }, { h:'03h', g:46, s:32 }, { h:'06h', g:98, s:68 },
+          { h:'09h', g:148, s:104 }, { h:'12h', g:166, s:118 }, { h:'15h', g:175, s:132 },
+          { h:'18h', g:152, s:112 }
+        ]
+      },
+      week: {
+        scope: '· Theo tuần (T2 → CN)',
+        maxY: 3000,
+        peak: 'Cao điểm tuần: Thứ 6 (2.680 Cổng / 1.320 STS)',
+        bars: [
+          { h:'T2', g:2150, s:1020 }, { h:'T3', g:2380, s:1140 }, { h:'T4', g:2290, s:1080 },
+          { h:'T5', g:2540, s:1240 }, { h:'T6', g:2680, s:1320 }, { h:'T7', g:2410, s:1110 }, { h:'CN', g:2370, s:1030 }
+        ]
+      },
+      month: {
+        scope: '· Theo tháng (Tháng 12/2026)',
+        maxY: 20000,
+        peak: 'Cao điểm tháng: Tuần 3 (18.450 Cổng / 8.920 STS)',
+        bars: [
+          { h:'Tuần 1', g:15400, s:7420 }, { h:'Tuần 2', g:16820, s:7940 },
+          { h:'Tuần 3', g:18450, s:8920 }, { h:'Tuần 4', g:17100, s:8250 }
+        ]
+      }
+    };
+
+    function renderChartData(bars, maxY, peak) {
+      $('chartPeak').textContent = peak;
+      const step = maxY / 4;
+      $('yAxis').innerHTML = [4,3,2,1,0].map(k => `<span>${Math.round(k * step).toLocaleString('vi-VN')}</span>`).join('');
+      $('hourlyChart').innerHTML = bars.map(item => {
+        const gH = Math.max(8, Math.round((item.g / maxY) * 145));
+        const sH = Math.max(8, Math.round((item.s / maxY) * 145));
         return `
-        <div class="bar-col" title="${item.h} · Cổng: ${item.g} lượt · Cẩu STS: ${item.s} lượt">
+        <div class="bar-col" title="${item.h} · Cổng: ${item.g.toLocaleString('vi-VN')} · Cẩu STS: ${item.s.toLocaleString('vi-VN')}">
           <div class="bar-pair">
-            <div class="bar-item"><span class="bar-num mono" style="color:#1e40af">${item.g}</span><div class="bar-g" style="height:${gH}px"></div></div>
-            <div class="bar-item"><span class="bar-num mono" style="color:#15803d">${item.s}</span><div class="bar-s" style="height:${sH}px"></div></div>
+            <div class="bar-item"><span class="bar-num mono" style="color:#1e40af">${item.g.toLocaleString('vi-VN')}</span><div class="bar-g" style="height:${gH}px"></div></div>
+            <div class="bar-item"><span class="bar-num mono" style="color:#15803d">${item.s.toLocaleString('vi-VN')}</span><div class="bar-s" style="height:${sH}px"></div></div>
           </div>
           <span class="bar-lbl mono">${item.h}</span>
         </div>`;
       }).join('');
     }
+
+    document.querySelectorAll('#chartModeSeg .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#chartModeSeg .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const m = CHART_MODES[btn.getAttribute('data-cmode')];
+        $('chartScope').textContent = m.scope;
+        renderChartData(m.bars, m.maxY, m.peak);
+      });
+    });
 
     document.querySelectorAll('#rangeSeg .seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
