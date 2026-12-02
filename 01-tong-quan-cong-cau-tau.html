@@ -259,9 +259,10 @@
         </div>
         <button class="ov-apply" id="btnApplyFilter">Áp dụng</button>
         <div class="seg-box" id="rangeSeg">
-          <button class="seg-btn active" data-range="today">Hôm nay</button>
-          <button class="seg-btn" data-range="shift">Ca hiện tại</button>
-          <button class="seg-btn" data-range="week">7 ngày</button>
+          <button class="seg-btn" data-range="today">Ngày</button>
+          <button class="seg-btn" data-range="week">Tuần</button>
+          <button class="seg-btn active" data-range="month">Tháng</button>
+          <button class="seg-btn" data-range="year">Năm</button>
         </div>
       </div>
     </section>
@@ -271,34 +272,34 @@
       <a href="04-giam-sat-cong.html" class="kpi-card">
         <div class="kpi-top">
           <span class="kpi-label">Lượt qua Cổng</span>
-          <span class="kpi-delta kd-up" id="dGate">▲ +8,4%</span>
+          <span class="kpi-ico" style="background:#dbeafe;color:#1d4ed8"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg></span>
         </div>
-        <div class="kpi-val mono" style="color:#1d4ed8" id="kGate">2.440</div>
-        <div class="kpi-foot" id="kGateSub">1.284 Vào · 1.156 Ra · 3.620 TEU · OCR 98,6%</div>
+        <div class="kpi-val mono" style="color:#1d4ed8" id="kGate">318.420</div>
+        <div class="kpi-foot" id="kGateSub">164.210 Vào · 154.210 Ra · 482.500 TEU · OCR 98,6%</div>
       </a>
 
       <a href="05-giam-sat-cau-tau-sts.html" class="kpi-card">
         <div class="kpi-top">
           <span class="kpi-label">Sản lượng Cẩu STS</span>
-          <span class="kpi-delta kd-blue" id="dSts">74% KH</span>
+          <span class="kpi-ico" style="background:#dcfce7;color:#15803d"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 21h16M7 21V5l10 4v12"/></svg></span>
         </div>
-        <div class="kpi-val mono" style="color:#15803d" id="kSts">1.161</div>
-        <div class="kpi-foot" id="kStsSub">844 Dỡ · 317 Xếp · OCR 97,8%</div>
+        <div class="kpi-val mono" style="color:#15803d" id="kSts">148.950</div>
+        <div class="kpi-foot" id="kStsSub">96.400 Dỡ · 52.550 Xếp · OCR 97,8%</div>
       </a>
 
       <a href="06-giam-sat-container-dieu-do.html" class="kpi-card">
         <div class="kpi-top">
           <span class="kpi-label">Hư hỏng AI phát hiện</span>
-          <span class="kpi-delta kd-blue" style="background:#fef3c7;color:#92400e">1,2% tổng</span>
+          <span class="kpi-ico" style="background:#fef3c7;color:#d97706"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg></span>
         </div>
-        <div class="kpi-val mono" style="color:#d97706" id="kDmg">30</div>
-        <div class="kpi-foot" id="kDmgSub">14 Móp · 9 Rách · 7 Gỉ sét</div>
+        <div class="kpi-val mono" style="color:#d97706" id="kDmg">3.842</div>
+        <div class="kpi-foot" id="kDmgSub">1.890 Móp · 1.120 Rách · 832 Gỉ sét</div>
       </a>
 
       <a href="03-trung-tam-canh-bao-sai-khac.html" class="kpi-card">
         <div class="kpi-top">
           <span class="kpi-label">Cảnh báo đang mở</span>
-          <span class="kpi-delta kd-red">6 Khẩn cấp</span>
+          <span class="kpi-ico" style="background:#fee2e2;color:#dc2626"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
         </div>
         <div class="kpi-val mono" style="color:#dc2626" id="kAlert">23</div>
         <div class="kpi-foot">9 Mất Seal · 8 Lệch cân · 6 ISO</div>
@@ -307,7 +308,7 @@
       <a href="09-cau-hinh-thiet-bi.html" class="kpi-card">
         <div class="kpi-top">
           <span class="kpi-label">Tình trạng thiết bị</span>
-          <span class="kpi-delta kd-up">Quay đầu: 24p</span>
+          <span class="kpi-ico" style="background:#f1f5f9;color:#334155"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
         </div>
         <div class="kpi-val mono" style="color:#0f172a">14 / 15</div>
         <div class="kpi-foot">11/12 Cổng · 3/3 Cẩu STS · <span style="color:#dc2626">1 Offline</span></div>
@@ -553,34 +554,44 @@
   <script>
     const DATA = {
       today: {
-        gate: '2.440', dGate: '▲ +8,4%', gateSub: '1.284 Vào · 1.156 Ra · 3.620 TEU · OCR 98,6%',
-        sts: '1.161', dSts: '74% KH', stsSub: '844 Dỡ · 317 Xếp · OCR 97,8%',
-        dmg: '30', dmgSub: '14 Móp · 9 Rách · 7 Gỉ sét',
-        alert: '23', maxY: 200, peak: 'Cao điểm: 15h (175 Cổng / 132 STS)',
+        gate: '11.280', gateSub: '5.840 Vào · 5.440 Ra · 17.150 TEU · OCR 98,7%',
+        sts: '5.240', stsSub: '3.410 Dỡ · 1.830 Xếp · OCR 98,0%',
+        dmg: '128', dmgSub: '62 Móp · 38 Rách · 28 Gỉ sét',
+        alert: '23', maxY: 2000, peak: 'Cao điểm ngày: 15h (1.850 Cổng / 920 STS)',
         hours: [
-          { h:'00h', g:54, s:38 }, { h:'03h', g:46, s:32 }, { h:'06h', g:98, s:68 },
-          { h:'09h', g:148, s:104 }, { h:'12h', g:166, s:118 }, { h:'15h', g:175, s:132 },
-          { h:'18h', g:152, s:112 }
-        ]
-      },
-      shift: {
-        gate: '812', dGate: '▲ +5,1%', gateSub: '430 Vào · 382 Ra · 1.210 TEU · OCR 99,0%',
-        sts: '410', dSts: '81% KH', stsSub: '290 Dỡ · 120 Xếp · OCR 98,1%',
-        dmg: '9', dmgSub: '4 Móp · 3 Rách · 2 Gỉ sét',
-        alert: '7', maxY: 200, peak: 'Cao điểm ca: 15h (175 Cổng / 132 STS)',
-        hours: [
-          { h:'14h', g:118, s:88 }, { h:'15h', g:175, s:132 }, { h:'16h', g:164, s:120 },
-          { h:'17h', g:156, s:115 }, { h:'18h', g:152, s:112 }, { h:'19h', g:112, s:85 }
+          { h:'00h', g:480, s:260 }, { h:'03h', g:410, s:220 }, { h:'06h', g:980, s:490 },
+          { h:'09h', g:1480, s:740 }, { h:'12h', g:1680, s:830 }, { h:'15h', g:1850, s:920 },
+          { h:'18h', g:1540, s:780 }
         ]
       },
       week: {
-        gate: '16.820', dGate: '▲ +11,2%', gateSub: '8.910 Vào · 7.910 Ra · 24.900 TEU · OCR 98,4%',
-        sts: '7.940', dSts: '79% KH', stsSub: '5.120 Dỡ · 2.820 Xếp · OCR 97,5%',
-        dmg: '184', dmgSub: '88 Móp · 52 Rách · 44 Gỉ sét',
-        alert: '23', maxY: 3000, peak: 'Cao điểm tuần: Thứ 6 (2.680 Cổng / 1.320 STS)',
+        gate: '78.640', gateSub: '40.520 Vào · 38.120 Ra · 119.200 TEU · OCR 98,5%',
+        sts: '36.820', stsSub: '23.900 Dỡ · 12.920 Xếp · OCR 97,7%',
+        dmg: '912', dmgSub: '445 Móp · 268 Rách · 199 Gỉ sét',
+        alert: '23', maxY: 14000, peak: 'Cao điểm tuần: Thứ 6 (12.600 Cổng / 5.900 STS)',
         hours: [
-          { h:'T2', g:2150, s:1020 }, { h:'T3', g:2380, s:1140 }, { h:'T4', g:2290, s:1080 },
-          { h:'T5', g:2540, s:1240 }, { h:'T6', g:2680, s:1320 }, { h:'T7', g:2410, s:1110 }, { h:'CN', g:2370, s:1030 }
+          { h:'T2', g:10200, s:4800 }, { h:'T3', g:11100, s:5200 }, { h:'T4', g:10800, s:5050 },
+          { h:'T5', g:11900, s:5540 }, { h:'T6', g:12600, s:5900 }, { h:'T7', g:11240, s:5230 }, { h:'CN', g:10800, s:5100 }
+        ]
+      },
+      month: {
+        gate: '318.420', gateSub: '164.210 Vào · 154.210 Ra · 482.500 TEU · OCR 98,6%',
+        sts: '148.950', stsSub: '96.400 Dỡ · 52.550 Xếp · OCR 97,8%',
+        dmg: '3.842', dmgSub: '1.890 Móp · 1.120 Rách · 832 Gỉ sét',
+        alert: '23', maxY: 100000, peak: 'Cao điểm tháng: Tuần 3 (84.600 Cổng / 39.500 STS)',
+        hours: [
+          { h:'Tuần 1', g:74200, s:34800 }, { h:'Tuần 2', g:78640, s:36820 },
+          { h:'Tuần 3', g:84600, s:39500 }, { h:'Tuần 4', g:80980, s:37830 }
+        ]
+      },
+      year: {
+        gate: '3.824.500', gateSub: '1.970.200 Vào · 1.854.300 Ra · 5,78M TEU · OCR 98,4%',
+        sts: '1.785.400', stsSub: '1.152.000 Dỡ · 633.400 Xếp · OCR 97,6%',
+        dmg: '45.120', dmgSub: '22.100 Móp · 13.420 Rách · 9.600 Gỉ sét',
+        alert: '23', maxY: 400000, peak: 'Cao điểm năm: Tháng 11 (345.000 Cổng / 162.000 STS)',
+        hours: [
+          { h:'T7', g:305000, s:142000 }, { h:'T8', g:312000, s:146000 }, { h:'T9', g:318000, s:149000 },
+          { h:'T10', g:328000, s:154000 }, { h:'T11', g:345000, s:162000 }, { h:'T12', g:318420, s:148950 }
         ]
       }
     };
@@ -590,48 +601,20 @@
     function render(range) {
       const d = DATA[range];
       $('kGate').textContent = d.gate;
-      $('dGate').textContent = d.dGate;
       $('kGateSub').textContent = d.gateSub;
       $('kSts').textContent = d.sts;
-      $('dSts').textContent = d.dSts;
       $('kStsSub').textContent = d.stsSub;
       $('kDmg').textContent = d.dmg;
       $('kDmgSub').textContent = d.dmgSub;
       $('kAlert').textContent = d.alert;
-      $('chartPeak').textContent = d.peak;
 
       renderChartData(d.hours, d.maxY, d.peak);
     }
 
     const CHART_MODES = {
-      day: {
-        scope: '· Theo ngày (theo giờ)',
-        maxY: 200,
-        peak: 'Cao điểm ngày: 15h (175 Cổng / 132 STS)',
-        bars: [
-          { h:'00h', g:54, s:38 }, { h:'03h', g:46, s:32 }, { h:'06h', g:98, s:68 },
-          { h:'09h', g:148, s:104 }, { h:'12h', g:166, s:118 }, { h:'15h', g:175, s:132 },
-          { h:'18h', g:152, s:112 }
-        ]
-      },
-      week: {
-        scope: '· Theo tuần (T2 → CN)',
-        maxY: 3000,
-        peak: 'Cao điểm tuần: Thứ 6 (2.680 Cổng / 1.320 STS)',
-        bars: [
-          { h:'T2', g:2150, s:1020 }, { h:'T3', g:2380, s:1140 }, { h:'T4', g:2290, s:1080 },
-          { h:'T5', g:2540, s:1240 }, { h:'T6', g:2680, s:1320 }, { h:'T7', g:2410, s:1110 }, { h:'CN', g:2370, s:1030 }
-        ]
-      },
-      month: {
-        scope: '· Theo tháng (Tháng 12/2026)',
-        maxY: 20000,
-        peak: 'Cao điểm tháng: Tuần 3 (18.450 Cổng / 8.920 STS)',
-        bars: [
-          { h:'Tuần 1', g:15400, s:7420 }, { h:'Tuần 2', g:16820, s:7940 },
-          { h:'Tuần 3', g:18450, s:8920 }, { h:'Tuần 4', g:17100, s:8250 }
-        ]
-      }
+      day: { scope: '· Theo ngày (theo giờ)', maxY: 2000, peak: DATA.today.peak, bars: DATA.today.hours },
+      week: { scope: '· Theo tuần (T2 → CN)', maxY: 14000, peak: DATA.week.peak, bars: DATA.week.hours },
+      month: { scope: '· Theo tháng (Tháng 12/2026)', maxY: 100000, peak: DATA.month.peak, bars: DATA.month.hours }
     };
 
     function renderChartData(bars, maxY, peak) {
@@ -674,10 +657,10 @@
       const f = $('fFromDate').value, t = $('fToDate').value, sh = $('fShift').value;
       const shLabel = sh === 'all' ? 'Cả ngày' : sh.toUpperCase();
       $('chartScope').textContent = `· ${f} → ${t} (${shLabel})`;
-      render(sh === 'all' ? 'today' : 'shift');
+      render(sh === 'all' ? 'month' : 'today');
     });
 
-    render('today');
+    render('month');
 
     // Dữ liệu Giám sát lượt container (Hàng Nhập & Hàng Xuất)
     const LC_DATA = {
