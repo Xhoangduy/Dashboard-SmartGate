@@ -55,8 +55,8 @@
     .seg-btn { border: 0; background: transparent; color: #475569; padding: 6px 12px; border-radius: 7px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .seg-btn.active { background: #00467f; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 
-    /* Tier 1: 6 KPI Cards */
-    .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    /* Tier 1: 5 KPI Cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
     .kpi-card { background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; padding: 14px 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; transition: all .15s ease; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
     .kpi-card:hover { border-color: #3b82f6; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(29,78,216,.08); }
     .kpi-top { display: flex; align-items: center; justify-content: space-between; }
@@ -171,17 +171,19 @@
         </div>
       </div>
       <div class="sg-nav-item">
-        <button type="button" class="sg-nav-btn">Quản lý vận tải <span style="font-size:10px;opacity:.85">&#9662;</span></button>
+        <button type="button" class="sg-nav-btn">API <span style="font-size:10px;opacity:.85">&#9662;</span></button>
         <div class="sg-dd-menu">
           <div class="sg-dd-group">Danh mục</div>
           <a href="15-danh-muc-dau-keo.html" class="sg-dd-link">Danh mục đầu kéo</a>
           <a href="16-danh-muc-xe.html" class="sg-dd-link">Danh mục xe</a>
           <a href="17-danh-muc-tai-xe.html" class="sg-dd-link">Danh mục tài xế</a>
+          <a href="24-danh-muc-tau.html" class="sg-dd-link">Danh mục tàu</a>
           <div class="sg-dd-div"></div>
-          <div class="sg-dd-group">Quản lý vận tải</div>
+          <div class="sg-dd-group">Tác nghiệp</div>
           <a href="18-quan-ly-lenh.html" class="sg-dd-link">Quản lý lệnh</a>
           <a href="19-quan-ly-don-hang.html" class="sg-dd-link">Quản lý đơn hàng</a>
           <a href="20-giam-sat-don-hang.html" class="sg-dd-link">Giám sát đơn hàng</a>
+          <a href="25-lich-trinh-tau.html" class="sg-dd-link">Lịch trình tàu</a>
         </div>
       </div>
       <div class="sg-nav-item">
@@ -232,7 +234,7 @@
       </div>
     </section>
 
-    <!-- TẦNG 1: 6 THẺ KPI ĐIỀU HÀNH -->
+    <!-- TẦNG 1: 5 THẺ KPI ĐIỀU HÀNH -->
     <section class="kpi-grid">
       <a href="04-giam-sat-cong.html" class="kpi-card">
         <div class="kpi-top">
@@ -240,7 +242,7 @@
           <span class="kpi-ico" style="background:#dbeafe;color:#1d4ed8"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg></span>
         </div>
         <div class="kpi-val mono" style="color:#1d4ed8" id="kGate">2.440</div>
-        <div class="kpi-foot" id="kGateSub">1.284 Vào · 1.156 Ra · Kiosk 96%</div>
+        <div class="kpi-foot" id="kGateSub">1.284 Vào · 1.156 Ra · Khớp OCR 98,6%</div>
       </a>
 
       <a href="05-giam-sat-cau-tau-sts.html" class="kpi-card">
@@ -249,16 +251,7 @@
           <span class="kpi-ico" style="background:#dcfce7;color:#15803d"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 21h16M7 21V5l10 4v12"/></svg></span>
         </div>
         <div class="kpi-val mono" style="color:#15803d" id="kSts">1.161</div>
-        <div class="kpi-foot" id="kStsSub">844 Dỡ · 317 Xếp · 2 tàu</div>
-      </a>
-
-      <a href="07-ti-le-doi-chieu-ocr.html" class="kpi-card">
-        <div class="kpi-top">
-          <span class="kpi-label">Tỉ lệ khớp OCR</span>
-          <span class="kpi-ico" style="background:#eff6ff;color:#0284c7"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg></span>
-        </div>
-        <div class="kpi-val mono" style="color:#0284c7" id="kMatch">98,3%</div>
-        <div class="kpi-foot" id="kMatchSub">Cổng 98,6% · Cẩu STS 97,8%</div>
+        <div class="kpi-foot" id="kStsSub">844 Dỡ · 317 Xếp · Khớp OCR 97,8%</div>
       </a>
 
       <a href="06-giam-sat-container-dieu-do.html" class="kpi-card">
@@ -281,11 +274,11 @@
 
       <a href="09-cau-hinh-thiet-bi.html" class="kpi-card">
         <div class="kpi-top">
-          <span class="kpi-label">Sức khỏe Thiết bị</span>
+          <span class="kpi-label">Tình trạng thiết bị</span>
           <span class="kpi-ico" style="background:#f1f5f9;color:#334155"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
         </div>
-        <div class="kpi-val mono" style="color:#0f172a">7 / 8</div>
-        <div class="kpi-foot" style="color:#dc2626">1 Offline (Cổng Ra 5)</div>
+        <div class="kpi-val mono" style="color:#0f172a">14 / 15</div>
+        <div class="kpi-foot">11/12 Cổng · 3/3 Cẩu STS · <span style="color:#dc2626">1 Offline</span></div>
       </a>
     </section>
 
@@ -512,9 +505,8 @@
   <script>
     const DATA = {
       today: {
-        gate: '2.440', gateSub: '1.284 Vào · 1.156 Ra · Kiosk 96%',
-        sts: '1.161', stsSub: '844 Dỡ · 317 Xếp · 2 tàu',
-        match: '98,3%', matchSub: 'Cổng 98,6% · Cẩu STS 97,8%',
+        gate: '2.440', gateSub: '1.284 Vào · 1.156 Ra · Khớp OCR 98,6%',
+        sts: '1.161', stsSub: '844 Dỡ · 317 Xếp · Khớp OCR 97,8%',
         dmg: '30', dmgSub: '14 Móp · 9 Rách · 7 Gỉ sét',
         alert: '23',
         hours: [
@@ -524,9 +516,8 @@
         ]
       },
       shift: {
-        gate: '812', gateSub: '430 Vào · 382 Ra · Kiosk 97%',
-        sts: '410', stsSub: '290 Dỡ · 120 Xếp · 2 tàu',
-        match: '98,7%', matchSub: 'Cổng 99,0% · Cẩu STS 98,1%',
+        gate: '812', gateSub: '430 Vào · 382 Ra · Khớp OCR 99,0%',
+        sts: '410', stsSub: '290 Dỡ · 120 Xếp · Khớp OCR 98,1%',
         dmg: '9', dmgSub: '4 Móp · 3 Rách · 2 Gỉ sét',
         alert: '7',
         hours: [
@@ -535,9 +526,8 @@
         ]
       },
       week: {
-        gate: '16.820', gateSub: '8.910 Vào · 7.910 Ra · Kiosk 95%',
-        sts: '7.940', stsSub: '5.120 Dỡ · 2.820 Xếp · 11 tàu',
-        match: '98,1%', matchSub: 'Cổng 98,4% · Cẩu STS 97,5%',
+        gate: '16.820', gateSub: '8.910 Vào · 7.910 Ra · Khớp OCR 98,4%',
+        sts: '7.940', stsSub: '5.120 Dỡ · 2.820 Xếp · Khớp OCR 97,5%',
         dmg: '184', dmgSub: '88 Móp · 52 Rách · 44 Gỉ sét',
         alert: '23',
         hours: [
@@ -555,8 +545,6 @@
       $('kGateSub').textContent = d.gateSub;
       $('kSts').textContent = d.sts;
       $('kStsSub').textContent = d.stsSub;
-      $('kMatch').textContent = d.match;
-      $('kMatchSub').textContent = d.matchSub;
       $('kDmg').textContent = d.dmg;
       $('kDmgSub').textContent = d.dmgSub;
       $('kAlert').textContent = d.alert;
