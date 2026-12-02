@@ -149,9 +149,27 @@
     .img-box img { width: 100%; height: 170px; object-fit: cover; display: block; }
     .img-cap { padding: 6px 10px; font-size: 11.5px; font-weight: 700; color: #334155; border-top: 1px solid #e2e8f0; }
 
+    /* Control Room Vessel Cards & Equipment */
+    .cr-grid { display: grid; grid-template-columns: 1fr 1fr 0.85fr; gap: 14px; }
+    .vessel-card { background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
+    .v-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .v-name { font-size: 15px; font-weight: 800; color: #00467f; }
+    .v-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+    .v-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; text-align: center; }
+    .v-sk { font-size: 10.5px; color: #64748b; font-weight: 700; }
+    .v-sv { font-size: 15px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+    .v-mid { display: flex; align-items: center; gap: 14px; }
+    .donut { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; position: relative; }
+    .donut-in { width: 50px; height: 50px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #0f172a; }
+    .crane-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .crane-chip { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .eta-strip { background: #fff; border: 1px solid #dbe3ee; border-radius: 10px; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .eta-item { display: inline-flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 6px 12px; border-radius: 8px; font-size: 12px; }
+    .gauge-box { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border: 1px solid #bae6fd; border-radius: 10px; padding: 12px 14px; }
+
     @media (max-width: 1280px) {
       .kpi-grid { grid-template-columns: repeat(3, 1fr); }
-      .charts-grid, .live-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .charts-grid, .live-grid, .bottom-grid, .cr-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
       .kpi-grid, .sub-cards-2 { grid-template-columns: 1fr; }
@@ -468,6 +486,96 @@
       </div>
     </section>
 
+    <!-- LIVE CONTROL ROOM: TÀU ĐANG LÀM HÀNG & TỐC ĐỘ QUA CỔNG -->
+    <section class="cr-grid">
+      <div class="vessel-card">
+        <div class="v-head">
+          <div>
+            <div class="v-name">ONE HARMONY 037N · Bến B1</div>
+            <div class="v-sub mono">ATB: 01/12 06:00 &rarr; ETD: 02/12 18:00</div>
+          </div>
+          <span class="pill p-ok">Đang làm hàng · 72%</span>
+        </div>
+        <div class="track"><div class="fill" style="width:72%;background:#10b981"></div></div>
+        <div class="v-stats">
+          <div><div class="v-sk">Cẩu STS</div><div class="v-sv mono">2</div></div>
+          <div><div class="v-sk">Đầu kéo YT</div><div class="v-sv mono">14</div></div>
+          <div><div class="v-sk">Moves / giờ</div><div class="v-sv mono" style="color:#15803d">60,5</div></div>
+        </div>
+        <div class="v-mid">
+          <div class="donut" style="background:conic-gradient(#10b981 0% 72%, #e2e8f0 72% 100%)"><div class="donut-in mono">72%</div></div>
+          <div style="flex:1;font-size:12px;display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;justify-content:space-between"><span>Dỡ tàu (Import):</span><b class="mono">410 / 550</b></div>
+            <div style="display:flex;justify-content:space-between"><span>Xếp tàu (Export):</span><b class="mono">317 / 460</b></div>
+            <div class="crane-chips" style="margin-top:4px">
+              <span class="crane-chip mono">STS-01: 31,0 m/h</span>
+              <span class="crane-chip mono">STS-02: 29,5 m/h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vessel-card">
+        <div class="v-head">
+          <div>
+            <div class="v-name">WAN HAI 316 S021 · Bến B2</div>
+            <div class="v-sub mono">ATB: 01/12 08:30 &rarr; ETD: 02/12 14:00</div>
+          </div>
+          <span class="pill p-blue">Đang làm hàng · 58%</span>
+        </div>
+        <div class="track"><div class="fill" style="width:58%;background:#1d4ed8"></div></div>
+        <div class="v-stats">
+          <div><div class="v-sk">Cẩu STS</div><div class="v-sv mono">1</div></div>
+          <div><div class="v-sk">Đầu kéo YT</div><div class="v-sv mono">8</div></div>
+          <div><div class="v-sk">Moves / giờ</div><div class="v-sv mono" style="color:#1d4ed8">28,4</div></div>
+        </div>
+        <div class="v-mid">
+          <div class="donut" style="background:conic-gradient(#1d4ed8 0% 58%, #e2e8f0 58% 100%)"><div class="donut-in mono">58%</div></div>
+          <div style="flex:1;font-size:12px;display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;justify-content:space-between"><span>Dỡ tàu (Import):</span><b class="mono">434 / 620</b></div>
+            <div style="display:flex;justify-content:space-between"><span>Xếp tàu (Export):</span><b class="mono">195 / 460</b></div>
+            <div class="crane-chips" style="margin-top:4px">
+              <span class="crane-chip mono">STS-03: 28,4 m/h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vessel-card">
+        <div class="v-head">
+          <div>
+            <div class="v-name">Tốc độ Cổng &amp; Cơ cấu Cont</div>
+            <div class="v-sub">Hiệu suất Kiosk OCR &amp; phân loại</div>
+          </div>
+          <a href="22-bao-cao-giao-nhan.html" class="card-link">Báo cáo &rarr;</a>
+        </div>
+        <div class="gauge-box">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#0369a1;text-transform:uppercase">TG qua cổng TB (Kiosk)</div>
+            <div style="font-size:11.5px;color:#475569;margin-top:2px">Từ quét QR/PIN &rarr; mở Barrier</div>
+          </div>
+          <div class="mono" style="font-size:24px;font-weight:800;color:#0284c7">3,8p</div>
+        </div>
+        <table class="mini-table" style="font-size:11.5px">
+          <thead><tr><th>Loại Cont</th><th>20ft</th><th>40ft / 45ft</th><th>Tổng</th></tr></thead>
+          <tbody>
+            <tr><td><b>GP</b> (Khô)</td><td class="mono">98.400</td><td class="mono">164.200</td><td class="mono"><b>262.600</b></td></tr>
+            <tr><td><b>RF</b> (Lạnh)</td><td class="mono">14.120</td><td class="mono">28.900</td><td class="mono"><b>43.020</b></td></tr>
+            <tr><td><b>DG / OT</b></td><td class="mono">4.280</td><td class="mono">8.520</td><td class="mono"><b>12.800</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DẢI TÀU DỰ KIẾN CẬP (ESTIMATED ARRIVAL) -->
+    <section class="eta-strip">
+      <span style="font-size:12px;font-weight:800;color:#00467f;text-transform:uppercase">Tàu dự kiến cập (ETA):</span>
+      <div class="eta-item"><b style="color:#0f172a">MSC LENA 656E</b><span class="mono" style="color:#1d4ed8">02/12 20:00</span><span class="pill p-blue">Bến B1</span></div>
+      <div class="eta-item"><b style="color:#0f172a">CMA CGM TAGE 0FL3SN</b><span class="mono" style="color:#1d4ed8">03/12 06:00</span><span class="pill p-blue">Bến B2</span></div>
+      <div class="eta-item"><b style="color:#0f172a">EVERGREEN FORTUNE</b><span class="mono" style="color:#1d4ed8">03/12 14:30</span><span class="pill p-warn">Chờ phân bến</span></div>
+      <a href="25-lich-trinh-tau.html" class="card-link" style="margin-left:auto">Xem lịch trình tàu &rarr;</a>
+    </section>
+
     <!-- TẦNG 4: CẢNH BÁO MỚI NHẤT & SỨC KHỎE HẠ TẦNG -->
     <section class="bottom-grid">
       <div class="card">
@@ -501,7 +609,7 @@
             <span class="pill p-ok">200 OK</span>
           </div>
           <div class="infra-row">
-            <div><div style="font-weight:700">Kết nối Tally Cẩu bờ STS</div><div style="font-size:11.5px;color:#64748b">4/4 Edge AI Box đang hoạt động</div></div>
+            <div><div style="font-weight:700">Kết nối Tally Cẩu bờ STS</div><div style="font-size:11.5px;color:#64748b">3/3 Edge AI Box đang hoạt động</div></div>
             <span class="pill p-ok">Online</span>
           </div>
           <div class="infra-row">
