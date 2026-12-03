@@ -156,49 +156,212 @@
   <main class="page-wrap">
     
     <div class="page-head">
-      <div><h1 class="page-h1">Báo cáo xếp dỡ</h1><div class="page-sub">Tổng hợp sản lượng xếp dỡ tàu qua Cẩu bờ STS, vị trí Bay/Row/Tier và tình trạng vỏ/seal</div></div>
-      <button class="btn-green" onclick="alert('Đang xuất Báo cáo xếp dỡ Excel...')">Xuất Excel</button>
+      <div>
+        <h1 class="page-h1">Báo cáo xếp dỡ</h1>
+        <div class="page-sub">Quản lý hiệu suất khai thác từng thiết bị cẩu STS-01, STS-02, STS-03: số tàu đã làm, sản lượng cont, thời gian làm hàng &amp; năng suất TB/giờ</div>
+      </div>
+      <button class="btn-green" onclick="alert('Đang xuất Báo cáo xếp dỡ theo thiết bị Cẩu STS (Excel)...')">Xuất Excel</button>
     </div>
-    <section class="filter-card"><div class="f-group"><span class="f-label">Từ ngày</span><input class="f-input mono" value="01/12/2026" /></div>
-   <div class="f-group"><span class="f-label">Đến ngày</span><input class="f-input mono" value="01/12/2026" /></div>
-   <div class="f-group" style="flex:2"><span class="f-label">Container / Tàu / Cẩu STS</span><input class="f-input" id="fQ" placeholder="Nhập số container, tên tàu hoặc cẩu STS..." /></div></section>
-    
+
+    <section class="filter-card">
+      <div class="f-group"><span class="f-label">Từ ngày</span><input type="date" class="f-input mono" id="fFrom" value="2026-11-03" /></div>
+      <div class="f-group"><span class="f-label">Đến ngày</span><input type="date" class="f-input mono" id="fTo" value="2026-12-03" /></div>
+      <div class="f-group">
+        <span class="f-label">Thiết bị Cẩu STS</span>
+        <select class="f-select" id="fCrane">
+          <option value="ALL">Tất cả cẩu (STS-01, STS-02, STS-03)</option>
+          <option value="STS-01">STS-01</option>
+          <option value="STS-02">STS-02</option>
+          <option value="STS-03">STS-03</option>
+        </select>
+      </div>
+      <div class="f-group" style="flex:1.6"><span class="f-label">Tìm theo Tên tàu / Chuyến</span><input class="f-input" id="fVessel" placeholder="VD: ONE HARMONY, WAN HAI, MSC LENA..." /></div>
+      <button class="btn-primary" id="btnApply">Lọc báo cáo</button>
+    </section>
+
+    <section class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-k">Tổng lượt tàu khai thác</div>
+        <div class="kpi-v mono" style="color:#00467f" id="kShips">49 lượt tàu</div>
+        <div class="kpi-s" id="kShipsSub">Trên 3 cẩu bờ STS đang vận hành</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-k">Tổng sản lượng xếp dỡ</div>
+        <div class="kpi-v mono" style="color:#15803d" id="kCont">148.950 cont</div>
+        <div class="kpi-s" id="kContSub">96.400 Dỡ · 52.550 Xếp · 224.800 TEU</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-k">Tổng giờ làm hàng</div>
+        <div class="kpi-v mono" style="color:#1d4ed8" id="kHours">5.026 giờ</div>
+        <div class="kpi-s" id="kHoursSub">142 giờ dừng/bảo trì · Sẵn sàng 97,2%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-k">Năng suất TB / giờ &amp; OCR</div>
+        <div class="kpi-v mono" style="color:#0284c7" id="kRate">29,6 cont/h</div>
+        <div class="kpi-s" id="kRateSub">TG TB: 2,0 phút/cont · OCR khớp 97,8%</div>
+      </div>
+    </section>
+
     <section class="grid-card">
       <div class="grid-header">
-        <span class="grid-title">BÁO CÁO XẾP DỠ TÀU (CẨU BỜ STS)</span>
-        <span class="mono" id="rowCount" style="font-size:12px;color:#64748b;font-weight:700"></span>
+        <span class="grid-title">Tổng hợp Hiệu suất Khai thác theo Thiết bị Cẩu (STS-01 · STS-02 · STS-03)</span>
+        <span class="mono" id="craneCount" style="font-size:12px;color:#64748b;font-weight:700">3 thiết bị</span>
       </div>
       <div style="overflow-x:auto">
         <table class="data-table">
-          <thead><tr><th>STT</th><th>Thời gian</th><th>Tàu / Bến</th><th>Cẩu STS</th><th>Tác nghiệp</th><th>Container</th><th>ISO</th><th>Vị trí Bay</th><th>Số Seal</th><th>Hãng tàu</th><th>Tình trạng vỏ</th></tr></thead>
-          <tbody id="tbody"></tbody>
+          <thead>
+            <tr>
+              <th>Cẩu STS</th>
+              <th>Trạng thái</th>
+              <th>Số tàu đã làm</th>
+              <th>Tổng Cont</th>
+              <th>Dỡ / Xếp</th>
+              <th>Hàng / Rỗng</th>
+              <th>Giờ làm hàng</th>
+              <th>Giờ dừng/chờ</th>
+              <th>Năng suất TB/giờ</th>
+              <th>TG TB / Cont</th>
+              <th>Tỷ lệ OCR</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="craneBody"></tbody>
         </table>
       </div>
     </section>
-  
+
+    <section class="grid-card">
+      <div class="grid-header">
+        <span class="grid-title">Chi tiết các Tàu đã khai thác <span id="vesselScope" class="mono" style="color:#1d4ed8">· Tất cả cẩu STS</span></span>
+        <span class="mono" id="vesselCount" style="font-size:12px;color:#64748b;font-weight:700"></span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Cẩu STS</th>
+              <th>Tàu / Chuyến</th>
+              <th>Bến</th>
+              <th>Khoảng thời gian</th>
+              <th>Giờ làm</th>
+              <th>Dỡ tàu (Imp)</th>
+              <th>Xếp tàu (Exp)</th>
+              <th>Tổng Cont</th>
+              <th>TB / giờ</th>
+              <th>Tỷ lệ OCR</th>
+            </tr>
+          </thead>
+          <tbody id="vesselBody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
+
   <script>
-    
-    const ROWS = [
-    { ts:'17:24:02', vessel:'ONE HARMONY 037N · B1', crane:'STS-01', op:'Xếp tàu', cont:'ONEU7151725', iso:'45G1', bay:'34/06/88', seal:'ONE118842', line:'ONE', cond:'Nguyên vẹn', cls:'p-ok' },
-    { ts:'16:14:58', vessel:'ONE HARMONY 037N · B1', crane:'STS-02', op:'Xếp tàu', cont:'TCNU1665156', iso:'45R1', bay:'12/09/16', seal:'Không thấy', line:'ONE', cond:'Mất Seal khi nhấc cẩu', cls:'p-warn' },
-    { ts:'15:32:33', vessel:'WAN HAI 316 S021 · B2', crane:'STS-03', op:'Dỡ tàu', cont:'WHSU3283019', iso:'45G1', bay:'38/05/08', seal:'WHL778120', line:'WAN HAI', cond:'Móp nhẹ vách trái', cls:'p-warn' },
-    { ts:'14:50:11', vessel:'WAN HAI 316 S021 · B2', crane:'STS-03', op:'Dỡ tàu', cont:'WHSU9100331', iso:'22R1', bay:'26/04/12', seal:'WHL778004', line:'WAN HAI', cond:'Nguyên vẹn', cls:'p-ok' }
-  ];
+    const CRANES = [
+      { id:'STS-01', status:'Đang khai thác', cls:'p-ok', ships:18, total:52600, imp:33400, exp:19200, full:41200, empty:11400, hours:1697, idle:38, rate:'31,0 cont/h', pace:'1,9 phút', ocr:'98,4%' },
+      { id:'STS-02', status:'Đang khai thác', cls:'p-ok', ships:16, total:48850, imp:31200, exp:17650, full:38650, empty:10200, hours:1656, idle:54, rate:'29,5 cont/h', pace:'2,0 phút', ocr:'97,1%' },
+      { id:'STS-03', status:'Đang khai thác', cls:'p-ok', ships:15, total:47500, imp:31800, exp:15700, full:36900, empty:10600, hours:1673, idle:50, rate:'28,4 cont/h', pace:'2,1 phút', ocr:'97,9%' }
+    ];
+
+    const VESSEL_LOGS = [
+      { crane:'STS-01', vessel:'ONE HARMONY 037N', berth:'Bến B1', span:'01/12 06:00 → 02/12 18:00', hrs:'36,0 h', imp:550, exp:460, rate:'31,0 cont/h', ocr:'98,6%' },
+      { crane:'STS-01', vessel:'MSC LENA 656E', berth:'Bến B3', span:'27/11 08:00 → 28/11 22:00', hrs:'38,0 h', imp:640, exp:440, rate:'31,4 cont/h', ocr:'98,5%' },
+      { crane:'STS-01', vessel:'SITC LIDE 2418S', berth:'Bến B5', span:'22/11 04:00 → 23/11 16:00', hrs:'36,0 h', imp:580, exp:316, rate:'30,6 cont/h', ocr:'98,2%' },
+      { crane:'STS-02', vessel:'ONE HARMONY 037N', berth:'Bến B1', span:'01/12 06:00 → 02/12 18:00', hrs:'36,0 h', imp:490, exp:420, rate:'29,5 cont/h', ocr:'97,1%' },
+      { crane:'STS-02', vessel:'CMA CGM TAGE 0FL3SN', berth:'Bến B4', span:'26/11 14:00 → 28/11 02:00', hrs:'36,0 h', imp:580, exp:500, rate:'29,8 cont/h', ocr:'97,4%' },
+      { crane:'STS-02', vessel:'PACIFIC EXPRESS', berth:'Bến B6', span:'20/11 03:30 → 21/11 15:00', hrs:'35,5 h', imp:620, exp:390, rate:'29,1 cont/h', ocr:'96,9%' },
+      { crane:'STS-03', vessel:'WAN HAI 316 S021', berth:'Bến B2', span:'01/12 08:30 → 02/12 14:00', hrs:'29,5 h', imp:620, exp:460, rate:'28,4 cont/h', ocr:'97,9%' },
+      { crane:'STS-03', vessel:'CONSERO 019N', berth:'Bến B7', span:'25/11 04:00 → 26/11 18:00', hrs:'38,0 h', imp:660, exp:450, rate:'28,7 cont/h', ocr:'98,0%' },
+      { crane:'STS-03', vessel:'NZ SUZHOU 882E', berth:'Bến B8', span:'19/11 05:30 → 20/11 20:00', hrs:'38,5 h', imp:980, exp:280, rate:'28,1 cont/h', ocr:'97,8%' }
+    ];
+
     const $ = id => document.getElementById(id);
-    function renderRow(r,i){return `<tr><td>${i+1}</td><td class="mono">${r.ts}</td><td><b>${r.vessel}</b></td><td class="mono" style="font-weight:800;color:#00467f">${r.crane}</td><td>${r.op}</td><td class="mono"><b>${r.cont}</b></td><td class="mono">${r.iso}</td><td class="mono">${r.bay}</td><td class="mono">${r.seal}</td><td>${r.line}</td><td><span class="pill ${r.cls}">${r.cond}</span></td></tr>`;}
-    function render() {
-      const q = $('fQ').value.trim().toUpperCase();
-      const list = ROWS.filter(r => !q || (r.vessel+r.crane+r.cont+r.line+r.op).toUpperCase().includes(q));
-      $('rowCount').textContent = list.length + ' bản ghi';
-      $('tbody').innerHTML = list.map((r, i) => renderRow(r, i)).join('');
+
+    function selectCrane(id) {
+      $('fCrane').value = id;
+      render();
     }
-    document.querySelectorAll('.filter-card input, .filter-card select').forEach(el => {
-      el.addEventListener('input', render);
-      el.addEventListener('change', render);
-    });
+    window.selectCrane = selectCrane;
+
+    function render() {
+      const craneFilter = $('fCrane').value;
+      const q = $('fVessel').value.trim().toUpperCase();
+
+      const cranes = craneFilter === 'ALL' ? CRANES : CRANES.filter(c => c.id === craneFilter);
+      $('craneCount').textContent = `${cranes.length} thiết bị`;
+
+      const totShips = cranes.reduce((s, c) => s + c.ships, 0);
+      const totCont = cranes.reduce((s, c) => s + c.total, 0);
+      const totImp = cranes.reduce((s, c) => s + c.imp, 0);
+      const totExp = cranes.reduce((s, c) => s + c.exp, 0);
+      const totHrs = cranes.reduce((s, c) => s + c.hours, 0);
+      const totIdle = cranes.reduce((s, c) => s + c.idle, 0);
+      const avgRate = totHrs ? (totCont / totHrs).toFixed(1).replace('.', ',') : '0,0';
+      const avgPace = totCont ? ((totHrs * 60) / totCont).toFixed(1).replace('.', ',') : '0,0';
+
+      $('kShips').textContent = `${totShips} lượt tàu`;
+      $('kShipsSub').textContent = craneFilter === 'ALL' ? 'Trên 3 cẩu bờ STS đang vận hành' : `Riêng thiết bị ${craneFilter}`;
+      $('kCont').textContent = `${totCont.toLocaleString('vi-VN')} cont`;
+      $('kContSub').textContent = `${totImp.toLocaleString('vi-VN')} Dỡ · ${totExp.toLocaleString('vi-VN')} Xếp`;
+      $('kHours').textContent = `${totHrs.toLocaleString('vi-VN')} giờ`;
+      $('kHoursSub').textContent = `${totIdle} giờ dừng/bảo trì · Sẵn sàng ${(totHrs / (totHrs + totIdle) * 100).toFixed(1).replace('.', ',')}%`;
+      $('kRate').textContent = `${avgRate} cont/h`;
+      $('kRateSub').textContent = `TG TB: ${avgPace} phút/cont · OCR khớp 97,8%`;
+
+      $('craneBody').innerHTML = cranes.map(c => `
+        <tr style="${craneFilter === c.id ? 'background:#eff6ff' : ''}">
+          <td><b class="mono" style="color:#00467f;font-size:13.5px">${c.id}</b></td>
+          <td><span class="pill ${c.cls}">${c.status}</span></td>
+          <td class="mono"><b>${c.ships} tàu</b></td>
+          <td class="mono"><b>${c.total.toLocaleString('vi-VN')}</b></td>
+          <td class="mono">${c.imp.toLocaleString('vi-VN')} / ${c.exp.toLocaleString('vi-VN')}</td>
+          <td class="mono">${c.full.toLocaleString('vi-VN')} / ${c.empty.toLocaleString('vi-VN')}</td>
+          <td class="mono"><b>${c.hours.toLocaleString('vi-VN')} h</b></td>
+          <td class="mono" style="color:#b45309">${c.idle} h</td>
+          <td class="mono" style="color:#15803d;font-weight:800">${c.rate}</td>
+          <td class="mono">${c.pace}</td>
+          <td><span class="pill ${parseFloat(c.ocr.replace(',','.')) >= 98 ? 'p-ok' : 'p-warn'} mono">${c.ocr}</span></td>
+          <td><button class="btn-sm" onclick="selectCrane('${craneFilter === c.id ? 'ALL' : c.id}')">${craneFilter === c.id ? 'Xem tất cả' : 'Xem tàu'}</button></td>
+        </tr>`).join('') + (cranes.length > 1 ? `
+        <tr style="background:#f8fafc;font-weight:800">
+          <td colspan="2" style="color:#00467f">TỔNG / TRUNG BÌNH</td>
+          <td class="mono">${totShips} lượt tàu</td>
+          <td class="mono">${totCont.toLocaleString('vi-VN')}</td>
+          <td class="mono">${totImp.toLocaleString('vi-VN')} / ${totExp.toLocaleString('vi-VN')}</td>
+          <td class="mono">116.750 / 32.200</td>
+          <td class="mono">${totHrs.toLocaleString('vi-VN')} h</td>
+          <td class="mono" style="color:#b45309">${totIdle} h</td>
+          <td class="mono" style="color:#00467f">${avgRate} cont/h</td>
+          <td class="mono">${avgPace} phút</td>
+          <td class="mono" style="color:#00467f">97,8%</td>
+          <td></td>
+        </tr>` : '');
+
+      $('vesselScope').textContent = craneFilter === 'ALL' ? '· Tất cả cẩu STS' : `· Riêng ${craneFilter}`;
+      const vList = VESSEL_LOGS.filter(v => (craneFilter === 'ALL' || v.crane === craneFilter) && (!q || (v.vessel + v.berth + v.crane).toUpperCase().includes(q)));
+      $('vesselCount').textContent = `${vList.length} lượt tàu tiêu biểu`;
+      $('vesselBody').innerHTML = vList.map((v, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td class="mono" style="font-weight:800;color:#00467f">${v.crane}</td>
+          <td><b>${v.vessel}</b></td>
+          <td>${v.berth}</td>
+          <td class="mono">${v.span}</td>
+          <td class="mono">${v.hrs}</td>
+          <td class="mono">${v.imp.toLocaleString('vi-VN')}</td>
+          <td class="mono">${v.exp.toLocaleString('vi-VN')}</td>
+          <td class="mono"><b>${(v.imp + v.exp).toLocaleString('vi-VN')}</b></td>
+          <td class="mono" style="color:#15803d;font-weight:800">${v.rate}</td>
+          <td><span class="pill ${parseFloat(v.ocr.replace(',','.')) >= 98 ? 'p-ok' : 'p-warn'} mono">${v.ocr}</span></td>
+        </tr>`).join('');
+    }
+
+    $('btnApply').addEventListener('click', render);
+    $('fCrane').addEventListener('change', render);
+    $('fVessel').addEventListener('input', render);
     render();
-  
   </script>
 </body>
 </html>
