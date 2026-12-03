@@ -400,88 +400,35 @@
       </div>
     </section>
 
-    <!-- THỐNG KÊ SẢN LƯỢNG TÁC NGHIỆP & HIỆU QUẢ NHẬN DIỆN OCR -->
+    <!-- THỐNG KÊ KHAI THÁC & OCR THEO CẨU STS VÀ CỔNG (ĐỒNG BỘ BỘ LỌC THỜI GIAN) -->
     <section class="live-grid">
       <div class="card">
         <div class="card-head">
-          <div class="card-title">Sản lượng Tác nghiệp theo Luồng (Cổng &amp; Cầu tàu)</div>
-          <a href="21-thong-ke-tac-nghiep.html" class="card-link">Thống kê chi tiết &rarr;</a>
+          <div class="card-title">Hiệu suất Khai thác &amp; OCR theo Cẩu STS <span id="stsScope" class="mono" style="font-size:11.5px;color:#64748b;font-weight:600">· Theo tháng</span></div>
+          <a href="05-giam-sat-cau-tau-sts.html" class="card-link">Chi tiết Cẩu STS &rarr;</a>
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#fafcff">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-              <b style="color:#00467f;font-size:13px">Luồng Cổng (Giao nhận bãi)</b>
-              <span class="mono" style="font-size:12px;color:#1d4ed8;font-weight:800">318.420 lượt · 482.500 TEU</span>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:7px">
-              <div style="background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:7px 9px">
-                <div style="font-size:11px;color:#64748b;font-weight:700">Hạ bãi / Vào cảng</div>
-                <div class="mono" style="font-size:16px;font-weight:800;color:#1d4ed8">164.210 <span style="font-size:11px;color:#64748b;font-weight:600">(51,6%)</span></div>
-              </div>
-              <div style="background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:7px 9px">
-                <div style="font-size:11px;color:#64748b;font-weight:700">Lấy hàng / Ra cảng</div>
-                <div class="mono" style="font-size:16px;font-weight:800;color:#0284c7">154.210 <span style="font-size:11px;color:#64748b;font-weight:600">(48,4%)</span></div>
-              </div>
-            </div>
-            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#475569">
-              <span>TG qua cổng TB: <b class="mono" style="color:#0f172a">3,8 phút/xe</b></span>
-              <span>Khớp lệnh TOS/PIN: <b class="mono" style="color:#15803d">98,6%</b></span>
-            </div>
-          </div>
-
-          <div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#fafcff">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-              <b style="color:#00467f;font-size:13px">Luồng Cầu tàu (Xếp dỡ STS)</b>
-              <span class="mono" style="font-size:12px;color:#15803d;font-weight:800">148.950 cont · 224.800 TEU</span>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:7px">
-              <div style="background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:7px 9px">
-                <div style="font-size:11px;color:#64748b;font-weight:700">Dỡ tàu (Import)</div>
-                <div class="mono" style="font-size:16px;font-weight:800;color:#10b981">96.400 <span style="font-size:11px;color:#64748b;font-weight:600">(64,7%)</span></div>
-              </div>
-              <div style="background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:7px 9px">
-                <div style="font-size:11px;color:#64748b;font-weight:700">Xếp tàu (Export)</div>
-                <div class="mono" style="font-size:16px;font-weight:800;color:#059669">52.550 <span style="font-size:11px;color:#64748b;font-weight:600">(35,3%)</span></div>
-              </div>
-            </div>
-            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#475569">
-              <span>Năng suất toàn tuyến: <b class="mono" style="color:#0f172a">88,9 moves/h</b></span>
-              <span>Khớp Tally tàu: <b class="mono" style="color:#15803d">97,8%</b></span>
-            </div>
-          </div>
+        <div style="overflow-x:auto">
+          <table class="mini-table" style="font-size:12px">
+            <thead>
+              <tr><th>Cẩu STS</th><th>Số tàu đã làm</th><th>Sản lượng Cont</th><th>TB / giờ</th><th>Tỷ lệ OCR</th></tr>
+            </thead>
+            <tbody id="stsPerfBody"></tbody>
+          </table>
         </div>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <div class="card-title">Hiệu quả Nhận diện OCR (Tự động vs Sửa tay)</div>
-          <a href="07-ti-le-doi-chieu-ocr.html" class="card-link">Chi tiết đối chiếu &rarr;</a>
+          <div class="card-title">Hiệu suất Khai thác &amp; OCR theo Cụm Cổng <span id="gateScope" class="mono" style="font-size:11.5px;color:#64748b;font-weight:600">· Theo tháng</span></div>
+          <a href="04-giam-sat-cong.html" class="card-link">Chi tiết 12 Cổng &rarr;</a>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;border-radius:9px;padding:9px 12px;margin-bottom:12px">
-          <div>
-            <div style="font-size:11px;font-weight:700;color:#166534;text-transform:uppercase">Tỷ lệ xử lý tự động (Zero-touch)</div>
-            <div class="mono" style="font-size:11.5px;color:#15803d;margin-top:2px">459.435 / 467.370 lượt qua Cổng &amp; Cẩu</div>
-          </div>
-          <div style="text-align:right">
-            <div class="mono" style="font-size:21px;font-weight:800;color:#15803d">98,3%</div>
-            <div class="mono" style="font-size:10.5px;color:#b45309;font-weight:700">1,7% xác nhận tay</div>
-          </div>
-        </div>
-        <div class="stat-row">
-          <div class="stat-head"><span>Số Container (ISO Code)</span><span class="mono"><b style="color:#1d4ed8">99,2%</b> tự động · <span style="color:#64748b">0,8% sửa tay</span></span></div>
-          <div class="track" style="display:flex"><div style="width:99.2%;background:#1d4ed8"></div><div style="width:0.8%;background:#f59e0b"></div></div>
-        </div>
-        <div class="stat-row">
-          <div class="stat-head"><span>Biển số xe &amp; Rơ-moóc (Cổng)</span><span class="mono"><b style="color:#0284c7">98,9%</b> tự động · <span style="color:#64748b">1,1% sửa tay</span></span></div>
-          <div class="track" style="display:flex"><div style="width:98.9%;background:#0284c7"></div><div style="width:1.1%;background:#f59e0b"></div></div>
-        </div>
-        <div class="stat-row">
-          <div class="stat-head"><span>Số Seal (Cửa container)</span><span class="mono"><b style="color:#10b981">96,4%</b> khớp · <span style="color:#dc2626">3,6% sai khác</span></span></div>
-          <div class="track" style="display:flex"><div style="width:96.4%;background:#10b981"></div><div style="width:3.6%;background:#ef4444"></div></div>
-        </div>
-        <div class="stat-row" style="margin-bottom:0">
-          <div class="stat-head"><span>Phát hiện Hư hỏng vỏ (AI Vision)</span><span class="mono"><b style="color:#d97706">3.842</b> ca · <span style="color:#15803d">94,5% chính xác</span></span></div>
-          <div class="track" style="display:flex"><div style="width:94.5%;background:#d97706"></div><div style="width:5.5%;background:#e2e8f0"></div></div>
+        <div style="overflow-x:auto">
+          <table class="mini-table" style="font-size:12px">
+            <thead>
+              <tr><th>Cụm Cổng</th><th>Số lượt xe</th><th>Cont / TEU</th><th>TB / giờ · TG qua cổng</th><th>Tỷ lệ OCR</th></tr>
+            </thead>
+            <tbody id="gatePerfBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -703,10 +650,67 @@
 
     const $ = id => document.getElementById(id);
 
+    const PERF_DATA = {
+      today: {
+        sts: [
+          { name:'STS-01', ships:'2 tàu', cont:'1.890', rate:'31,5 moves/h', pace:'1,9p/cont', ocr:'98,6%' },
+          { name:'STS-02', ships:'2 tàu', cont:'1.710', rate:'29,8 moves/h', pace:'2,0p/cont', ocr:'97,4%' },
+          { name:'STS-03', ships:'1 tàu', cont:'1.640', rate:'28,6 moves/h', pace:'2,1p/cont', ocr:'98,1%' }
+        ],
+        stsTot: { ships:'5 lượt tàu', cont:'5.240 cont', rate:'30,0 moves/h', ocr:'98,0%' },
+        gate: [
+          { name:'7 Cổng Vào', cars:'5.840 xe', teu:'5.840 cont · 8.880 TEU', rate:'243 xe/h · 3,4p/xe', ocr:'99,0%' },
+          { name:'5 Cổng Ra', cars:'5.440 xe', teu:'5.440 cont · 8.270 TEU', rate:'227 xe/h · 4,1p/xe', ocr:'98,4%' }
+        ],
+        gateTot: { cars:'11.280 xe', teu:'17.150 TEU', rate:'470 xe/h · 3,7p/xe', ocr:'98,7%' }
+      },
+      week: {
+        sts: [
+          { name:'STS-01', ships:'5 tàu', cont:'13.050', rate:'31,2 moves/h', pace:'1,9p/cont', ocr:'98,5%' },
+          { name:'STS-02', ships:'4 tàu', cont:'12.140', rate:'29,6 moves/h', pace:'2,0p/cont', ocr:'97,2%' },
+          { name:'STS-03', ships:'4 tàu', cont:'11.730', rate:'28,5 moves/h', pace:'2,1p/cont', ocr:'98,0%' }
+        ],
+        stsTot: { ships:'13 lượt tàu', cont:'36.920 cont', rate:'29,8 moves/h', ocr:'97,9%' },
+        gate: [
+          { name:'7 Cổng Vào', cars:'40.620 xe', teu:'40.620 cont · 61.500 TEU', rate:'242 xe/h · 3,5p/xe', ocr:'98,9%' },
+          { name:'5 Cổng Ra', cars:'38.020 xe', teu:'38.020 cont · 57.400 TEU', rate:'226 xe/h · 4,1p/xe', ocr:'98,3%' }
+        ],
+        gateTot: { cars:'78.640 xe', teu:'118.900 TEU', rate:'468 xe/h · 3,8p/xe', ocr:'98,6%' }
+      },
+      month: {
+        sts: [
+          { name:'STS-01', ships:'18 tàu', cont:'52.600', rate:'31,0 moves/h', pace:'1,9p/cont', ocr:'98,4%' },
+          { name:'STS-02', ships:'16 tàu', cont:'48.850', rate:'29,5 moves/h', pace:'2,0p/cont', ocr:'97,1%' },
+          { name:'STS-03', ships:'15 tàu', cont:'47.500', rate:'28,4 moves/h', pace:'2,1p/cont', ocr:'97,9%' }
+        ],
+        stsTot: { ships:'49 lượt tàu', cont:'148.950 cont', rate:'29,6 moves/h', ocr:'97,8%' },
+        gate: [
+          { name:'7 Cổng Vào', cars:'164.210 xe', teu:'164.210 cont · 248.900 TEU', rate:'228 xe/h · 3,5p/xe', ocr:'98,9%' },
+          { name:'5 Cổng Ra', cars:'154.210 xe', teu:'154.210 cont · 233.600 TEU', rate:'214 xe/h · 4,1p/xe', ocr:'98,2%' }
+        ],
+        gateTot: { cars:'318.420 xe', teu:'482.500 TEU', rate:'442 xe/h · 3,8p/xe', ocr:'98,6%' }
+      },
+      year: {
+        sts: [
+          { name:'STS-01', ships:'214 tàu', cont:'631.200', rate:'30,8 moves/h', pace:'1,9p/cont', ocr:'98,2%' },
+          { name:'STS-02', ships:'196 tàu', cont:'586.400', rate:'29,3 moves/h', pace:'2,0p/cont', ocr:'97,0%' },
+          { name:'STS-03', ships:'182 tàu', cont:'567.800', rate:'28,2 moves/h', pace:'2,1p/cont', ocr:'97,6%' }
+        ],
+        stsTot: { ships:'592 lượt tàu', cont:'1.785.400 cont', rate:'29,4 moves/h', ocr:'97,6%' },
+        gate: [
+          { name:'7 Cổng Vào', cars:'1.970.200 xe', teu:'1.970.200 cont · 2,98M TEU', rate:'225 xe/h · 3,6p/xe', ocr:'98,7%' },
+          { name:'5 Cổng Ra', cars:'1.854.300 xe', teu:'1.854.300 cont · 2,80M TEU', rate:'212 xe/h · 4,2p/xe', ocr:'98,1%' }
+        ],
+        gateTot: { cars:'3.824.500 xe', teu:'5,78M TEU', rate:'437 xe/h · 3,9p/xe', ocr:'98,4%' }
+      }
+    };
+
     function render(range) {
       const d = DATA[range];
       const labels = { today: '· Theo ngày', week: '· Theo tuần', month: '· Theo tháng', year: '· Theo năm' };
       $('chartScope').textContent = labels[range] || '';
+      $('stsScope').textContent = labels[range] || '';
+      $('gateScope').textContent = labels[range] || '';
       $('kGate').textContent = d.gate;
       $('kGateSub').textContent = d.gateSub;
       $('kSts').textContent = d.sts;
@@ -714,6 +718,39 @@
       $('kDmg').textContent = d.dmg;
       $('kDmgSub').textContent = d.dmgSub;
       $('kAlert').textContent = d.alert;
+
+      const p = PERF_DATA[range] || PERF_DATA.month;
+      $('stsPerfBody').innerHTML = p.sts.map(r => `
+        <tr>
+          <td><b class="mono" style="color:#00467f">${r.name}</b></td>
+          <td class="mono"><b>${r.ships}</b></td>
+          <td class="mono"><b>${r.cont}</b> cont</td>
+          <td class="mono"><b>${r.rate}</b> <span style="font-size:11px;color:#64748b">(${r.pace})</span></td>
+          <td><span class="pill ${parseFloat(r.ocr.replace(',','.')) >= 98 ? 'p-ok' : 'p-warn'} mono">${r.ocr}</span></td>
+        </tr>`).join('') + `
+        <tr style="background:#f8fafc;font-weight:800">
+          <td style="color:#00467f">TỔNG / TB</td>
+          <td class="mono">${p.stsTot.ships}</td>
+          <td class="mono">${p.stsTot.cont}</td>
+          <td class="mono" style="color:#15803d">${p.stsTot.rate}</td>
+          <td class="mono" style="color:#00467f">${p.stsTot.ocr}</td>
+        </tr>`;
+
+      $('gatePerfBody').innerHTML = p.gate.map(r => `
+        <tr>
+          <td><b style="color:#00467f">${r.name}</b></td>
+          <td class="mono"><b>${r.cars}</b></td>
+          <td class="mono">${r.teu}</td>
+          <td class="mono">${r.rate}</td>
+          <td><span class="pill p-ok mono">${r.ocr}</span></td>
+        </tr>`).join('') + `
+        <tr style="background:#f8fafc;font-weight:800">
+          <td style="color:#00467f">TỔNG / TB</td>
+          <td class="mono">${p.gateTot.cars}</td>
+          <td class="mono">${p.gateTot.teu}</td>
+          <td class="mono" style="color:#1d4ed8">${p.gateTot.rate}</td>
+          <td class="mono" style="color:#00467f">${p.gateTot.ocr}</td>
+        </tr>`;
 
       renderChartData(d.hours, d.maxY, d.peak);
     }
