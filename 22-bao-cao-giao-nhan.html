@@ -156,21 +156,21 @@
   <main class="page-wrap">
     
     <div class="page-head">
-      <div><h1 class="page-h1">Báo cáo xếp dỡ</h1><div class="page-sub">Tổng hợp chứng từ EIR, PINCODE và tình trạng vỏ/seal khi giao nhận với khách hàng</div></div>
-      <button class="btn-green" onclick="alert('Đang xuất Báo cáo giao nhận Excel...')">Xuất Excel</button>
+      <div><h1 class="page-h1">Báo cáo xếp dỡ</h1><div class="page-sub">Tổng hợp sản lượng xếp dỡ tàu qua Cẩu bờ STS, vị trí Bay/Row/Tier và tình trạng vỏ/seal</div></div>
+      <button class="btn-green" onclick="alert('Đang xuất Báo cáo xếp dỡ Excel...')">Xuất Excel</button>
     </div>
     <section class="filter-card"><div class="f-group"><span class="f-label">Từ ngày</span><input class="f-input mono" value="01/12/2026" /></div>
    <div class="f-group"><span class="f-label">Đến ngày</span><input class="f-input mono" value="01/12/2026" /></div>
-   <div class="f-group" style="flex:2"><span class="f-label">Container / Chủ hàng / Phiếu EIR</span><input class="f-input" id="fQ" placeholder="Nhập số container hoặc EIR..." /></div></section>
+   <div class="f-group" style="flex:2"><span class="f-label">Container / Tàu / Cẩu STS</span><input class="f-input" id="fQ" placeholder="Nhập số container, tên tàu hoặc cẩu STS..." /></div></section>
     
     <section class="grid-card">
       <div class="grid-header">
-        <span class="grid-title">BÁO CÁO XẾP DỠ (EIR)</span>
+        <span class="grid-title">BÁO CÁO XẾP DỠ TÀU (CẨU BỜ STS)</span>
         <span class="mono" id="rowCount" style="font-size:12px;color:#64748b;font-weight:700"></span>
       </div>
       <div style="overflow-x:auto">
         <table class="data-table">
-          <thead><tr><th>STT</th><th>Số phiếu EIR</th><th>Thời gian</th><th>Tác nghiệp</th><th>Container</th><th>ISO</th><th>Số Seal</th><th>Chủ hàng</th><th>Tình trạng vỏ</th></tr></thead>
+          <thead><tr><th>STT</th><th>Thời gian</th><th>Tàu / Bến</th><th>Cẩu STS</th><th>Tác nghiệp</th><th>Container</th><th>ISO</th><th>Vị trí Bay</th><th>Số Seal</th><th>Hãng tàu</th><th>Tình trạng vỏ</th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
@@ -180,14 +180,16 @@
   <script>
     
     const ROWS = [
-    { eir:'EIR-261201-881', ts:'17:24:02', op:'Giao hàng', cont:'CSNU2897058', iso:'22G1', seal:'CSN884120', cust:'COSCO Logistics', cond:'Nguyên vẹn', cls:'p-ok' },
-    { eir:'EIR-261201-879', ts:'16:14:58', op:'Hạ bãi', cont:'OOLU0943402', iso:'45G1', seal:'OOL665102', cust:'OOCL Vietnam', cond:'Móp nhẹ vách trái', cls:'p-warn' },
-    { eir:'EIR-261201-874', ts:'15:32:33', op:'Giao hàng', cont:'CSGU2649237', iso:'22G1', seal:'CSG551209', cust:'Gemadept', cond:'Nguyên vẹn', cls:'p-ok' }
+    { ts:'17:24:02', vessel:'ONE HARMONY 037N · B1', crane:'STS-01', op:'Xếp tàu', cont:'ONEU7151725', iso:'45G1', bay:'34/06/88', seal:'ONE118842', line:'ONE', cond:'Nguyên vẹn', cls:'p-ok' },
+    { ts:'16:14:58', vessel:'ONE HARMONY 037N · B1', crane:'STS-02', op:'Xếp tàu', cont:'TCNU1665156', iso:'45R1', bay:'12/09/16', seal:'Không thấy', line:'ONE', cond:'Mất Seal khi nhấc cẩu', cls:'p-warn' },
+    { ts:'15:32:33', vessel:'WAN HAI 316 S021 · B2', crane:'STS-03', op:'Dỡ tàu', cont:'WHSU3283019', iso:'45G1', bay:'38/05/08', seal:'WHL778120', line:'WAN HAI', cond:'Móp nhẹ vách trái', cls:'p-warn' },
+    { ts:'14:50:11', vessel:'WAN HAI 316 S021 · B2', crane:'STS-03', op:'Dỡ tàu', cont:'WHSU9100331', iso:'22R1', bay:'26/04/12', seal:'WHL778004', line:'WAN HAI', cond:'Nguyên vẹn', cls:'p-ok' }
   ];
     const $ = id => document.getElementById(id);
-    function renderRow(r,i){return `<tr><td>${i+1}</td><td class="mono" style="font-weight:800;color:#00467f">${r.eir}</td><td class="mono">${r.ts}</td><td>${r.op}</td><td class="mono"><b>${r.cont}</b></td><td class="mono">${r.iso}</td><td class="mono">${r.seal}</td><td>${r.cust}</td><td><span class="pill ${r.cls}">${r.cond}</span></td></tr>`;}
+    function renderRow(r,i){return `<tr><td>${i+1}</td><td class="mono">${r.ts}</td><td><b>${r.vessel}</b></td><td class="mono" style="font-weight:800;color:#00467f">${r.crane}</td><td>${r.op}</td><td class="mono"><b>${r.cont}</b></td><td class="mono">${r.iso}</td><td class="mono">${r.bay}</td><td class="mono">${r.seal}</td><td>${r.line}</td><td><span class="pill ${r.cls}">${r.cond}</span></td></tr>`;}
     function render() {
-      const list = ROWS.filter(r => !$('fQ').value.trim() || (r.eir+r.cont+r.cust).toUpperCase().includes($('fQ').value.trim().toUpperCase()));
+      const q = $('fQ').value.trim().toUpperCase();
+      const list = ROWS.filter(r => !q || (r.vessel+r.crane+r.cont+r.line+r.op).toUpperCase().includes(q));
       $('rowCount').textContent = list.length + ' bản ghi';
       $('tbody').innerHTML = list.map((r, i) => renderRow(r, i)).join('');
     }
